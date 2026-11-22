@@ -15,6 +15,8 @@ Les enfants choisissent un prénom, l’un des quatre avatars et une difficulté
 - Une question d’histoire du monde, explicitement indiquée comme enrichissement, dans chaque partie d’histoire.
 - Aucun compte externe, serveur de résultats, chronomètre ou classement.
 - Commandes au clavier, dialogues natifs, lecture vocale facultative et respect de la réduction des animations.
+- Compagnon flottant correspondant à l’avatar choisi : reformulation de la question, indice, exemple, références et explication de la réponse après validation. L’aide reste accessible dans le dialogue du quiz et se met à jour à chaque question.
+- L’aide est guidée et rédigée pour le jeu ; elle ne repose pas sur un service de clavardage et n’envoie pas les questions ni les prénoms à un modèle externe. Les références sont des liens ouverts à la demande dans un nouvel onglet.
 - Première banque de révision indépendante : elle ne couvre pas toute l’année scolaire et n’est pas une évaluation ministérielle.
 
 ## Sources pédagogiques
@@ -26,6 +28,8 @@ Les enfants choisissent un prénom, l’un des quatre avatars et une difficulté
 ## Modifier
 
 `dist/questions.js` contient les matières, les trois difficultés et les questions. `dist/app.js` contient les illustrations SVG originales, les profils et le parcours de jeu. `dist/styles.css` contient les styles adaptatifs et les animations.
+
+`dist/tutor-content.js` contient les reformulations, exemples et références du compagnon. Les listes de reformulations suivent l’ordre des questions de chaque matière et difficulté. `dist/companion.js` gère le widget et `dist/companion.css` son affichage sur ordinateur et mobile.
 
 ## Vérifications
 
