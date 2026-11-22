@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" role="img" aria-labelledby="title description">
+  <title id="title">Rose des vents</title>
+  <desc id="description">Le nord est en haut, l’est à droite, le sud en bas et l’ouest à gauche. Les lettres sont N, E, S et O.</desc>
+  <circle cx="100" cy="90" r="57" fill="#fffdf8" stroke="#d8d0ec" stroke-width="3"/>
+  <circle cx="100" cy="90" r="47" fill="none" stroke="#ede8f6" stroke-width="2"/>
+  <path d="M100 33V39M151 90H157M100 141V147M43 90H49" stroke="#a99bbf" stroke-width="2" stroke-linecap="round"/>
+  <path d="M100 90 72 62 90 82ZM100 90 128 62 110 82ZM100 90 128 118 110 98ZM100 90 72 118 90 98Z" fill="#d8cfeb"/>
+  <path d="M100 90 88 78 100 42Z" fill="#dd728d"/>
+  <path d="M100 90 100 42 112 78Z" fill="#ba526f"/>
+  <path d="M100 90 112 102 100 138Z" fill="#637ba9"/>
+  <path d="M100 90 100 138 88 102Z" fill="#879cc2"/>
+  <path d="M100 90 112 78 148 90Z" fill="#b09dce"/>
+  <path d="M100 90 148 90 112 102Z" fill="#8b76af"/>
+  <path d="M100 90 88 102 52 90Z" fill="#b09dce"/>
+  <path d="M100 90 52 90 88 78Z" fill="#8b76af"/>
+  <circle cx="100" cy="90" r="5" fill="#fffdf8" stroke="#7f6a9c" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">
+    <text x="100" y="23" fill="#ba526f">N</text>
+    <text x="177" y="97" fill="#55446e">E</text>
+    <text x="100" y="174" fill="#55446e">S</text>
+    <text x="23" y="97" fill="#55446e">O</text>
+  </g>
+</svg>
