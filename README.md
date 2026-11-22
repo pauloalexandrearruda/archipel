@@ -1,36 +1,57 @@
 # L’Archipel des petits génies
 
-Jeu web statique en français destiné à une première révision de 3e année au Québec.
+Jeu web indépendant en français pour réviser des notions de 3e année du primaire au Québec.
 
 ## Jouer
 
-Le dossier `dist` contient le site complet, sans installation ni compilation. Ouvrir `dist/index.html` ou lancer `node preview.mjs`, puis visiter http://127.0.0.1:4173.
+Le dossier `dist` contient le site complet, sans installation ni compilation. Ouvrir `dist/index.html`, ou lancer `node preview.mjs` puis visiter http://localhost:4173.
 
-Les enfants choisissent un prénom, l’un des quatre avatars et une difficulté (Tout doux, Aventure, Super défi). Chaque île propose cinq questions, avec indices, explications et récompenses. Les profils et leurs meilleurs résultats sont sauvegardés dans le stockage local du navigateur, séparément pour chaque matière et difficulté. Les parties inachevées ne sont pas sauvegardées. Les polices web sont facultatives : des polices système prennent le relais hors connexion.
+Chaque enfant choisit son prénom, son compagnon (renard, panda, grenouille ou chat) et son rythme : Tout doux, Aventure ou Super défi. Une partie comporte cinq questions. Les meilleurs résultats sont sauvegardés par joueur, matière et difficulté dans ce navigateur. Une partie inachevée ne compte pas comme terminée et ne survit pas à un rechargement ; la confirmation de sortie permet de reprendre sans perdre la réponse saisie.
+
+Le bouton lune/soleil change le thème depuis la carte ou pendant le quiz. Le choix reste enregistré sur cet appareil ; sans choix explicite, le thème suit la préférence du système.
 
 ## Contenu
 
-- Français, mathématiques, anglais, histoire, sciences et géographie.
-- Banque originale de 102 questions à choix multiples, plus des calculs générés. Les questions et l’ordre des réponses varient à chaque partie.
-- Une question d’histoire du monde, explicitement indiquée comme enrichissement, dans chaque partie d’histoire.
-- Aucun compte externe, serveur de résultats, chronomètre ou classement.
-- Commandes au clavier, dialogues natifs, lecture vocale facultative et respect de la réduction des animations.
-- Compagnon flottant correspondant à l’avatar choisi : reformulation de la question, indice, exemple, références et explication de la réponse après validation. L’aide reste accessible dans le dialogue du quiz et se met à jour à chaque question.
-- L’aide est guidée et rédigée pour le jeu ; elle ne repose pas sur un service de clavardage et n’envoie pas les questions ni les prénoms à un modèle externe. Les références sont des liens ouverts à la demande dans un nouvel onglet.
-- Première banque de révision indépendante : elle ne couvre pas toute l’année scolaire et n’est pas une évaluation ministérielle.
+| Matière | Tout doux | Aventure | Super défi | Total rédigé |
+| --- | ---: | ---: | ---: | ---: |
+| Français | 18 | 18 | 18 | 54 |
+| Mathématiques | 18 | 18 | 18 | 54 |
+| Anglais | 18 | 18 | 18 | 54 |
+| Histoire | 20 | 20 | 20 | 60 |
+| Sciences | 18 | 18 | 18 | 54 |
+| Géographie | 18 | 18 | 18 | 54 |
+| **Total** | **110** | **110** | **110** | **330** |
 
-## Sources pédagogiques
+Les 60 questions d’histoire comprennent six découvertes du monde en enrichissement. Chaque partie d’histoire tire quatre questions principales et une découverte, placée à une position aléatoire. Les mathématiques ajoutent aussi des calculs générés.
 
-- Programme de formation de l’école québécoise : https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/programmes-formations-evaluation/programme-formation-ecole-quebecoise/primaire
-- Géographie, histoire et éducation à la citoyenneté : https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/programmes-formations-evaluation/programme-formation-ecole-quebecoise/primaire/geographie-histoire-education-citoyennete
-- RÉCIT, sociétés iroquoiennes vers 1500 : https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/un-mode-de-vie-sedentaire
+Les questions et les choix sont mélangés à chaque partie. Le tirage privilégie les questions absentes de la partie précédente du même joueur, dans la même matière et difficulté. Cela évite une répétition immédiate sans imposer un ordre fixe pour toute la banque.
+
+Le compagnon flottant suit l’avatar choisi et la question courante. Il propose une reformulation, un indice, un exemple correspondant à la notion, des références et le raisonnement après validation. Les exemples utilisent des notions explicites, sans détection approximative par mots-clés. Certaines références sont des leçons ciblées ; les autres sont annoncées comme des portails de matière.
+
+Aucun compte externe, chronomètre, classement ni service de clavardage. Les liens pédagogiques s’ouvrent seulement à la demande. La lecture vocale dépend des voix du navigateur. Les animations respectent la préférence de réduction des mouvements ; les polices système prennent le relais si les polices web ne sont pas disponibles.
+
+Ce jeu ne couvre pas toute l’année scolaire et n’est pas une évaluation ministérielle. Les difficultés proposent différents degrés de réflexion sans changer l’année scolaire.
 
 ## Modifier
 
-`dist/questions.js` contient les matières, les trois difficultés et les questions. `dist/app.js` contient les illustrations SVG originales, les profils et le parcours de jeu. `dist/styles.css` contient les styles adaptatifs et les animations.
+- `dist/questions.js` : matières, noyau initial, calculs générés et tirage.
+- `dist/question-bank.js` et `dist/questions-*.js` : questions supplémentaires et notion de chaque défi.
+- `dist/learning-concepts.js` : exemples et références par notion.
+- `dist/tutor-content.js` : reformulations initiales et assemblage de l’aide.
+- `dist/game-logic.js` : étoiles, meilleurs résultats et validation des données sauvegardées.
+- `dist/app.js` : carte SVG, profils et parcours de jeu.
+- `dist/companion.js` et `dist/companion.css` : compagnon flottant.
+- `dist/palette.css`, `dist/theme.css`, `dist/theme.js` : couleurs vives et thème sombre.
 
-`dist/tutor-content.js` contient les reformulations, exemples et références du compagnon. Les listes de reformulations suivent l’ordre des questions de chaque matière et difficulté. `dist/companion.js` gère le widget et `dist/companion.css` son affichage sur ordinateur et mobile.
+## Vérifier
 
-## Vérifications
+Lancer `node tests/audit.cjs`. Ce contrôle examine toute la banque et 9 000 questions tirées sur les 18 combinaisons matière/difficulté. Il vérifie la présence des aides, les choix distincts, les calculs, les tirages, la répartition du bonus, la conservation des meilleurs scores et l’isolation des progressions. Il contient une régression pour « I have two ___ » : l’exemple doit porter sur le pluriel.
 
-La syntaxe JavaScript a été vérifiée avec `node --check`. Un contrôle de 2 700 questions tirées sur les 18 combinaisons matière/difficulté vérifie les cinq questions par partie, les choix distincts, la présence de la bonne réponse, les indices, les explications, les calculs entiers positifs et le bonus d’histoire.
+Les résultats reproductibles sont écrits dans `audit/automated-results.json`. `audit/question-review.json` contient les 330 questions avec réponse, notion, reformulation, indice, exemple, explication et références. Consulter `AUDIT.md` pour les contrôles manuels et leurs limites.
+
+## Repères pédagogiques
+
+- [Programme de formation de l’école québécoise, primaire](https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/programmes-formations-evaluation/programme-formation-ecole-quebecoise/primaire)
+- [Géographie, histoire et éducation à la citoyenneté](https://www.quebec.ca/education/prescolaire-primaire-et-secondaire/programmes-formations-evaluation/programme-formation-ecole-quebecoise/primaire/geographie-histoire-education-citoyennete)
+- [RÉCIT, Sociétés et territoires](https://primaire.recitus.qc.ca/)
+- [British Council, noms dénombrables et indénombrables](https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice/nouns-countable-uncountable)

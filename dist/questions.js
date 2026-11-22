@@ -1,11 +1,11 @@
 /* Questions originales. L'histoire du monde est identifiée comme enrichissement. */
 const SUBJECTS = [
- {id:'french',name:'Français',symbol:'Aa',color:'#c36a89',bg:'#fbeaf1',title:'La forêt des mots',cheer:'Les mots n’ont plus de secrets pour toi !'},
- {id:'math',name:'Mathématiques',symbol:'＋',color:'#ba8d37',bg:'#fff4d8',title:'Le pic des nombres',cheer:'Tu fais des merveilles avec les nombres !'},
- {id:'english',name:'Anglais',symbol:'Hi!',color:'#659a84',bg:'#e8f6ed',title:'Hello Island',cheer:'Well done! Une belle aventure en anglais !'},
- {id:'history',name:'Histoire',symbol:'⌛',color:'#ad7754',bg:'#fcf0e6',title:'La vallée du temps',cheer:'Tu as fait un beau voyage dans le temps !'},
- {id:'science',name:'Sciences',symbol:'✿',color:'#8d78b4',bg:'#f0eafa',title:'Le jardin des pourquoi',cheer:'Ta curiosité te mène très loin !'},
- {id:'geography',name:'Géographie',symbol:'◎',color:'#5d94b7',bg:'#e9f4fb',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'}
+ {id:'french',name:'Français',symbol:'Aa',color:'#a9366c',bg:'#fbeaf1',title:'La forêt des mots',cheer:'Les mots n’ont plus de secrets pour toi !'},
+ {id:'math',name:'Mathématiques',symbol:'＋',color:'#895b0e',bg:'#fff4d8',title:'Le pic des nombres',cheer:'Tu fais des merveilles avec les nombres !'},
+ {id:'english',name:'Anglais',symbol:'Hi!',color:'#23774e',bg:'#e8f6ed',title:'Hello Island',cheer:'Well done! Une belle aventure en anglais !'},
+ {id:'history',name:'Histoire',symbol:'⌛',color:'#995126',bg:'#fcf0e6',title:'La vallée du temps',cheer:'Tu as fait un beau voyage dans le temps !'},
+ {id:'science',name:'Sciences',symbol:'✿',color:'#7042a7',bg:'#f0eafa',title:'Le jardin des pourquoi',cheer:'Ta curiosité te mène très loin !'},
+ {id:'geography',name:'Géographie',symbol:'◎',color:'#276c98',bg:'#e9f4fb',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'}
 ];
 const DIFFICULTIES={easy:'Tout doux',normal:'Aventure',hard:'Super défi'};
 // [question, choix, index de la bonne réponse, explication, indice, illustration]
@@ -133,22 +133,17 @@ const BANK={
  ['Quel changement le moteur a-t-il apporté aux déplacements sur l’eau ?',['On peut avancer sans pagayer','Les rivières ont disparu','Les canots n’ont jamais existé','L’eau est devenue solide'],0,'Un moteur permet de propulser un bateau sans pagayer. Les embarcations sans moteur existent toujours.','Compare un canot à un bateau à moteur.','🚤']
  ]}
 };
+BANK.math={easy:baseMathQuestions('easy'),normal:baseMathQuestions('normal'),hard:baseMathQuestions('hard')};
+BANK.english.normal[0][9]='Illustration : une pomme';
 const WORLD_BONUS={
  easy:[['Dans quel pays trouve-t-on les célèbres pyramides de Gizeh ?',['En Égypte','Au Canada','En France','Au Japon'],0,'Les pyramides de Gizeh se trouvent en Égypte, un pays d’Afrique.','Ce pays est traversé par le Nil.','🏜️'],['Un château fort servait notamment à…',['Se protéger','Aller dans l’espace','Mesurer la température','Faire rouler les trains'],0,'Les murs et les tours des châteaux forts aidaient à protéger leurs occupants.','Pense à de grands murs solides.','🏰']],
  normal:[['Quelle civilisation a construit les pyramides de Gizeh ?',['Les Égyptiens de l’Antiquité','Les Vikings','Les Incas','Les Romains'],0,'Les Égyptiens de l’Antiquité ont construit les pyramides de Gizeh comme tombeaux royaux.','Le nom du pays est l’Égypte.','🏜️'],['Dans quel continent se trouvait l’Empire inca ?',['L’Amérique du Sud','L’Europe','L’Océanie','L’Antarctique'],0,'L’Empire inca se trouvait en Amérique du Sud, notamment dans les Andes.','Pense au Pérou et à la cordillère des Andes.','⛰️']],
  hard:[['Quelle invention a permis de reproduire les livres en beaucoup d’exemplaires ?',['L’imprimerie','La boussole','Le télescope','Le thermomètre'],0,'L’imprimerie permet de reproduire du texte et a facilité la diffusion des livres.','Son nom ressemble au verbe « imprimer ».','📚'],['Les Incas vivaient notamment dans quelle chaîne de montagnes ?',['Les Andes','Les Alpes','Les Rocheuses','L’Himalaya'],0,'La cordillère des Andes traverse l’Amérique du Sud, où s’est développé l’Empire inca.','Cette chaîne se trouve en Amérique du Sud.','⛰️']]
 };
 function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function fromTuple(t){return{prompt:t[0],options:t[1],answer:t[1][t[2]],explanation:t[3],hint:t[4],visual:t[5]||'',type:'choice'}}
-function makeMath(difficulty){
- const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+function fromTuple(t){return{prompt:t[0],options:t[1],answer:t[1][t[2]],explanation:t[3],hint:t[4],visual:t[5]||'',rephrase:t[6],example:t[7],concept:t[8],visualAlt:t[9],type:'choice'}}
+function baseMathQuestions(difficulty){
  const level={easy:0,normal:1,hard:2}[difficulty];
- const a=level===0?r(12,40):level===1?r(110,340):r(1300,4300);
- const b=level===0?r(2,9):level===1?r(20,90):r(120,890);
- const m=level===0?r(2,4):level===1?r(3,6):r(6,9),n=r(2,9);
- const add={type:'number',prompt:'Combien cela fait-il ?',visual:`${a} + ${b}`,answer:a+b,hint:'Additionne les unités, puis les dizaines. Pense aux retenues !',explanation:`${a} + ${b} = ${a+b}. Tu peux décomposer les nombres pour les additionner.`};
- const sub={type:'number',prompt:`Milo a ${a} coquillages. Il en donne ${b}. Combien lui en reste-t-il ?`,visual:'🐚',answer:a-b,hint:'Quand on donne des objets, on en a moins : fais une soustraction.',explanation:`On enlève ${b} à ${a} : ${a} − ${b} = ${a-b}.`};
- const mult={type:'number',prompt:`Il y a ${m} paniers contenant chacun ${n} pommes. Combien y a-t-il de pommes en tout ?`,visual:`${m} × ${n}`,answer:m*n,hint:`Tu peux additionner ${n} un total de ${m} fois.`,explanation:`${m} groupes de ${n}, c’est ${m} × ${n} = ${m*n} pommes.`};
  const choices=level===0?[
  ['Quelle forme a trois côtés ?',['Un carré','Un triangle','Un cercle','Un rectangle'],1,'Un triangle possède trois côtés et trois sommets.','Le début « tri » fait penser à trois.','🔺'],
  ['Quelle fraction représente une moitié ?',['1/2','1/3','1/4','1/8'],0,'Une moitié, c’est une part sur deux parts égales : 1/2.','Le tout est partagé en deux parts égales.','◐'],
@@ -162,13 +157,27 @@ function makeMath(difficulty){
  ['Tu partages 24 billes également entre 4 enfants. Combien chacun reçoit-il ?',['4','8','6','12'],2,'24 ÷ 4 = 6. Chaque enfant reçoit six billes.','Cherche le nombre qui donne 24 quand on le multiplie par 4.','🔵'],
  ['Quel nombre est le plus grand ?',['3 406','3 460','3 064','3 046'],1,'Les milliers sont identiques. Compare ensuite les centaines, puis les dizaines : 3 460 est le plus grand.','Quand les centaines sont identiques, compare les dizaines.','🔢']
  ];
- return shuffle([add,sub,mult,...choices.map(fromTuple)]).slice(0,5);
+ return choices;
 }
-function getQuestions(subject,difficulty){
+function makeMath(difficulty,fullPool=false){
+ const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+ const level={easy:0,normal:1,hard:2}[difficulty];
+ const a=level===0?r(12,40):level===1?r(110,340):r(1300,4300);
+ const b=level===0?r(2,9):level===1?r(20,90):r(120,890);
+ const m=level===0?r(2,4):level===1?r(3,6):r(6,9),n=r(2,9);
+ const add={type:'number',concept:'m-add',rephrase:`Réunis les deux quantités : ${a} + ${b}. Quel est leur total ?`,prompt:'Combien cela fait-il ?',visual:`${a} + ${b}`,visualAlt:`Calcul : ${a} plus ${b}`,answer:a+b,hint:'Additionne les unités, puis les dizaines. Pense aux retenues !',explanation:`${a} + ${b} = ${a+b}. Tu peux décomposer les nombres pour les additionner.`};
+ const sub={type:'number',concept:'m-subtract',rephrase:`Au départ, il y a ${a} coquillages. On en enlève ${b}. Combien en reste-t-il ?`,prompt:`Milo a ${a} coquillages. Il en donne ${b}. Combien lui en reste-t-il ?`,visual:'🐚',answer:a-b,hint:'Quand on donne des objets, on en a moins : fais une soustraction.',explanation:`On enlève ${b} à ${a} : ${a} − ${b} = ${a-b}.`};
+ const mult={type:'number',concept:'m-multiply',rephrase:`Tu as ${m} groupes de ${n} pommes. Combien y a-t-il de pommes dans tous les groupes réunis ?`,prompt:`Il y a ${m} paniers contenant chacun ${n} pommes. Combien y a-t-il de pommes en tout ?`,visual:`${m} × ${n}`,answer:m*n,hint:`Tu peux additionner ${n} un total de ${m} fois.`,explanation:`${m} groupes de ${n}, c’est ${m} × ${n} = ${m*n} pommes.`};
+ const choices=BANK.math[difficulty];
+ const pool=shuffle([add,sub,mult,...choices.map(fromTuple)]);return fullPool?pool:pool.slice(0,5);
+}
+function getQuestions(subject,difficulty,recent=[]){
+ const previous=new Set(Array.isArray(recent)?recent:[]);
+ const pick=(pool,count)=>{const mixed=shuffle(pool);return[...mixed.filter(q=>!previous.has(q.prompt)),...mixed.filter(q=>previous.has(q.prompt))].slice(0,count)};
  let selected;
- if(subject==='math')selected=makeMath(difficulty);
- else if(subject==='history'){selected=shuffle(BANK.history[difficulty]).slice(0,4).map(fromTuple);selected.push({...fromTuple(shuffle(WORLD_BONUS[difficulty])[0]),bonus:true})}
- else selected=shuffle(BANK[subject][difficulty]).slice(0,5).map(fromTuple);
- return selected.map(q=>q.type==='choice'?{...q,options:shuffle(q.options)}:q);
+ if(subject==='math')selected=pick(makeMath(difficulty, true),5);
+ else if(subject==='history'){selected=pick(BANK.history[difficulty].map(fromTuple),4);selected.push(...pick(WORLD_BONUS[difficulty].map(t=>({...fromTuple(t),bonus:true})),1))}
+ else selected=pick(BANK[subject][difficulty].map(fromTuple),5);
+ return shuffle(selected).map(q=>q.type==='choice'?{...q,options:shuffle(q.options)}:q);
 }
 if(typeof module!=='undefined')module.exports={SUBJECTS,DIFFICULTIES,BANK,WORLD_BONUS,getQuestions,makeMath};

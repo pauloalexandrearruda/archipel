@@ -20,8 +20,8 @@ function companionMessage(mode,context){
  const help=getQuestionSupport(q,subject);
  if(mode==='rephrase')return{title:'La question, autrement',text:help.rephrase};
  if(mode==='hint')return{title:'Un petit indice pour avancer',text:help.hint};
- if(mode==='example')return{title:'On essaie avec un exemple',text:help.example};
- if(mode==='resources')return{title:'Pour aller un peu plus loin',text:'Voici des ressources pour revoir cette notion. Les liens s’ouvrent dans un nouvel onglet.',resources:help.resources};
+ if(mode==='example')return{title:help.conceptLabel||'On essaie avec un exemple',text:help.example};
+ if(mode==='resources')return{title:'Pour aller un peu plus loin',text:help.generalResources?'Voici un portail de cette matière. Cherche la notion avec un adulte au besoin. Le lien s’ouvre dans un nouvel onglet.':'Voici une leçon liée à cette notion. Le lien s’ouvre dans un nouvel onglet.',resources:help.resources};
  if(mode==='explain'&&(active.answered||active.finished))return{title:'Comprenons la réponse',text:help.explanation,answer:String(q.answer)};
  return{title:`On réfléchit ensemble, ${name} ?`,text:active.answered?'Tu as essayé ! On peut maintenant revoir le raisonnement ou explorer une référence.':'Une consigne te mélange ? Je peux la dire autrement, te donner un indice ou te montrer un exemple. Choisis ce qui t’aiderait.'};
 }
@@ -32,6 +32,7 @@ function renderCompanionPanel(){
  $('companion-title').textContent=`${info.name}, ${info.animal}`;
  $('companion-launcher').setAttribute('aria-label',`Demander de l’aide à ${info.name}, ${info.animal}`);
  $('companion-launcher').setAttribute('aria-expanded',String(companionOpen));
+ $('profile-button').setAttribute('aria-label',`Changer le profil de ${context.name||'l’explorateur'}`);
  companion.dataset.expanded=String(companionOpen);$('companion-panel').hidden=!companionOpen;
  $('companion-context').innerHTML=q?`<span>${context.quiz.subject.name} · ${context.quiz.index+1} / 5</span><p>${escapeHTML(q.prompt)}${q.type==='number'&&q.prompt==='Combien cela fait-il ?'?` ${escapeHTML(q.visual)}`:''}</p>`:`<span>L’ARCHIPEL DE ${escapeHTML(context.name.toLocaleUpperCase('fr-CA'))}</span><p>Chaque petite découverte compte.</p>`;
  const message=companionMessage(companionAction,context);

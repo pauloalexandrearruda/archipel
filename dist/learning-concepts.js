@@ -1,0 +1,201 @@
+// Les notions sont attribuées explicitement : aucun tri par mots-clés du texte.
+const LEARNING_CONCEPTS={};
+function defineConcepts(subject,rows){for(const [id,label,example,resource] of rows)LEARNING_CONCEPTS[id]={subject,label,example,resource}}
+defineConcepts('french',[
+ ['f-noun','Le nom','Un nom désigne une personne, un animal, une chose ou un lieu. « Musée » nomme un lieu. Essaie de classer le mot de ton défi.'],
+ ['f-adjective','L’adjectif','Dans « un vélo neuf », « neuf » décrit le vélo. Demande-toi quel mot donne une caractéristique du nom.'],
+ ['f-agreement','Les accords','« Une chaussure propre » devient « des chaussures propres ». Regarde le genre et le nombre du nom pour accorder les mots qui le décrivent.'],
+ ['f-plural-s','Le pluriel régulier','Un chien, des chiens : on ajoute généralement s quand il y en a plusieurs. Le petit mot devant le nom t’aide à repérer le pluriel.'],
+ ['f-plural-eau','Le pluriel en -eau','Un cadeau, des cadeaux : les noms en -eau prennent généralement x au pluriel. Repère la fin du nom de ton défi.'],
+ ['f-plural-al','Le pluriel en -al','Un animal, des animaux : plusieurs noms en -al deviennent -aux au pluriel. Il existe aussi des exceptions à apprendre.'],
+ ['f-determiner','Le déterminant','On dit « un crayon » et « une table ». Le déterminant placé devant le nom doit convenir à son genre et à son nombre.'],
+ ['f-punctuation','La ponctuation','« Viens ici ! » exprime une demande vive. Une phrase qui demande un renseignement utilise un autre signe : écoute son intonation.'],
+ ['f-antonym','Les contraires','« Chaud » et « froid » expriment des idées opposées. Pour ton défi, cherche aussi un mot dont le sens est inverse.'],
+ ['f-synonym','Les synonymes','« Beau » et « joli » ont un sens proche. Un synonyme peut remplacer un mot sans trop changer l’idée de la phrase.'],
+ ['f-verb','Le verbe','Dans « Jules dessine une étoile », « dessine » exprime ce que Jules fait. Pose-toi la même question pour le personnage de ton défi.'],
+ ['f-subject','Le sujet','Dans « Les abeilles butinent », ce sont « les abeilles » qui font l’action. Trouve le groupe entier en demandant qui fait cette action.'],
+ ['f-avoir','Le verbe avoir','On dit « elle a un vélo » et « vous avez un vélo ». La forme du verbe avoir dépend du sujet. Relis celui de ta phrase.'],
+ ['f-etre','Le verbe être','On dit « je suis calme » et « ils sont calmes ». Le verbe être change selon la personne du sujet.'],
+ ['f-aller','Le verbe aller','« Nous allons dehors » parle du présent ; « nous irons dehors » parle du futur. Observe la forme du verbe et le moment de l’action.'],
+ ['f-nous','Le verbe avec nous','« Nous dansons » se termine par -ons. Pour un verbe comme jouer ou danser au présent, cette terminaison accompagne nous.'],
+ ['f-ils','Le verbe avec ils ou elles','« Les élèves dessinent » peut devenir « ils dessinent ». Remplace le sujet par un pronom pour trouver l’accord du verbe.'],
+ ['f-infinitive','L’infinitif','« Je marche » utilise un verbe conjugué. Dans « j’aime marcher », marcher est à l’infinitif : c’est le nom du verbe.'],
+ ['f-negation','La phrase négative','« Elle ne nage pas » contient ne et pas autour du verbe. Ces mots permettent ici de dire que l’action n’a pas lieu.'],
+ ['f-pronoun','Les pronoms','« Paul et Léa » peut être remplacé par ils. Choisis un pronom qui garde les mêmes personnes et le même nombre.'],
+ ['f-capital','La majuscule','« Sami habite à Laval. » Le prénom et le nom de la ville commencent par une majuscule. Le début d’une phrase aussi.'],
+ ['f-rhyme','Les rimes','« Chapeau » et « vélo » se terminent par le même son. Écoute les mots plutôt que de regarder seulement leurs lettres finales.'],
+ ['f-inference','Les indices du texte','Un personnage met son pyjama et se couche : tu peux déduire qu’il se prépare à dormir. Relie les indices, sans inventer de détail.'],
+ ['f-wordfamily','Les familles de mots','« Chant », « chanter » et « chanteur » ont une partie commune et un sens lié. Une ressemblance de lettres seule ne suffit pas.'],
+ ['f-noungroup','Le groupe du nom','Dans « une vieille cabane », une est le déterminant, cabane est le nom et vieille est l’adjectif.'],
+ ['f-future','Le futur','« Bientôt, nous partirons » annonce une action à venir. Un mot de temps et la forme du verbe peuvent te guider.'],
+ ['f-past','L’imparfait','« Autrefois, nous habitions ici » décrit le passé. Habitions est à l’imparfait ; compare sa forme avec une action de maintenant.'],
+ ['f-homophones','Les homophones','« Il a faim » peut devenir « il avait faim » : a est le verbe avoir. Dans « aller à pied », à est un autre mot.'],
+ ['f-figurative','Le sens figuré','« Avoir un cœur d’or » ne veut pas dire posséder un cœur en métal : c’est une image pour parler de générosité.'],
+ ['f-alphabet','L’ordre alphabétique','Pour classer carotte et cerise, les c sont identiques ; compare alors a et e. Continue lettre par lettre si nécessaire.']
+]);
+defineConcepts('english',[
+ ['e-greeting','Les salutations','« Good afternoon » s’utilise pour saluer l’après-midi. Une formule peut servir à arriver, à partir ou à saluer à un moment précis.'],
+ ['e-animal','Les animaux en anglais','« Rabbit » signifie lapin. Associe le mot anglais à une image de l’animal, puis relis les choix de ton défi.'],
+ ['e-colour','Les couleurs en anglais','« Purple » signifie violet. Tu peux apprendre une couleur en reliant le mot à un objet de cette couleur.'],
+ ['e-polite','Les mots de politesse','« Excuse me » permet de dire « excuse-moi ». Observe si la situation demande de remercier, de demander gentiment ou de répondre.'],
+ ['e-number','Les nombres en anglais','« Eleven » signifie onze. Pour reconnaître un nombre anglais, relie le mot à une quantité plutôt qu’à un objet ou à une couleur.'],
+ ['e-fruit','Les fruits en anglais','« Orange » peut nommer une orange en anglais. Regarde bien le fruit demandé et cherche son nom, pas celui d’un autre objet.'],
+ ['e-objects','Les objets en anglais','« Desk » signifie bureau ou pupitre. Tu peux associer chaque mot de classe à l’objet que tu vois dans la pièce.'],
+ ['e-question','Comprendre une question anglaise','« Where is the ball? » demande un lieu ; « What color is it? » demande une couleur. Repère le renseignement demandé avant de choisir la réponse.'],
+ ['e-plural','Le pluriel anglais en -s','« One pencil » devient « two pencils ». Quand il y a plusieurs objets ou animaux, beaucoup de noms anglais prennent s. Ici, regarde le nom qui suit le nombre.','english-plural'],
+ ['e-plural-es','Le pluriel anglais en -es','« One bus » devient « two buses ». Certains noms, notamment ceux qui finissent par s ou x, prennent es plutôt que seulement s.','english-plural'],
+ ['e-body','Les parties du corps en anglais','« Nose » veut dire nez. Associe le mot à la partie du corps et au sens ou au geste qui peut t’aider à la reconnaître.'],
+ ['e-classroom','Les consignes en anglais','« Write your name » signifie « écris ton nom ». Repère d’abord l’action demandée, puis l’objet ou la partie du corps mentionné.'],
+ ['e-position','Les mots de position en anglais','« Next to the box » signifie « à côté de la boîte ». Le petit mot de position précise où se trouve l’objet par rapport à un autre.'],
+ ['e-like','Exprimer ce qu’on aime','« I like music » signifie « j’aime la musique ». Le mot après like précise ce que la personne aime.'],
+ ['e-weather','La météo en anglais','« It is windy » signifie « il vente ». Cherche le mot qui décrit le temps qu’il fait dans la phrase.'],
+ ['e-have','Le verbe have','« I have a book » devient « she has a book ». Avec he ou she au présent, have devient has. Ici, on choisit la forme du verbe.'],
+ ['e-feelings','Les émotions en anglais','« Sad » signifie triste. Les mots d’émotion décrivent comment une personne se sent, plutôt qu’un objet qu’elle possède.'],
+ ['e-actions','Les actions en anglais','« I can dance » signifie « je peux danser ». Le mot après can indique l’action que la personne peut faire.'],
+ ['e-reading','Lire une courte phrase anglaise','Dans « Kim has a bird. It is green », Kim possède l’oiseau et green décrit sa couleur. Relie chaque information à ce qu’elle décrit.'],
+ ['e-negation','La négation en anglais','« I don’t like carrots » signifie « je n’aime pas les carottes ». Don’t indique ici une négation devant le verbe.'],
+ ['e-be','Le verbe be','« I am ready » et « they are ready » utilisent le même verbe être, mais la forme change selon le sujet.'],
+ ['e-directions','Les directions en anglais','« Go straight » signifie « avance tout droit ». Une consigne de déplacement indique une action et parfois un côté.'],
+ ['e-time','Le temps en anglais','« Today » signifie aujourd’hui ; « yesterday » signifie hier. Repère si la phrase parle du passé, du présent ou du jour suivant.']
+]);
+defineConcepts('math',[
+ ['m-add','L’addition','Avec 23 + 14, additionne 3 + 4 unités puis 2 + 1 dizaines : tu obtiens 37. Pense aux retenues si une colonne dépasse neuf.','addition'],
+ ['m-subtract','La soustraction','Avec 48 − 12, enlève 10 puis 2 : il reste 36. Tu peux décomposer le nombre à retirer pour calculer plus facilement.'],
+ ['m-multiply','La multiplication','Trois boîtes de quatre crayons donnent 4 + 4 + 4 = 12 crayons. C’est aussi 3 × 4 : des groupes de même taille.'],
+ ['m-division','Le partage égal','Partager 15 jetons entre trois enfants fait trois groupes de cinq. Tu peux vérifier avec 3 × 5 = 15.'],
+ ['m-order','Les nombres qui se suivent','Après 68 vient 69. Ajouter un fait avancer d’une place dans la suite des nombres ; enlever un fait reculer.'],
+ ['m-even','Les nombres pairs','Douze objets se partagent en deux groupes de six, sans reste. Pour un nombre pair, le chiffre des unités est 0, 2, 4, 6 ou 8.'],
+ ['m-shapes','Les figures géométriques','Un pentagone possède cinq côtés et cinq sommets. Pour identifier une autre figure, compte ses côtés et observe s’ils sont droits ou courbes.'],
+ ['m-pattern','Les suites numériques','Dans 4, 8, 12, on ajoute toujours quatre. Trouve d’abord la règle entre deux voisins, puis applique-la au dernier nombre.'],
+ ['m-money','La monnaie','Un achat à 4 $ payé avec 5 $ donne 1 $ de monnaie. Pour plusieurs achats, additionne d’abord les prix.'],
+ ['m-length','Les longueurs','Une règle mesure souvent en centimètres ; un grand déplacement peut être mesuré en kilomètres. Choisis une unité adaptée à la longueur.'],
+ ['m-time','L’heure et les durées','Si une activité commence à 9 h et dure 20 minutes, elle finit à 9 h 20. Quand les minutes atteignent 60, on change d’heure.'],
+ ['m-place','La valeur de position','Dans 5 316, on lit 5 milliers, 3 centaines, 1 dizaine et 6 unités. Un zéro peut garder la place d’une position vide.'],
+ ['m-compare','Comparer les nombres','Pour comparer 572 et 581, les centaines sont identiques. Compare ensuite les dizaines : huit dizaines dépassent sept dizaines.'],
+ ['m-perimeter','Le périmètre','Le tour d’un rectangle de 5 cm sur 2 cm mesure 5 + 2 + 5 + 2 = 14 cm. Il faut compter chacun des côtés.'],
+ ['m-fraction','Les fractions','Un gâteau coupé en trois parts égales donne des tiers. Une part se note 1/3 : parts choisies en haut, total des parts égales en bas.'],
+ ['m-mass','Les masses','Un petit objet peut se mesurer en grammes ; un sac plus lourd peut se mesurer en kilogrammes. Un kilogramme correspond à 1 000 grammes.'],
+ ['m-volume','Les capacités','La capacité indique combien de liquide un récipient peut contenir. On peut utiliser des litres et des millilitres. Un demi-litre vaut 500 millilitres.'],
+ ['m-chance','Les probabilités','Dans un sac avec trois billes jaunes et une orange, le jaune a plus de chances de sortir. Une couleur absente est impossible à tirer.'],
+ ['m-data','Lire un pictogramme','Si un soleil représente trois journées, deux soleils représentent six journées. La valeur d’un symbole vient de la légende.'],
+ ['m-round','Arrondir un nombre','Le nombre 42 est plus près de 40 que de 50. Pour arrondir, compare la distance avec les deux dizaines voisines.'],
+ ['m-area','Compter une surface','Deux rangées de cinq carreaux couvrent dix carreaux. On compte les cases à l’intérieur, plutôt que la longueur du contour.'],
+ ['m-steps','Un problème en plusieurs étapes','Une boîte contient 20 cartes. Tu en donnes d’abord 3 puis 4 : commence par réunir les cartes données, puis enlève ce total de 20.']
+]);
+defineConcepts('geography',[
+ ['g-continent','Les continents','Un continent est une très grande étendue de terre qui peut comprendre plusieurs pays. Il n’a pas la même taille qu’une ville ou une province.'],
+ ['g-map','Lire une carte','Sur un plan de quartier, repère le titre, les rues et la légende. Ces indices aident à comprendre quel espace est représenté.'],
+ ['g-natural','Les éléments naturels','Un lac est naturel ; un pont est construit par les humains. Cherche si l’élément du paysage vient de la nature ou d’une construction.'],
+ ['g-cardinal','Les points cardinaux','Sur la rose des vents du jeu, N et S se font face, comme E et O. Pour un virage, fais tourner ton regard d’un quart de tour dans le sens demandé.','cardinal'],
+ ['g-climate','S’habiller selon la météo','Un imperméable protège de la pluie et un chapeau de soleil aide par temps ensoleillé. Relie le vêtement aux conditions décrites.'],
+ ['g-country','Pays et provinces','Une province fait partie d’un pays. Une ville peut se trouver dans cette province. Lis bien à quelle échelle la question se place.'],
+ ['g-river','Les cours d’eau','Une rivière ou un fleuve suit un parcours sur le territoire. Sur une carte, cherche son nom et sa position par rapport aux villes.'],
+ ['g-capital','Les capitales','La capitale d’un pays et celle d’une province peuvent être différentes. Vérifie d’abord le territoire dont on demande la capitale.'],
+ ['g-symbols','Les symboles et la légende','Un arbre dessiné sur un plan peut indiquer une forêt. La légende sert à confirmer la signification du symbole pour cette carte.'],
+ ['g-human','Les milieux habités','Des routes, une école et un parc aménagé montrent l’action humaine dans un paysage. Observe ce qui a été construit ou transformé.'],
+ ['g-water','L’eau dans un territoire','Les habitants peuvent utiliser une rivière pour se déplacer et un lac pour pêcher. Observe à quoi l’eau peut servir dans la situation.'],
+ ['g-resources','Les ressources naturelles','L’eau, le bois et certaines roches sont des ressources naturelles. Les humains peuvent les utiliser pour répondre à différents besoins.'],
+ ['g-season','Les saisons','Au même endroit, les feuilles, la neige et les activités changent entre les saisons. Observe l’ordre des saisons et les indices du paysage.'],
+ ['g-landscape','Les formes du paysage','Une montagne s’élève dans le paysage ; une vallée se trouve entre des reliefs. Utilise les caractéristiques décrites pour reconnaître un lieu.'],
+ ['g-transport','Les moyens de transport','Un autobus utilise des routes ; un bateau utilise l’eau. Le territoire et les aménagements doivent convenir au véhicule.'],
+ ['g-quebec','Les repères du Québec','Un drapeau possède des couleurs et des symboles distinctifs. Regarde les éléments du drapeau demandé, sans le confondre avec celui d’un pays voisin.'],
+ ['g-ocean','Les océans','Les océans sont de vastes étendues d’eau salée. Sur une carte du Canada, repère d’abord le nord puis le côté est ou ouest demandé.'],
+ ['g-earth','Les repères de la Terre','Un hémisphère est une moitié de la Terre. Les lignes imaginaires d’un globe servent à repérer et à distinguer des régions.'],
+ ['g-scale','L’échelle d’une carte','Si un centimètre représente deux kilomètres, trois centimètres représentent six kilomètres. La légende de l’échelle donne la correspondance.'],
+ ['g-environment','Protéger un territoire','Ramasser ses déchets après un pique-nique aide à préserver le milieu. Choisis un geste qui évite d’ajouter de la pollution.']
+]);
+defineConcepts('science',[
+ ['s-plant','Les parties d’une plante','Une plante possède des parties aux rôles différents : la tige soutient les feuilles, les racines sont souvent dans le sol et les fleurs participent à la reproduction.'],
+ ['s-insect','Les insectes','Un insecte adulte possède six pattes et un corps en trois grandes parties. Une araignée, avec ses huit pattes, appartient à un autre groupe.'],
+ ['s-senses','Les cinq sens','L’ouïe sert à entendre et le toucher à sentir une texture. Relie chaque information au sens qui permet de l’obtenir.'],
+ ['s-water','Les états de l’eau','Un glaçon est solide ; l’eau d’un verre est liquide. En apportant ou en retirant de la chaleur, on peut provoquer un changement d’état.'],
+ ['s-reproduction','La reproduction animale','Un poussin se développe dans un œuf. Les façons de se reproduire varient selon les groupes d’animaux.'],
+ ['s-light','Le passage de la lumière','Une vitre transparente laisse passer la lumière ; du carton la bloque. Compare les matériaux selon cette propriété.'],
+ ['s-life','Le cycle de vie du papillon','Le papillon passe par plusieurs étapes : œuf, chenille, chrysalide et adulte. L’ordre de ces étapes permet de suivre sa transformation.'],
+ ['s-magnet','Les aimants','Un aimant attire certains matériaux contenant du fer. Il n’attire pas tous les métaux ni les objets en bois ou en plastique.'],
+ ['s-roots','Les racines','Les racines absorbent de l’eau dans le sol et maintiennent la plante. Ne les confonds pas avec les feuilles qui reçoivent la lumière.'],
+ ['s-shadow','Les ombres','Place du carton entre une lampe et un mur : le carton bloque une partie de la lumière et une ombre apparaît derrière lui.'],
+ ['s-conductor','Les conducteurs','Certains matériaux laissent circuler facilement le courant électrique ; d’autres sont isolants. Les métaux sont souvent de bons conducteurs.'],
+ ['s-environment','Économiser les ressources','Réutiliser un cahier encore à moitié vide évite de consommer tout de suite du nouveau papier. Pense aux gestes qui limitent le gaspillage.'],
+ ['s-experiment','Une comparaison scientifique','Pour comparer deux matériaux, utilise des morceaux semblables et la même quantité d’eau. Change seulement ce que tu veux étudier et note les résultats.'],
+ ['s-temperature','La température','La température s’exprime en degrés. Une règle mesure une longueur, tandis qu’un thermomètre sert à comparer le chaud et le froid.'],
+ ['s-mammal','Les mammifères','La baleine est un mammifère même si elle vit dans l’eau. Les mammifères nourrissent leurs petits avec du lait.'],
+ ['s-fish','Les poissons','Les poissons possèdent des nageoires et la plupart respirent grâce à des branchies. Cherche des caractéristiques du groupe, pas seulement un lieu de vie.'],
+ ['s-sun','Le Soleil','Une étoile produit de la lumière. Une planète reçoit la lumière d’une étoile. Cette différence aide à classer les astres.'],
+ ['s-moon','La Lune','Un satellite naturel tourne autour d’une planète. La Lune accompagne la Terre et ne produit pas elle-même sa lumière.'],
+ ['s-motion','Le mouvement','Une bille ronde roule plus facilement qu’une boîte sur une surface plane. La forme d’un objet influence son mouvement.'],
+ ['s-material','Les propriétés des matériaux','Une serviette peut absorber de l’eau, alors qu’une surface de verre lisse la laisse surtout glisser. Compare la propriété utile à la situation.'],
+ ['s-seed','La germination','Une graine peut produire une jeune racine puis d’autres parties de la plante. Observe les étapes de croissance plutôt que d’attendre un fruit immédiatement.'],
+ ['s-leaf','Les feuilles','Les feuilles reçoivent la lumière qui permet à la plante de fabriquer sa nourriture. Leur rôle diffère de celui des racines.'],
+ ['s-force','Les forces','Pousser un chariot peut le mettre en mouvement ou changer sa vitesse. Une force peut aussi changer la direction d’un objet.'],
+ ['s-evaporation','L’évaporation','Du linge humide sèche parce qu’une partie de son eau liquide passe dans l’air sous forme de vapeur. Le tissu n’absorbe pas magiquement toute l’eau.'],
+ ['s-food','Les relations alimentaires','Dans une chaîne « plante, chenille, oiseau », la chenille mange la plante et l’oiseau peut manger la chenille. Les liens indiquent qui nourrit qui.'],
+ ['s-observe','Les outils d’observation','Une loupe agrandit l’image d’un détail. Choisis un instrument selon ce que tu veux observer ou mesurer.'],
+ ['s-day','Le jour et la nuit','Éclaire un globe d’un seul côté et fais-le tourner : une région passe de la zone éclairée à la zone sombre. Le Soleil n’a pas besoin de s’éteindre.'],
+ ['s-circuit','Le circuit électrique','Le courant doit pouvoir suivre un chemin continu entre une pile et une petite ampoule. Une coupure du chemin empêche la circulation.'],
+ ['s-gravity','La gravité','Un objet lâché sans soutien tombe vers la Terre. Une force peut agir sur un objet même sans le toucher directement.'],
+ ['s-insulation','L’isolation thermique','Une couverture aide à garder la chaleur ; elle ne crée pas de chaleur comme une source de chauffage. Elle ralentit les échanges.'],
+ ['s-machine','La roue et l’axe','La roue d’un chariot tourne autour d’un axe. Cherche une pièce ronde et le centre autour duquel elle tourne.'],
+ ['s-mixture','La filtration','Une passoire retient de gros morceaux et laisse passer de l’eau. Un filtre plus fin peut retenir des particules plus petites, mais pas un sel dissous ordinaire.'],
+ ['s-pollination','Les fleurs et les insectes','En visitant des fleurs, un insecte peut récolter du nectar et transporter du pollen. Cela crée un lien entre sa nourriture et la reproduction des plantes.']
+]);
+defineConcepts('history',[
+ ['h-time','Le passé, le présent et le futur','Hier est dans le passé, maintenant est dans le présent et plus tard se situe dans le futur. Repère le moment dont parle la question.'],
+ ['h-family','L’histoire personnelle et familiale','Ton histoire personnelle peut être représentée depuis ta naissance. Les générations de ta famille te relient aussi à un passé plus ancien.'],
+ ['h-evidence','Les sources historiques','Une lettre et une photographie peuvent donner des indices différents sur un événement. Compare leur date, leur auteur et leur contexte avant de conclure.'],
+ ['h-artifact','Les vestiges et l’archéologie','Un ancien bol peut renseigner sur la nourriture ou les techniques de fabrication. Son lieu de découverte et les objets voisins aident aussi à l’interpréter.'],
+ ['h-longhouse','La maison longue','Les dimensions, les matériaux et les espaces d’une habitation donnent des indices sur les personnes qui y vivaient et leurs activités.','longhouse'],
+ ['h-agriculture','L’agriculture vers 1500','Pour cultiver, on choisit un terrain, on sème, on entretient puis on récolte. Les plantes cultivées dépendent de la société et du milieu étudiés.','iroquois'],
+ ['h-sedentary','La sédentarité','Une population sédentaire s’établit durablement dans un lieu. Cela ne veut pas dire que personne ne se déplace jamais pour d’autres activités.','iroquois'],
+ ['h-transport','Les transports d’autrefois','Une pagaie, une embarcation et un cours d’eau forment un ensemble adapté au déplacement sur l’eau. Compare les moyens de transport à leur milieu.'],
+ ['h-timeline','La ligne du temps','Sur une ligne du temps, 1800 se place avant 1900. Une durée se calcule en comparant deux dates, pas en additionnant les années.'],
+ ['h-motor','Les changements techniques','Un véhicule à moteur peut se déplacer autrement qu’un véhicule propulsé à la force des bras. Une invention peut modifier les façons de voyager.'],
+ ['h-food','Se nourrir autrefois','Pêcher, chasser, cueillir et cultiver permettent d’obtenir des aliments de façons différentes. Observe les ressources présentes et l’activité décrite.'],
+ ['h-oral','La tradition orale','Un récit peut être raconté par une génération puis transmis à la suivante. La parole permet de conserver des savoirs, des souvenirs et des histoires.','oral'],
+ ['h-trade','Le troc','Échanger un panier contre un autre objet est un exemple de troc. Chacun peut obtenir un bien qu’il ne fabrique pas ou qui vient d’ailleurs.','trade'],
+ ['h-nomadic','Le nomadisme','Un mode de vie nomade comprend des déplacements entre lieux de vie. Les ressources et les saisons peuvent influencer ces déplacements.','algonquian'],
+ ['h-algonquian','Les sociétés algonquiennes vers 1500','Pour comprendre un campement, observe l’abri, les ressources et la saison. Ne suppose pas que toutes les nations vivaient exactement de la même façon.','algonquian'],
+ ['h-territory','Les sociétés sur leur territoire','Le nom d’un fleuve ou d’une région peut aider à situer une société. Relie les informations historiques à une carte du territoire.','iroquois'],
+ ['h-resources','Les ressources et les modes de vie','Des arbres peuvent fournir du bois et de l’écorce ; des animaux peuvent fournir des peaux. Les habitants transforment les ressources disponibles.','iroquois'],
+ ['h-change','Changements et continuités','Deux images d’une rue peuvent montrer un nouveau bâtiment et une rivière restée au même endroit. Repère ce qui change et ce qui demeure.'],
+ ['h-context','Le contexte historique','Un objet fabriqué en 1500 ne peut pas dépendre d’une invention récente. La date, le lieu et les usages aident à comprendre une situation.'],
+ ['h-incas','Les Incas et leur territoire','Dans un relief montagneux, on doit adapter les routes et les cultures. Des terrasses peuvent créer des surfaces plus planes sur une pente.','incas'],
+ ['h-diversity','La diversité des sociétés','Deux sociétés peuvent partager certaines techniques et avoir des langues ou des modes de vie différents. Précise toujours de qui et de quelle époque tu parles.'],
+ ['h-egypt','L’Égypte ancienne','Les monuments, les objets et les textes permettent d’étudier des sociétés anciennes. Situe un monument sur une carte et dans son époque.','egypt'],
+ ['h-castle','Les châteaux forts','Un bâtiment avec de hauts murs et des tours peut être conçu pour protéger ses occupants. Relie sa forme à son usage.'],
+ ['h-printing','L’histoire du livre','Copier un texte à la main et reproduire plusieurs exemplaires avec une technique d’impression ne demandent pas le même travail. Observe ce que l’invention rend possible.']
+]);
+// Association explicite pour les questions de la première version.
+const ORIGINAL_CONCEPTS={
+ french:{easy:['f-noun','f-plural-s','f-determiner','f-punctuation','f-antonym','f-verb'],normal:['f-agreement','f-verb','f-plural-eau','f-inference','f-wordfamily','f-nous'],hard:['f-ils','f-noungroup','f-agreement','f-inference','f-future','f-synonym']},
+ english:{easy:['e-greeting','e-animal','e-colour','e-polite','e-number','e-animal'],normal:['e-fruit','e-question','e-plural','e-body','e-classroom','e-colour'],hard:['e-question','e-position','e-like','e-question','e-weather','e-have']},
+ geography:{easy:['g-continent','g-map','g-natural','g-cardinal','g-climate','g-country'],normal:['g-river','g-cardinal','g-capital','g-symbols','g-human','g-cardinal'],hard:['g-cardinal','g-continent','g-water','g-symbols','g-ocean','g-resources']},
+ science:{easy:['s-plant','s-insect','s-senses','s-water','s-reproduction','s-light'],normal:['s-insect','s-life','s-magnet','s-roots','s-water','s-light'],hard:['s-shadow','s-water','s-conductor','s-environment','s-life','s-experiment']},
+ history:{easy:['h-family','h-evidence','h-longhouse','h-agriculture','h-time'],normal:['h-agriculture','h-sedentary','h-transport','h-timeline','h-timeline'],hard:['h-agriculture','h-longhouse','h-evidence','h-timeline','h-motor']},
+ math:{easy:['m-shapes','m-fraction','m-place'],normal:['m-time','m-fraction','m-place'],hard:['m-perimeter','m-division','m-compare']}
+};
+const SUPPORT_CONCEPTS=new Map();
+for(const [subject,levels]of Object.entries(ORIGINAL_CONCEPTS))for(const [difficulty,ids]of Object.entries(levels))ids.forEach((id,i)=>SUPPORT_CONCEPTS.set(BANK[subject][difficulty][i][0],id));
+for(const [level,ids]of Object.entries({easy:['h-egypt','h-castle'],normal:['h-egypt','h-incas'],hard:['h-printing','h-incas']}))ids.forEach((id,i)=>SUPPORT_CONCEPTS.set(WORLD_BONUS[level][i][0],id));
+function resolveConcept(q){return q.concept||SUPPORT_CONCEPTS.get(q.prompt)}
+LEARNING_CONCEPTS['f-son-sont']={subject:'french',label:'Son ou sont',example:'« Son vélo » désigne le vélo d’une personne. « Ils sont prêts » contient le verbe être : on peut remplacer sont par étaient.'};
+LEARNING_CONCEPTS['s-needs']={subject:'science',label:'Les besoins des plantes',example:'Une plante a notamment besoin d’eau et de lumière. Pour comprendre un besoin, observe ce qui change si la plante ne le reçoit plus.'};
+LEARNING_CONCEPTS['s-source']={subject:'science',label:'Les sources de lumière',example:'Une bougie allumée produit de la lumière. Un objet éclairé, comme un livre, ne produit pas nécessairement lui-même la lumière reçue.'};
+LEARNING_CONCEPTS['g-waterbody']={subject:'geography',label:'Lacs et cours d’eau',example:'Une rivière coule dans un lit ; un lac est une étendue d’eau entourée de terre. Observe la forme du milieu décrit.'};
+SUPPORT_CONCEPTS.set(BANK.science.easy[0][0],'s-needs');
+SUPPORT_CONCEPTS.set(BANK.science.easy[5][0],'s-source');
+const CONCEPT_RESOURCES={
+ 'english-plural':{title:'British Council Kids · Noms au singulier et au pluriel',url:'https://learnenglishkids.britishcouncil.org/grammar-vocabulary/grammar-practice/nouns-countable-uncountable',description:'Une fiche avec exemples et activités en anglais, à explorer avec un adulte.'},
+ addition:{title:'Alloprof · Comment additionner des nombres ?',url:'https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques/additionner-des-nombres-1re-annee-et-2e-annee-m1628p12',description:'Des dessins et une démarche pour revoir le sens de l’addition au primaire.'},
+ cardinal:{title:'Alloprof · Se déplacer dans un plan',url:'https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques/se-deplacer-dans-un-plan-1er-cycle-m1709p12',description:'Une fiche du primaire sur les déplacements et les points cardinaux.'},
+ iroquois:{title:'RÉCIT · Un mode de vie sédentaire',url:'https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/un-mode-de-vie-sedentaire',description:'Les villages et l’agriculture de sociétés iroquoiennes vers 1500.'},
+ longhouse:{title:'RÉCIT · La vie dans une maison longue',url:'https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/la-vie-dans-une-maison-longue',description:'Des informations sur les habitations et la vie quotidienne vers 1500.'},
+ oral:{title:'RÉCIT · La tradition orale',url:'https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/la-tradition-orale-la-parole-est-reine',description:'Comment les récits et les savoirs étaient transmis par la parole.'},
+ trade:{title:'RÉCIT · Le troc',url:'https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/le-troc-des-echanges-entre-nations',description:'Les échanges d’objets et de ressources entre groupes.'},
+ algonquian:{title:'RÉCIT · Les Algonquiens vers 1500',url:'https://primaire.recitus.qc.ca/sujet/organisation/algonquiens-1500',description:'Les territoires, les habitations et les activités de sociétés algonquiennes.'},
+ incas:{title:'RÉCIT · Les Incas vers 1500',url:'https://primaire.recitus.qc.ca/sujet/organisation/incas-1500',description:'Le territoire, les techniques et les activités des Incas.'},
+ egypt:{title:'Lumni · L’Égypte',url:'https://www.lumni.fr/dossier/l-egypte',description:'Un dossier sur l’Égypte ancienne à découvrir avec un adulte.'},
+ castle:{title:'Lumni · La vie au temps des châteaux forts',url:'https://www.lumni.fr/programme/la-vie-au-temps-des-chateaux-forts',description:'Des vidéos pour découvrir les bâtiments et la vie de cette époque.'},
+ printing:{title:'Lumni · L’histoire de l’écriture',url:'https://www.lumni.fr/article/l-histoire-de-l-ecriture',description:'Des repères pour explorer l’histoire des textes et des livres.'}
+};
+LEARNING_CONCEPTS['h-castle'].resource='castle';LEARNING_CONCEPTS['h-printing'].resource='printing';

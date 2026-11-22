@@ -1,9 +1,9 @@
 /* Aide pédagogique rédigée pour les questions du jeu. Aucun clavardage externe. */
 const COMPANIONS={
- '🦊':{name:'Milo',animal:'le renard',color:'#edb482',background:'#fff1df'},
- '🐼':{name:'Pico',animal:'le panda',color:'#91baa0',background:'#eaf6ed'},
- '🐸':{name:'Lili',animal:'la grenouille',color:'#a7be72',background:'#f0f7df'},
- '🐱':{name:'Nino',animal:'le chat',color:'#bea0df',background:'#f3ebfc'}
+ '🦊':{name:'Milo',animal:'le renard',color:'#dc9848',background:'#ffe3bf'},
+ '🐼':{name:'Pico',animal:'le panda',color:'#52966c',background:'#d5eddd'},
+ '🐸':{name:'Lili',animal:'la grenouille',color:'#85a741',background:'#e5f0c5'},
+ '🐱':{name:'Nino',animal:'le chat',color:'#9670c6',background:'#e8d8fa'}
 };
 const REPHRASES={
  french:{
@@ -158,73 +158,12 @@ const LEARNING_RESOURCES={
  history:[{title:'RÉCIT · Sociétés et territoires',url:'https://primaire.recitus.qc.ca/',description:'Des textes et des images sur les sociétés étudiées au primaire.'}]
 };
 function getLearningResources(q,subject){
- if(q.visual==='🧭')return[{title:'Alloprof · Se déplacer dans un plan',url:'https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques/se-deplacer-dans-un-plan-1er-cycle-m1709p12',description:'Une fiche du primaire avec les points cardinaux et la rose des vents.'}];
- if(subject==='history'&&/iroquoi|sœurs|sédentaire/i.test(q.prompt))return[{title:'RÉCIT · Un mode de vie sédentaire',url:'https://primaire.recitus.qc.ca/sujet/organisation/iroquoiens-1500/content/un-mode-de-vie-sedentaire',description:'Découvre les villages et les cultures des Iroquoiens vers 1500.'}];
- if(q.bonus&&/inca/i.test(q.prompt))return[{title:'RÉCIT · Les Incas vers 1500',url:'https://primaire.recitus.qc.ca/sujet/organisation/incas-1500',description:'Les territoires et la vie quotidienne des Incas, pour le 2e cycle.'}];
- if(q.bonus&&/Gizeh|pyramides/i.test(q.prompt))return[{title:'Lumni · L’Égypte',url:'https://www.lumni.fr/dossier/l-egypte',description:'Pour aller plus loin sur l’Égypte ancienne, avec un adulte.'}];
- return LEARNING_RESOURCES[subject]||[];
+ const concept=LEARNING_CONCEPTS[resolveConcept(q)],resource=CONCEPT_RESOURCES[concept?.resource];
+ return resource?[resource]:(LEARNING_RESOURCES[subject]||[]);
 }
-function getLearningExample(q,subject){const text=q.prompt;
- if(subject==='math'){
-  if(q.type==='number'&&q.visual.includes('+'))return 'Avec 23 + 14, commence par 3 + 4 = 7 unités, puis 2 + 1 = 3 dizaines. Tu obtiens 37. Essaie cette méthode avec les nombres de ton défi.';
-  if(/coquillages/.test(text))return 'Si tu as 18 autocollants et que tu en donnes 5, il en reste 18 − 5 = 13. Repère de la même façon le nombre de départ et celui qu’on enlève.';
-  if(/paniers/.test(text))return 'Deux boîtes de cinq crayons font 5 + 5 = 10 crayons. C’est aussi 2 × 5. Dans ton défi, cherche les groupes et le nombre dans chaque groupe.';
-  if(/fraction|moitié|pizza/.test(text))return 'Un gâteau coupé en trois parts égales donne des tiers. Une part s’écrit 1/3 : en haut, les parts choisies ; en bas, toutes les parts égales.';
-  if(/périmètre/.test(text))return 'Pour un rectangle de 5 cm sur 2 cm, fais le tour : 5 + 2 + 5 + 2 = 14 cm. N’oublie aucun côté.';
-  if(/partages/.test(text))return 'Partager 15 jetons entre 3 personnes, c’est faire 3 groupes égaux. Chacun reçoit 5 jetons, car 3 × 5 = 15.';
-  if(/h et|minutes/.test(text))return 'Si une activité commence à 9 h et dure 15 minutes, elle finit à 9 h 15. Avance sur l’horloge de la durée indiquée.';
-  if(/forme/.test(text))return 'Un carré a quatre côtés droits. Pour reconnaître une autre forme, compte aussi tous ses côtés.';
-  return 'Dans 256, il y a 2 centaines, 5 dizaines et 6 unités. Pour comparer 256 et 263, les centaines sont égales : on compare ensuite les dizaines.';
- }
- if(subject==='french'){
-  if(/contraire/.test(text))return 'Le contraire de « chaud » est « froid ». Les deux mots expriment des idées opposées.';
-  if(/synonyme/.test(text))return '« Petit » et « minuscule » ont un sens proche : ce sont des synonymes. Cherche une paire semblable dans ton défi.';
-  if(/famille/.test(text))return '« Chant », « chanter » et « chanteur » ont une partie commune et un sens lié. Ils appartiennent à une même famille de mots.';
-  if(/verbe|que fait|Nous|nous|renards/i.test(text))return 'Dans « Les oiseaux chantent », l’action est « chantent ». Le sujet est au pluriel ; le verbe doit aller avec ce sujet.';
-  if(/pluriel|fleurs|phrase bien écrite/.test(text))return 'On écrit « un petit chien » et « des petits chiens ». Quand il y en a plusieurs, regarde ce qui change dans les mots.';
-  if(/déterminant/.test(text))return 'On peut dire « une table » et « un crayon ». Le petit mot placé devant le nom doit aller avec son genre et son nombre.';
-  if(/Lina|Sam/.test(text))return 'Si un personnage met son pyjama et se glisse dans son lit, tu peux déduire qu’il va dormir. Utilise les indices du texte de la même façon.';
-  if(/futur/.test(text))return '« Bientôt, nous partirons » parle de ce qui arrivera plus tard. Les mots qui indiquent le temps peuvent t’aider.';
-  if(/signe/.test(text))return 'Une phrase peut raconter, s’exclamer ou poser une question. Lis-la avec la bonne intonation pour choisir sa ponctuation.';
-  return 'Un nom sert à désigner une personne, un animal, une chose ou un lieu : « école » est un nom de lieu.';
- }
- if(subject==='english'){
-  if(/has|have|She/.test(text))return '« I have a book » signifie « J’ai un livre ». Avec « he », on dit « He has a book ». Regarde le sujet avant de choisir le verbe.';
-  if(/deux|two/.test(text))return 'Un livre se dit « a book ». Plusieurs livres se dit « books ». En anglais, beaucoup de noms prennent un s au pluriel.';
-  if(/under/.test(text))return '« On » signifie « sur » et « next to » signifie « à côté de ». Les petits mots de position indiquent où se trouve un objet.';
-  if(/How|What|name|réponse convient/i.test(text))return 'À « What color is it? », on répond par une couleur. Commence par comprendre quel renseignement la question demande.';
-  if(/phrase|signifie|Open/.test(text))return 'Dans « I see a bird », « I » signifie « je », « see » signifie « vois » et « bird » signifie « oiseau ». Cherche les mots que tu connais.';
-  return 'Le mot anglais « bird » désigne un oiseau. Pour apprendre un mot, associe-le à une image ou à un geste, puis prononce-le doucement.';
- }
- if(subject==='geography'){
-  if(q.visual==='🧭')return 'Sur la rose des vents du jeu, E et O sont face à face. Deux directions opposées sont de part et d’autre du centre. Utilise le même repère pour ton défi.';
-  if(/légende|symbole|tente/.test(text))return 'Un petit arbre sur une carte pourrait indiquer une forêt. La légende t’explique le sens de chaque symbole.';
-  if(/naturel|naturelle|paysage|ressource/.test(text))return 'Un lac est un élément naturel ; un pont est une construction humaine. Demande-toi d’où vient l’élément observé.';
-  if(/continent|pays|capitale|océan/.test(text))return 'Une ville se trouve dans une région ou une province, qui fait partie d’un pays. Plusieurs pays peuvent être sur un même continent. Ce sont des échelles différentes.';
-  if(/hiver/.test(text))return 'Quand il pleut, un imperméable protège de la pluie. De la même façon, choisis un vêtement adapté à la météo décrite.';
-  return 'Pour comprendre un lieu, regarde ses cours d’eau, ses habitations et ses routes. Chaque détail t’apprend quelque chose sur le territoire.';
- }
- if(subject==='science'){
-  if(/plante|racines|croissance/.test(text))return 'Pour savoir si la lumière aide une plante, garde la même terre et la même quantité d’eau pour deux plantes. Change seulement la lumière et observe.';
-  if(/insecte|pattes/.test(text))return 'Pour classer un animal, observe ses caractéristiques : son nombre de pattes, ses ailes et les parties de son corps. Un seul détail ne suffit pas toujours.';
-  if(/eau|glace|glaçon/.test(text))return 'Un glaçon est solide ; l’eau dans un verre est liquide. Une même matière peut changer d’état lorsqu’elle se réchauffe ou se refroidit.';
-  if(/chenille|papillon|œufs/.test(text))return 'Une grenouille commence sa vie dans un œuf, puis devient un têtard. Les animaux peuvent changer beaucoup en grandissant.';
-  if(/lumière|ombre|transparent/.test(text))return 'Place une feuille de carton devant une lampe : elle bloque la lumière. Un objet transparent, lui, laisse passer la lumière.';
-  if(/aimant|conducteur|matériau/.test(text))return 'Le bois, le verre et les métaux n’ont pas les mêmes propriétés. Choisis la propriété utile à l’expérience décrite.';
-  if(/ressources/.test(text))return 'Utiliser le verso d’une feuille avant de la recycler permet d’économiser du papier. Pense aux gestes qui évitent le gaspillage.';
-  return 'Pour sentir le parfum d’une fleur, tu utilises ton odorat. Chaque sens t’aide à obtenir un type d’information sur ce qui t’entoure.';
- }
- if(/année|ordre|temps|premier|autrefois/.test(text))return 'Sur une ligne du temps, 1800 se place avant 1900, puis 2000 vient après. Pour ton histoire personnelle, commence aussi par ce qui est arrivé le plus tôt.';
- if(/trace|passé|document|objet/.test(text))return 'Un vieux journal, une lettre ou une photographie sont des traces du passé. Ils peuvent nous renseigner sur la vie à une autre époque.';
- return 'Pour comprendre une société d’autrefois, demande-toi où les gens vivaient, comment ils se nourrissaient et comment ils se déplaçaient. Regarde quel aspect la question te demande.';
-}
+function getLearningExample(q){return LEARNING_CONCEPTS[resolveConcept(q)]?.example||'Relis la consigne avec un adulte pour préciser ce qu’on te demande.'}
 function getQuestionSupport(q,subject){
- let rephrase=SUPPORT_REPHRASES.get(q.prompt);
- if(q.type==='number'){
-  if(q.visual.includes('+'))rephrase=`Trouve le total quand tu réunis les deux quantités : ${q.visual}.`;
-  else if(/coquillages/.test(q.prompt)){const [a,b]=q.prompt.match(/\d+/g);rephrase=`Au départ, il y a ${a} coquillages. On en enlève ${b}. Quelle quantité reste-t-il ?`}
-  else if(/paniers/.test(q.prompt)){const [a,b]=q.prompt.match(/\d+/g);rephrase=`Tu as ${a} groupes de ${b} pommes. Combien cela donne-t-il si tu réunis tous les groupes ?`}
- }
- return{rephrase:rephrase||'Repère ce qu’on te demande, puis regarde les choix un à un. Tu peux aussi demander un indice.',example:getLearningExample(q,subject),hint:q.hint,explanation:q.explanation,resources:getLearningResources(q,subject)};
+ const concept=LEARNING_CONCEPTS[resolveConcept(q)];
+ return{concept:resolveConcept(q),conceptLabel:concept?.label||'',rephrase:q.rephrase||SUPPORT_REPHRASES.get(q.prompt)||'',example:q.example||getLearningExample(q),hint:q.hint,explanation:q.explanation,resources:getLearningResources(q,subject),generalResources:!CONCEPT_RESOURCES[concept?.resource]};
 }
 if(typeof module!=='undefined')module.exports={COMPANIONS,REPHRASES,WORLD_REPHRASES,SUPPORT_REPHRASES,MATH_REPHRASES,getQuestionSupport};

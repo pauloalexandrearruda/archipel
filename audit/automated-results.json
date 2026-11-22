@@ -1,0 +1,68 @@
+{
+  "subjects": [
+    {
+      "id": "french",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
+    },
+    {
+      "id": "math",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
+    },
+    {
+      "id": "english",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
+    },
+    {
+      "id": "history",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 60
+    },
+    {
+      "id": "science",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
+    },
+    {
+      "id": "geography",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
+    }
+  ],
+  "authored": 330,
+  "sampled": 9000,
+  "shuffleChecks": 18,
+  "concepts": 156
+}
