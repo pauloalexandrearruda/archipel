@@ -32,15 +32,15 @@ const report=vm.runInContext(`(()=>{
    }
    const orders=new Set(),bonusPositions=new Set();
    for(let i=0;i<100;i++){
-    const questions=getQuestions(subject.id,difficulty);assert.equal(questions.length,5);assert.equal(new Set(questions.map(q=>q.prompt)).size,5);
+    const questions=getQuestions(subject.id,difficulty);assert.equal(questions.length,10);assert.equal(new Set(questions.map(q=>q.prompt)).size,10);
     orders.add(questions.map(q=>q.prompt).join('|'));
-    const replay=getQuestions(subject.id,difficulty,questions.map(q=>q.prompt));assert(replay.every(q=>!questions.some(previous=>previous.prompt===q.prompt)),'Immediate repeat despite available questions');
+    const replay=getQuestions(subject.id,difficulty,questions.map(q=>q.prompt));const repeats=replay.filter(q=>questions.some(previous=>previous.prompt===q.prompt)).length;assert.equal(repeats,['math','history'].includes(subject.id)?0:2,'Repeat count exceeds the minimum allowed by the pool');
     if(subject.id==='history'){assert.equal(questions.filter(q=>q.bonus).length,1);bonusPositions.add(questions.findIndex(q=>q.bonus))}
     for(const q of questions){assert(q.type==='number'||q.options.includes(q.answer));const help=getQuestionSupport(q,subject.id);assert(help.rephrase&&help.example&&help.resources.length,'Incomplete sampled help');report.sampled++;
      if(q.type==='number'){const numbers=q.prompt==='Combien cela fait-il ?'?q.visual.match(/\\d+/g).map(Number):q.prompt.match(/\\d+/g).map(Number);const expected=q.concept==='m-add'?numbers[0]+numbers[1]:q.concept==='m-subtract'?numbers[0]-numbers[1]:numbers[0]*numbers[1];assert.equal(q.answer,expected);assert(Number.isInteger(q.answer)&&q.answer>=0);if(q.concept==='m-add')assert(q.visualAlt.includes(String(numbers[0]))&&q.visualAlt.includes(String(numbers[1])),'Missing accessible calculation')}
     }
    }
-   assert(orders.size>10,'Question order is fixed');if(subject.id==='history')assert.equal(bonusPositions.size,5,'Bonus always in same position');report.shuffleChecks++;
+   assert(orders.size>10,'Question order is fixed');if(subject.id==='history')assert.equal(bonusPositions.size,10,'Bonus does not reach every question position');report.shuffleChecks++;
   }
   assert(unique.size>=50,'Less than 50 distinct questions '+subject.id);report.subjects.push({id:subject.id,levels,uniqueCore:unique.size,total:getSubjectQuestionCount(subject.id)});
  }
@@ -52,9 +52,10 @@ const report=vm.runInContext(`(()=>{
  const have=fromTuple(BANK.english.hard.find(t=>t[0].includes('She ___')));assert.equal(getQuestionSupport(have,'english').concept,'e-have');
  // Chaque emplacement de réponse est possible après mélange, sans modifier la correction.
  const raw=fromTuple(BANK.french.easy[0]),positions=new Set();for(let i=0;i<100;i++){const options=shuffle(raw.options);assert(options.includes(raw.answer));positions.add(options.indexOf(raw.answer))}assert.equal(positions.size,4);
- assert.deepEqual([0,1,2,3,4,5].map(starsForScore),[0,1,1,2,2,3]);
- const a={progress:{},runs:0},b={progress:{},runs:0};recordGame(a,'french','easy',5);recordGame(a,'french','easy',1);recordGame(a,'french','hard',3);assert.equal(a.runs,3);assert.equal(a.progress['french:easy'].stars,3);assert.equal(a.progress['french:easy'].best,5);assert.equal(a.progress['french:hard'].stars,2);assert.equal(Object.keys(b.progress).length,0);
+ assert.deepEqual(Array.from({length:11},(_,score)=>starsForScore(score)),[0,1,1,1,1,1,2,2,2,2,3]);
+ const a={progress:{},runs:0},b={progress:{},runs:0};recordGame(a,'french','easy',10);recordGame(a,'french','easy',1);recordGame(a,'french','hard',6);assert.equal(a.runs,3);assert.equal(a.progress['french:easy'].stars,3);assert.equal(a.progress['french:easy'].best,10);assert.equal(a.progress['french:hard'].stars,2);assert.equal(Object.keys(b.progress).length,0);
  assert.deepEqual(normalizeProgress(JSON.parse(JSON.stringify(a.progress))),a.progress);
+ const legacy={progress:normalizeProgress({'english:normal':{best:4,stars:2,plays:2}})};assert.equal(legacy.progress['english:normal'].total,5);recordGame(legacy,'english','normal',7);assert.equal(legacy.progress['english:normal'].best,4);assert.equal(legacy.progress['english:normal'].total,5);recordGame(legacy,'english','normal',9);assert.equal(legacy.progress['english:normal'].best,9);assert.equal(legacy.progress['english:normal'].total,10);assert.equal(legacy.progress['english:normal'].plays,4);assert.equal(legacy.progress['english:normal'].stars,2);assert.deepEqual(normalizeProgress(JSON.parse(JSON.stringify(legacy.progress))),legacy.progress);
  const repaired=normalizeProgress({'french:easy':{plays:1,best:99,stars:-9},'math:normal':{plays:'bad',best:4},invalid:{plays:1,best:5}});assert.equal(repaired['french:easy'].stars,3);assert.equal(Object.keys(repaired).length,1);
  report.concepts=report.concepts.size;return report;
 })()`,context);

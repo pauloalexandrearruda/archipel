@@ -12,8 +12,8 @@ function companionContext(){const p=currentPlayer(),active=quiz&&$('quiz-dialog'
 function companionMessage(mode,context){
  const {quiz:active,question:q,name,subject}=context;
  if(!q){
-  if(mode==='play')return{title:'Une île, cinq petits défis',text:`${name}, choisis une île sur la carte. Lis une question, prends le temps de réfléchir, puis choisis une réponse. Je suis là si tu bloques !`};
-  if(mode==='stars')return{title:'Tes découvertes deviennent des étoiles',text:'Une partie donne une étoile pour 1 ou 2 bonnes réponses, deux étoiles pour 3 ou 4 et trois étoiles pour 5. Ton carnet garde ta meilleure récolte pour chaque île et chaque difficulté.'};
+  if(mode==='play')return{title:'Une île, dix petits défis',text:`${name}, choisis une île sur la carte. Lis une question, prends le temps de réfléchir, puis choisis une réponse et confirme ton choix. Je suis là si tu bloques !`};
+  if(mode==='stars')return{title:'Tes découvertes deviennent des étoiles',text:'Une partie donne une étoile pour 1 à 5 bonnes réponses, deux étoiles pour 6 à 9 et trois étoiles pour 10. Ton carnet garde ta meilleure récolte pour chaque île et chaque difficulté.'};
   if(mode==='resources')return{title:'De belles pistes pour apprendre',text:'Choisis une matière pour explorer ses ressources. Dans une partie, je te proposerai des références liées au défi.',resources:Object.values(LEARNING_RESOURCES).flat()};
   return{title:`Bonjour, ${name} !`,text:'Je suis ton compagnon d’exploration. Choisis une île et je pourrai t’expliquer les consignes, te donner un indice ou te montrer un exemple. Tu peux avancer à ton rythme.'};
  }
@@ -34,7 +34,7 @@ function renderCompanionPanel(){
  $('companion-launcher').setAttribute('aria-expanded',String(companionOpen));
  $('profile-button').setAttribute('aria-label',`Changer le profil de ${context.name||'l’explorateur'}`);
  companion.dataset.expanded=String(companionOpen);$('companion-panel').hidden=!companionOpen;
- $('companion-context').innerHTML=q?`<span>${context.quiz.subject.name} · ${context.quiz.index+1} / 5</span><p>${escapeHTML(q.prompt)}${q.type==='number'&&q.prompt==='Combien cela fait-il ?'?` ${escapeHTML(q.visual)}`:''}</p>`:`<span>L’ARCHIPEL DE ${escapeHTML(context.name.toLocaleUpperCase('fr-CA'))}</span><p>Chaque petite découverte compte.</p>`;
+ $('companion-context').innerHTML=q?`<span>${context.quiz.subject.name} · ${context.quiz.index+1} / ${context.quiz.questions.length}</span><p>${escapeHTML(q.prompt)}${q.type==='number'&&q.prompt==='Combien cela fait-il ?'?` ${escapeHTML(q.visual)}`:''}</p>`:`<span>L’ARCHIPEL DE ${escapeHTML(context.name.toLocaleUpperCase('fr-CA'))}</span><p>Chaque petite découverte compte.</p>`;
  const message=companionMessage(companionAction,context);
  $('companion-response').innerHTML=`<span class="companion-message-title" tabindex="-1">${escapeHTML(message.title)}</span>${message.answer!==undefined?`<div class="companion-answer">La bonne réponse : <strong>${escapeHTML(message.answer)}</strong></div>`:''}<p>${escapeHTML(message.text)}</p>${message.resources?`<ul class="companion-resources">${message.resources.map(r=>`<li><a href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(r.title)}<span class="sr-only"> (nouvel onglet)</span></a><p>${escapeHTML(r.description)}</p></li>`).join('')}</ul>`:''}`;
  const actions=q?[

@@ -1,4 +1,5 @@
 /* Questions originales. L'histoire du monde est identifiée comme enrichissement. */
+const ROUND_SIZE = 10;
 const SUBJECTS = [
  {id:'french',name:'Français',symbol:'Aa',color:'#a9366c',bg:'#fbeaf1',title:'La forêt des mots',cheer:'Les mots n’ont plus de secrets pour toi !'},
  {id:'math',name:'Mathématiques',symbol:'＋',color:'#895b0e',bg:'#fff4d8',title:'Le pic des nombres',cheer:'Tu fais des merveilles avec les nombres !'},
@@ -169,15 +170,15 @@ function makeMath(difficulty,fullPool=false){
  const sub={type:'number',concept:'m-subtract',rephrase:`Au départ, il y a ${a} coquillages. On en enlève ${b}. Combien en reste-t-il ?`,prompt:`Milo a ${a} coquillages. Il en donne ${b}. Combien lui en reste-t-il ?`,visual:'🐚',answer:a-b,hint:'Quand on donne des objets, on en a moins : fais une soustraction.',explanation:`On enlève ${b} à ${a} : ${a} − ${b} = ${a-b}.`};
  const mult={type:'number',concept:'m-multiply',rephrase:`Tu as ${m} groupes de ${n} pommes. Combien y a-t-il de pommes dans tous les groupes réunis ?`,prompt:`Il y a ${m} paniers contenant chacun ${n} pommes. Combien y a-t-il de pommes en tout ?`,visual:`${m} × ${n}`,answer:m*n,hint:`Tu peux additionner ${n} un total de ${m} fois.`,explanation:`${m} groupes de ${n}, c’est ${m} × ${n} = ${m*n} pommes.`};
  const choices=BANK.math[difficulty];
- const pool=shuffle([add,sub,mult,...choices.map(fromTuple)]);return fullPool?pool:pool.slice(0,5);
+ const pool=shuffle([add,sub,mult,...choices.map(fromTuple)]);return fullPool?pool:pool.slice(0,ROUND_SIZE);
 }
 function getQuestions(subject,difficulty,recent=[]){
  const previous=new Set(Array.isArray(recent)?recent:[]);
  const pick=(pool,count)=>{const mixed=shuffle(pool);return[...mixed.filter(q=>!previous.has(q.prompt)),...mixed.filter(q=>previous.has(q.prompt))].slice(0,count)};
  let selected;
- if(subject==='math')selected=pick(makeMath(difficulty, true),5);
- else if(subject==='history'){selected=pick(BANK.history[difficulty].map(fromTuple),4);selected.push(...pick(WORLD_BONUS[difficulty].map(t=>({...fromTuple(t),bonus:true})),1))}
- else selected=pick(BANK[subject][difficulty].map(fromTuple),5);
+ if(subject==='math')selected=pick(makeMath(difficulty, true),ROUND_SIZE);
+ else if(subject==='history'){selected=pick(BANK.history[difficulty].map(fromTuple),ROUND_SIZE-1);selected.push(...pick(WORLD_BONUS[difficulty].map(t=>({...fromTuple(t),bonus:true})),1))}
+ else selected=pick(BANK[subject][difficulty].map(fromTuple),ROUND_SIZE);
  return shuffle(selected).map(q=>q.type==='choice'?{...q,options:shuffle(q.options)}:q);
 }
 if(typeof module!=='undefined')module.exports={SUBJECTS,DIFFICULTIES,BANK,WORLD_BONUS,getQuestions,makeMath};

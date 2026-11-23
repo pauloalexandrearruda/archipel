@@ -2,3 +2,4 @@ node_modules/
 .sites-runtime/
 *.tar.gz
 *.zip
+!/project-backups/exports/*.tar.gz
