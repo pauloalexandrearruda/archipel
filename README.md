@@ -6,7 +6,7 @@ Jeu web indépendant en français pour réviser des notions de 3e année du prim
 
 Le dossier `dist` contient le site complet, sans installation ni compilation. Ouvrir `dist/index.html`, ou lancer `node preview.mjs` puis visiter http://localhost:4173.
 
-Chaque enfant choisit son prénom, son compagnon (renard, panda, grenouille ou chat) et son rythme : Tout doux, Aventure ou Super défi. Une partie comporte cinq questions. Les meilleurs résultats sont sauvegardés par joueur, matière et difficulté dans ce navigateur. Une partie inachevée ne compte pas comme terminée et ne survit pas à un rechargement ; la confirmation de sortie permet de reprendre sans perdre la réponse saisie.
+Chaque enfant choisit son prénom, son compagnon (renard, panda, grenouille ou chat) et son rythme : Tout doux, Aventure ou Super défi. Une partie comporte dix questions. Pour chaque question, on choisit une réponse puis on clique sur « Confirmer ma réponse ». Le choix reste modifiable avant confirmation. Les meilleurs résultats sont sauvegardés par joueur, matière et difficulté dans ce navigateur. Les anciens scores sur cinq sont conservés avec leur dénominateur et comparés aux nouveaux sur dix en proportion. Une partie inachevée ne compte pas comme terminée et ne survit pas à un rechargement ; la confirmation de sortie permet de reprendre sans perdre la réponse saisie.
 
 Le bouton lune/soleil change le thème depuis la carte ou pendant le quiz. Le choix reste enregistré sur cet appareil ; sans choix explicite, le thème suit la préférence du système.
 
@@ -22,9 +22,9 @@ Le bouton lune/soleil change le thème depuis la carte ou pendant le quiz. Le ch
 | Géographie | 18 | 18 | 18 | 54 |
 | **Total** | **110** | **110** | **110** | **330** |
 
-Les 60 questions d’histoire comprennent six découvertes du monde en enrichissement. Chaque partie d’histoire tire quatre questions principales et une découverte, placée à une position aléatoire. Les mathématiques ajoutent aussi des calculs générés.
+Les 60 questions d’histoire comprennent six découvertes du monde en enrichissement. Chaque partie d’histoire tire neuf questions principales et une découverte, placée à une position aléatoire. Les mathématiques ajoutent aussi des calculs générés.
 
-Les questions et les choix sont mélangés à chaque partie. Le tirage privilégie les questions absentes de la partie précédente du même joueur, dans la même matière et difficulté. Cela évite une répétition immédiate sans imposer un ordre fixe pour toute la banque.
+Les questions et les choix sont mélangés à chaque partie. Le tirage privilégie les questions absentes de la partie précédente du même joueur, dans la même matière et difficulté. Le tirage limite ainsi les répétitions au minimum possible : avec 18 questions par niveau et des parties de dix questions, deux questions peuvent revenir à la partie suivante.
 
 Le compagnon flottant suit l’avatar choisi et la question courante. Il propose une reformulation, un indice, un exemple correspondant à la notion, des références et le raisonnement après validation. Les exemples utilisent des notions explicites, sans détection approximative par mots-clés. Certaines références sont des leçons ciblées ; les autres sont annoncées comme des portails de matière.
 
@@ -45,7 +45,7 @@ Ce jeu ne couvre pas toute l’année scolaire et n’est pas une évaluation mi
 
 ## Vérifier
 
-Lancer `node tests/audit.cjs`. Ce contrôle examine toute la banque et 9 000 questions tirées sur les 18 combinaisons matière/difficulté. Il vérifie la présence des aides, les choix distincts, les calculs, les tirages, la répartition du bonus, la conservation des meilleurs scores et l’isolation des progressions. Il contient une régression pour « I have two ___ » : l’exemple doit porter sur le pluriel.
+Lancer `node tests/audit.cjs`. Ce contrôle examine toute la banque et 18 000 questions tirées sur les 18 combinaisons matière/difficulté. Il vérifie la présence des aides, les choix distincts, les calculs, les tirages, la répartition du bonus, la conservation des meilleurs scores et l’isolation des progressions. Il contient une régression pour « I have two ___ » : l’exemple doit porter sur le pluriel.
 
 Les résultats reproductibles sont écrits dans `audit/automated-results.json`. `audit/question-review.json` contient les 330 questions avec réponse, notion, reformulation, indice, exemple, explication et références. Consulter `AUDIT.md` pour les contrôles manuels et leurs limites.
 

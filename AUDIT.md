@@ -2,7 +2,7 @@
 
 ## Résultat
 
-La banque contient 330 questions rédigées, réparties entre six matières et trois difficultés : 54 par matière, sauf l’histoire qui compte 54 questions principales et six découvertes du monde. Les mathématiques comportent aussi des calculs générés. Les questions, leurs choix et la position du bonus d’histoire sont mélangés. Les questions de la partie précédente du même joueur et du même niveau sont évitées lorsque la banque le permet.
+La banque contient 330 questions rédigées, réparties entre six matières et trois difficultés : 54 par matière, sauf l’histoire qui compte 54 questions principales et six découvertes du monde. Les mathématiques comportent aussi des calculs générés. Les questions, leurs choix et la position du bonus d’histoire sont mélangés. Chaque partie comporte dix questions. Le tirage privilégie les questions absentes de la partie précédente du même joueur et du même niveau. Avec 18 questions fixes par niveau, deux répétitions sont nécessaires pour une seconde partie de dix questions ; le contrôle vérifie ce minimum.
 
 Les contrôles automatisés passent. La relecture du contenu et les essais dans le navigateur ont conduit aux corrections ci-dessous. Cet audit constitue une vérification du jeu et de sa banque ; ce n’est pas une validation pédagogique officielle.
 
@@ -18,8 +18,12 @@ Les contrôles automatisés passent. La relecture du contenu et les essais dans 
 
 ## Parcours et sauvegardes
 
+- Une sélection ne valide plus la réponse : le bouton « Confirmer ma réponse » est désactivé tant qu’aucun choix n’est fait. Le choix peut être modifié avec la souris, le toucher ou les touches 1 à 4. La correction, le score et la progression ne changent qu’après confirmation.
+- Une partie complète de dix questions a été jouée dans le navigateur. La sélection d’abord erronée a été changée avant validation ; la confirmation a évalué le dernier choix. Les dix progressions, le résultat sur dix et sa sauvegarde après rechargement ont été vérifiés.
+- La saisie numérique nécessite elle aussi une confirmation. Un texte non numérique est bloqué ; une valeur valide reste modifiable et survit à la pause avant confirmation.
+- Les anciens scores sur cinq conservent leur valeur et leurs étoiles. Ils sont comparés en proportion aux nouveaux scores sur dix. Les seuils deviennent 1 à 5 bonnes réponses pour une étoile, 6 à 9 pour deux et 10 pour trois.
 - La confirmation de sortie utilise un dialogue distinct. Reprendre conserve la réponse numérique saisie, la correction déjà affichée et le contexte du compagnon.
-- La progression atteint cinq questions terminées après la dernière validation.
+- La progression atteint dix questions terminées après la dernière validation.
 - Une partie terminée est comptabilisée une seule fois. Rejouer conserve le meilleur score et les meilleures étoiles.
 - Les résultats sont séparés par profil, matière et difficulté. Les données de progression invalides sont normalisées au chargement.
 - Les parties abandonnées ne donnent pas d’étoiles et n’augmentent pas le nombre de parties terminées.
@@ -35,7 +39,7 @@ Les contrôles automatisés passent. La relecture du contenu et les essais dans 
 
 ## Vérifications réalisées
 
-`node tests/audit.cjs` vérifie toute la banque ainsi que 9 000 questions tirées sur les 18 combinaisons matière/difficulté. Le contrôle inclut les choix distincts, la correction après mélange, les calculs, les aides obligatoires, les répétitions immédiates, les cinq positions possibles du bonus, les étoiles, les meilleurs scores et la normalisation des sauvegardes. La syntaxe de tous les fichiers JavaScript a été vérifiée avec `node --check`.
+`node tests/audit.cjs` vérifie toute la banque ainsi que 18 000 questions tirées sur les 18 combinaisons matière/difficulté. Le contrôle inclut les choix distincts, la correction après mélange, les calculs, les aides obligatoires, la limitation des répétitions, les dix positions possibles du bonus, les étoiles, les meilleurs scores et la normalisation des sauvegardes. La syntaxe de tous les fichiers JavaScript a été vérifiée avec `node --check`.
 
 Dans le navigateur local, deux profils de test ont servi à vérifier les six entrées de matière, l’aide, deux parties complètes, la reprise après pause, une saisie numérique conservée, les corrections, les résultats, le carnet, le changement de difficulté, l’isolation des joueurs, le rechargement et les deux thèmes. Aucune erreur de console n’a été observée dans ces essais. Les profils réels du site publié n’ont pas été manipulés.
 
