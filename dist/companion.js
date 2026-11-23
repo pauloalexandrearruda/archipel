@@ -4,7 +4,7 @@ companion.id='floating-companion';companion.className='companion';companion.hidd
 companion.innerHTML=`<section id="companion-panel" class="companion-panel" aria-labelledby="companion-title" hidden>
  <div class="companion-header"><span class="companion-portrait" aria-hidden="true"></span><div><span class="companion-eyebrow">TON COUP DE PATTE</span><h3 id="companion-title" tabindex="-1"></h3></div><button type="button" id="companion-close" class="companion-close" aria-label="Fermer l’aide">×</button></div>
  <div class="companion-scroll"><div id="companion-context" class="companion-context"></div><div id="companion-response" class="companion-response" aria-live="polite" aria-atomic="true"></div><div id="companion-actions" class="companion-actions" aria-label="Choisir une aide"></div></div>
- <div class="companion-bottom"><span>Aide guidée · À ton rythme</span><button type="button" id="companion-read" class="companion-read">♫ Écouter l’aide</button></div>
+ <div class="companion-bottom"><span>Aide guidée · À ton rythme</span><button type="button" id="companion-read" class="companion-read">🔊 Écouter l’aide</button></div>
  </section><span class="companion-tooltip">Un coup de patte ?</span><button type="button" id="companion-launcher" class="companion-launcher" aria-controls="companion-panel" aria-expanded="false"><span class="companion-face" aria-hidden="true"></span><span class="companion-question-mark" aria-hidden="true">?</span></button>`;
 document.body.appendChild(companion);
 let companionOpen=false,companionAction=null,companionIdentity='',companionPhase='';
@@ -53,7 +53,7 @@ function syncCompanion(){
  const phase=`${identity}:${active?.answered||false}:${active?.finished||false}:${visible}`;
  if(identity!==companionIdentity){companionAction=null;companionIdentity=identity}
  if(phase!==companionPhase){companionPhase=phase;renderCompanionPanel()}
- if(context.player){const info=COMPANIONS[context.avatar]||COMPANIONS['🦊'];$('buddy').innerHTML=`<span class="sidebar-companion" aria-hidden="true">${context.avatar}</span>`;document.querySelector('.buddy-name').textContent=`${info.name.toLocaleUpperCase('fr-CA')}, TON COÉQUIPIER`;$('buddy-message').textContent='« Un coup de patte ? Je suis juste à droite ! »'}
+ if(context.player){const info=COMPANIONS[context.avatar]||COMPANIONS['🦊'];$('buddy').innerHTML=`<span class="sidebar-companion" aria-hidden="true">${context.avatar}</span>`;document.querySelector('.buddy-name').textContent=`${info.name.toLocaleUpperCase('fr-CA')}, ${(info.role||'ton coéquipier').toLocaleUpperCase('fr-CA')}`;$('buddy-message').textContent='« Besoin d’aide ? Clique sur moi ! »'}
 }
 function openCompanion(action=null){syncCompanion();if(companion.hidden)return;companionOpen=true;companionAction=action;renderCompanionPanel();$('companion-title').focus({preventScroll:true})}
 function closeCompanion(){companionOpen=false;stopVoice();renderCompanionPanel();$('companion-launcher').focus({preventScroll:true})}

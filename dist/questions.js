@@ -1,12 +1,12 @@
 /* Questions originales. L'histoire du monde est identifiée comme enrichissement. */
 const ROUND_SIZE = 10;
 const SUBJECTS = [
- {id:'french',name:'Français',symbol:'Aa',color:'#a9366c',bg:'#fbeaf1',title:'La forêt des mots',cheer:'Les mots n’ont plus de secrets pour toi !'},
- {id:'math',name:'Mathématiques',symbol:'＋',color:'#895b0e',bg:'#fff4d8',title:'Le pic des nombres',cheer:'Tu fais des merveilles avec les nombres !'},
- {id:'english',name:'Anglais',symbol:'Hi!',color:'#23774e',bg:'#e8f6ed',title:'Hello Island',cheer:'Well done! Une belle aventure en anglais !'},
- {id:'history',name:'Histoire',symbol:'⌛',color:'#995126',bg:'#fcf0e6',title:'La vallée du temps',cheer:'Tu as fait un beau voyage dans le temps !'},
- {id:'science',name:'Sciences',symbol:'✿',color:'#7042a7',bg:'#f0eafa',title:'Le jardin des pourquoi',cheer:'Ta curiosité te mène très loin !'},
- {id:'geography',name:'Géographie',symbol:'◎',color:'#276c98',bg:'#e9f4fb',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'}
+ {id:'french',name:'Français',symbol:'Aa',color:'#c81e6b',accent:'#ff4785',bg:'#ffe4f0',title:'La forêt des mots',cheer:'Les mots n’ont plus de secrets pour toi !'},
+ {id:'math',name:'Mathématiques',symbol:'＋',color:'#b85000',accent:'#ff9500',bg:'#fff0cc',title:'Le pic des nombres',cheer:'Tu fais des merveilles avec les nombres !'},
+ {id:'english',name:'Anglais',symbol:'Hi!',color:'#0b7a4b',accent:'#18b877',bg:'#dcfce7',title:'Hello Island',cheer:'Well done! Une belle aventure en anglais !'},
+ {id:'history',name:'Histoire',symbol:'⌛',color:'#c44110',accent:'#ff6b35',bg:'#ffe8d9',title:'La vallée du temps',cheer:'Tu as fait un beau voyage dans le temps !'},
+ {id:'science',name:'Sciences',symbol:'✿',color:'#6d28d9',accent:'#8b5cf6',bg:'#ede5ff',title:'Le jardin des pourquoi',cheer:'Ta curiosité te mène très loin !'},
+ {id:'geography',name:'Géographie',symbol:'◎',color:'#0369a1',accent:'#0ea5e9',bg:'#dff3ff',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'}
 ];
 const DIFFICULTIES={easy:'Tout doux',normal:'Aventure',hard:'Super défi'};
 // [question, choix, index de la bonne réponse, explication, indice, illustration]

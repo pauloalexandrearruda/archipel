@@ -1,12 +1,852 @@
-/* Palette vive, légèrement plus profonde, partagée par la carte et les défis. */
-:root{--purple:#6034c6;--ink:#28213f;--muted:#576078;--paper:#edf0fb;--line:#d8dbee}
-.no-timer{color:#5d447a}.map-caption{color:#285e77}
-.brand{color:#3d246b}.brand-mark{box-shadow:0 4px 0 #c9b9ef;color:#ffda62}.brand small{color:#76628d}.nav-item{color:#69647d}.icon-button,.chevron{color:#76608f}.eyebrow{color:#75608f}.school-pill>span{color:#466eb2}
-.adventure-card{background:#dcd0fa;border-color:#c6b3ef}.mini-tag{color:#654d88}.adventure-card h2{color:#3e226c}.adventure-card h2 span{color:#7445ac}.adventure-card p{color:#594579}.no-timer{color:#5d447a}.card-decoration{stroke:#b9a1e3}.primary-button{box-shadow:0 4px 0 #3d1c91}.primary-button:hover{box-shadow:0 6px 0 #3d1c91}.primary-button:active{box-shadow:0 1px 0 #3d1c91}
-.buddy-name{color:#77618e}.buddy-card p{color:#615075}.progress-label>span{background:#ffe29a;color:#80520c}.treasure-track{background:#d7d9ec}.treasure-track div{background:#8a5bd7}.progress-card p{color:#6c6985}.text-button{color:#7546a1}
-.world{border-color:#bad6e5}.world-heading p{color:#62728b}.difficulty-chip{background:#e6dcfa;border-color:#cdb8ee;color:#64408f}.ocean{background:#bbe3f0}.ocean:before{background:none}.island-art{filter:saturate(1.08) drop-shadow(0 9px 5px #397d9228)}.island-label{box-shadow:0 4px 0 #49819c20}.island-stars{color:#82afc3}.island-stars .earned{color:#a66a09}.map-caption{color:#285e77}.map-caption span{color:#578ca3}
-footer{color:#6e718d}.footer-note>span{color:#4c927b}footer button{color:#675681}footer button span{color:#7e629e}
-dialog{color:var(--ink)}dialog::backdrop{background:#28204380}.close-button{background:#e9e2f4;color:#6a5486}.dialog-kicker{color:#78568f}.dialog-intro{color:#70627f}.field-label,legend{color:#51405f}input[type=text],input:not([type]){border-color:#cdbce9;background:#fcfaff}.avatar-options label>span{border-color:#d8ccec;background:#f3edf9}.avatar-options small{color:#786387}.avatar-options input:checked+span{border-color:#8753bf;background:#e5d6fc}.difficulty-options label>span{border-color:#dcd2ec}.difficulty-options small{color:#796586}.difficulty-options input:checked+span{border-color:#8958c0;background:#e9dcfc}.local-note{color:#82738f}.player-switch{background:#e9ddfa;border-color:#cbb6e9;color:#664183}.player-switch.active{border-color:#8e61bb}
-.quiz-dialog{background:#fcfaff}.quiz-exit{background:#e5daf5;color:#654782}.quiz-bar{background:#ded5ee}.quiz-count,.quiz-greeting{color:#7d668f}.read-button{background:#e7d8fa;color:#67408f}.question-visual{background:#e6dcf8}.answer{border-color:#d4c5e8;box-shadow:0 3px 0 #e2d7f0}.answer:hover:not(:disabled){border-color:#9867c9}.answer-index{background:#eae0f7;color:#775298}.answer.correct{border-color:#4aa775;background:#e0f4e7;color:#22633d;box-shadow:0 3px #afd5be}.answer.incorrect{border-color:#d7804a;background:#ffeddf;color:#99511f;box-shadow:0 3px #e8c5ad}.hint-button{color:#866416}.hint-box{background:#fff0c9;color:#725318}.feedback{background:#ddf2e5}.feedback h3{color:#2c7548}.feedback.gentle{background:#ffead7}.feedback.gentle h3{color:#9d5e28}.feedback p{color:#4f6058}.compass-visual figcaption{color:#70528b}.numeric-form input{border-color:#c1a7e3}
-.result p{color:#73627f}.result-score{background:#e5d8f7;color:#71469d}.secondary-button{background:#e3d6f4;color:#6b4297}.journal-summary{background:#e7daf9}.journal-summary strong{color:#7743aa}.journal-summary small{color:#785f90}.journal-item p{color:#806a8f}.journal-play{background:#e7d9f7;color:#7447a0}.parents-dialog p{color:#675972}.parent-highlight{background:#e8dcf8;color:#6d4295}.parents-dialog a{color:#6c35a3}
-.companion-panel{border-color:#c5b0e2;box-shadow:0 15px 65px #30204738}.companion-eyebrow{color:#52715b}.companion-tooltip{color:#6b4295}.companion-close{color:#655575}.companion-context{border-color:#e2d6ee}.companion-context>span,.companion-context p{color:#786489}.companion-response{background:#ece0fa}.companion-message-title{color:#623b88}.companion-response>p{color:#5b4c6b}.companion-answer{color:#714292}.companion-action{border-color:#cebae4;color:#6c448c}.companion-action:hover:not(:disabled),.companion-action.selected{background:#e4d2fa;border-color:#a27bcc}.companion-bottom{background:#f3ecfc;border-color:#dfd0ef}.companion-bottom>span{color:#7d658e}.companion-read,.companion-resources a{color:#6c369f}.companion-resources li{border-color:#d6c3e6}.companion-resources p{color:#7c628e}
+/* Palette vive et joyeuse, adaptée aux enfants de 3e année du primaire (Québec). */
+:root{
+  --purple:#5b3df5;
+  --ink:#1e1b3a;
+  --muted:#475569;
+  --paper:#f2f8ff;
+  --line:#dbe7f5;
+  --gold:#ffbe0b;
+  --gold-deep:#b45309;
+  --emerald:#10b981;
+  --emerald-deep:#047857;
+  --coral:#ff477e;
+  --sky:#0ea5e9;
+}
+
+body{
+  background:linear-gradient(180deg,#fffdf4 0%,#eef7ff 48%,#f5f0ff 100%);
+  min-height:100dvh;
+  color:var(--ink);
+}
+
+/* En-tête lumineux */
+.header{
+  background:#ffffffeb;
+  backdrop-filter:blur(10px);
+  border-bottom:3px solid #dbeafe;
+  box-shadow:0 4px 18px rgba(59,130,246,.08);
+}
+.brand{color:#2e1a6b}
+.brand-mark{
+  background:linear-gradient(135deg,#5b3df5 0%,#8b5cf6 52%,#ec4899 100%);
+  color:#ffda47;
+  box-shadow:0 4px 0 #3b1fa8;
+}
+.brand small{color:#6d4bb8;font-size:10.5px;letter-spacing:2px}
+.nav-item{
+  color:#475569;
+  font-size:16px;
+  gap:8px;
+  border-bottom-width:4px;
+  transition:color .15s,border-color .15s;
+}
+.nav-item span{font-size:20px}
+.nav-item:hover{color:#5b3df5}
+.nav-item.active{color:#5b3df5;border-bottom-color:#ff477e}
+
+.icon-button{
+  border:2px solid #cbd5e1;
+  background:#fff;
+  color:#4338ca;
+  width:42px;
+  height:42px;
+  box-shadow:0 3px 0 #e2e8f0;
+  transition:transform .15s,border-color .15s;
+}
+.icon-button:hover{transform:translateY(-2px);border-color:#818cf8}
+.icon-button:active{transform:translateY(2px);box-shadow:none}
+.chevron{color:#64748b}
+
+.profile-button{
+  background:#fff;
+  border:2px solid #fde68a;
+  border-radius:16px;
+  padding:4px 12px 4px 5px;
+  font-size:15px;
+  color:var(--ink);
+  box-shadow:0 3px 0 #fcd34d;
+  transition:transform .15s,border-color .15s;
+}
+.profile-button:hover{transform:translateY(-2px);border-color:#f59e0b}
+.avatar-small{
+  background:linear-gradient(135deg,#fef08a,#fed7aa);
+  border-radius:12px;
+}
+
+/* Bandeau de bienvenue & écusson Québec */
+.eyebrow{
+  font-size:12px;
+  letter-spacing:1.4px;
+  color:#c81e6b;
+}
+.welcome-row p{
+  color:#475569;
+  font-size:16px;
+}
+.school-pill{
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  border:2px solid #60a5fa;
+  box-shadow:0 4px 0 #93c5fd;
+  border-radius:18px;
+  padding:11px 18px;
+}
+.school-pill>span{
+  color:#1d4ed8;
+  font-size:31px;
+}
+.school-pill strong{color:#1e3a8a;font-size:15px}
+.school-pill small{color:#1e40af;font-size:12.5px;font-weight:600}
+
+/* Carte aventure vibrante */
+.adventure-card{
+  background:linear-gradient(155deg,#4f46e5 0%,#7c3aed 54%,#e11d74 100%);
+  border:2px solid #6366f1;
+  box-shadow:0 10px 26px rgba(91,61,245,.24),0 5px 0 #3730a3;
+  color:#fff;
+}
+.mini-tag{
+  font-size:11px;
+  letter-spacing:1.2px;
+  color:#fde68a;
+}
+.adventure-card h2{color:#fff}
+.adventure-card h2 span{color:#ffe066}
+.adventure-card p{
+  color:#f5f3ff;
+  font-size:15px;
+  line-height:1.6;
+}
+.card-decoration{
+  stroke:#ffffff;
+  opacity:.14;
+}
+.no-timer{
+  color:#fef3c7;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* Boutons tactiles 3D */
+.primary-button{
+  background:linear-gradient(180deg,#6c4eff 0%,#5b3df5 100%);
+  color:#fff;
+  border-radius:16px;
+  box-shadow:0 5px 0 #3b1fa8;
+  padding:15px 24px;
+  font-size:16px;
+  font-weight:700;
+}
+.primary-button:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 7px 0 #3b1fa8;
+}
+.primary-button:active:not(:disabled){
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #3b1fa8;
+}
+.primary-button>span{color:#ffe066}
+
+.surprise-button{
+  background:linear-gradient(180deg,#ffd43b 0%,#ffbe0b 100%);
+  color:#331e00;
+  box-shadow:0 5px 0 #c97a00;
+  font-size:17px;
+}
+.surprise-button:hover:not(:disabled){
+  box-shadow:0 7px 0 #c97a00;
+  background:linear-gradient(180deg,#ffe066 0%,#ffca28 100%);
+}
+.surprise-button:active:not(:disabled){
+  box-shadow:0 2px 0 #c97a00;
+}
+.surprise-button>span{color:#9a3412}
+
+.secondary-button{
+  background:#e0e7ff;
+  color:#3730a3;
+  border:2px solid #c7d2fe;
+  border-radius:15px;
+  box-shadow:0 4px 0 #c7d2fe;
+  font-size:15px;
+  transition:transform .15s,box-shadow .15s;
+}
+.secondary-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 0 #c7d2fe;
+}
+
+/* Carte compagnon cliquable */
+.buddy-card{
+  width:100%;
+  text-align:left;
+  background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);
+  border:2px solid #fcd34d;
+  border-radius:22px;
+  box-shadow:0 4px 0 #f59e0b55;
+  padding:16px 14px;
+  gap:12px;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.buddy-card:hover{
+  transform:translateY(-3px);
+  border-color:#f59e0b;
+  box-shadow:0 7px 0 #f59e0b66;
+}
+.buddy-copy{min-width:0;flex:1}
+.buddy-name{
+  font-size:11px;
+  letter-spacing:.9px;
+  color:#b45309;
+  display:block;
+}
+.buddy-card p{
+  color:#3b2608;
+  font-size:15.5px;
+  line-height:1.35;
+  margin-top:5px;
+}
+
+/* Carte trésor */
+.progress-card{
+  background:#fff;
+  border:2px solid #bae6fd;
+  border-radius:22px;
+  padding:16px 16px 14px;
+  box-shadow:0 4px 0 #bae6fd;
+}
+.progress-label{font-size:15px;color:var(--ink)}
+.progress-label>span{
+  background:linear-gradient(135deg,#ffd43b,#ffbe0b);
+  color:#422006;
+  padding:6px 11px;
+  border-radius:11px;
+  font-size:13.5px;
+  box-shadow:0 2px 0 #d97706;
+}
+.treasure-track{
+  height:12px;
+  background:#e0f2fe;
+  border-radius:99px;
+  margin-top:12px;
+  border:1px solid #bae6fd;
+}
+.treasure-track div{
+  background:linear-gradient(90deg,#ff9f1c 0%,#ffbe0b 50%,#10b981 100%);
+  border-radius:99px;
+}
+.progress-card p{
+  font-size:13.5px;
+  color:#475569;
+  margin:10px 0 8px;
+}
+.text-button{
+  color:#5b3df5;
+  font-size:14px;
+  font-weight:700;
+}
+
+/* Carte des îles & lagon turquoise */
+.world{
+  background:#fff;
+  border:3px solid #7dd3fc;
+  border-radius:28px;
+  box-shadow:0 12px 30px rgba(14,165,233,.15);
+}
+.world-heading{
+  padding:20px 26px 18px;
+  background:linear-gradient(90deg,#ffffff 0%,#f0f9ff 100%);
+  border-bottom:2px solid #e0f2fe;
+}
+.world-heading h2{font-size:24px;color:#1e1b3a}
+.world-heading p{color:#475569;font-size:14px}
+
+.difficulty-chip{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  border:2px solid #f59e0b;
+  color:#78350f;
+  border-radius:14px;
+  padding:9px 15px;
+  font-size:14px;
+  font-weight:700;
+  box-shadow:0 3px 0 #f59e0b80;
+  transition:transform .15s,box-shadow .15s;
+}
+.difficulty-chip:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 #f59e0b99;
+}
+.difficulty-chip .chevron{color:#92400e}
+
+.ocean{
+  background:linear-gradient(180deg,#56d6f5 0%,#83ecfc 46%,#3bc4e8 100%);
+  min-height:550px;
+}
+.ocean:before{
+  background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.32),transparent 62%);
+}
+.island:nth-child(4){top:49%}
+.island:nth-child(5){top:47%}
+.island:nth-child(6){top:49%}
+.travel-path{
+  stroke:#fff;
+  stroke-width:3.5;
+  stroke-dasharray:6 11;
+  opacity:.95;
+}
+.island-art{
+  filter:saturate(1.16) drop-shadow(0 10px 8px rgba(12,74,110,.22));
+}
+.island:hover,.island:focus-visible{transform:translateY(-11px) scale(1.03)}
+
+.island-label{
+  background:#fff;
+  border:2.5px solid var(--island-color);
+  border-radius:16px;
+  padding:7px 14px 7px 8px;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--island-color),transparent 70%),0 8px 16px rgba(12,74,110,.16);
+  font-size:17px;
+  font-weight:600;
+  gap:8px;
+}
+.island-label .subject-symbol{
+  background:var(--island-color);
+  color:#fff;
+  border-radius:10px;
+  padding:3px 8px;
+  font-size:13px;
+  line-height:1.2;
+}
+.island-stars{
+  background:rgba(255,255,255,.92);
+  border-radius:99px;
+  padding:2px 11px 3px;
+  font-size:16px;
+  letter-spacing:3px;
+  color:#cbd5e1;
+  text-shadow:none;
+  box-shadow:0 3px 8px rgba(12,74,110,.15);
+  margin-top:8px;
+}
+.island-stars .earned{
+  color:#f59e0b;
+  text-shadow:0 1px 0 #fef08a;
+}
+
+.map-caption{
+  color:#0c4a6e;
+  font-size:13px;
+  font-weight:700;
+  background:rgba(255,255,255,.72);
+  width:fit-content;
+  margin:auto;
+  left:0;right:0;
+  padding:5px 14px;
+  border-radius:99px;
+}
+.map-caption span{color:#d97706}
+
+/* Pied de page */
+footer{color:#475569;font-size:13.5px}
+.footer-note>span{color:#10b981}
+footer button{color:#4338ca;font-size:13.5px;font-weight:600}
+footer button span{color:#5b3df5}
+
+/* Dialogues */
+dialog{
+  color:var(--ink);
+  border:3px solid #e0e7ff;
+  box-shadow:0 24px 80px rgba(30,27,58,.28);
+}
+dialog::backdrop{background:rgba(30,27,58,.52)}
+.close-button{
+  background:#fee2e2;
+  color:#be123c;
+  width:38px;
+  height:38px;
+  font-weight:700;
+}
+.close-button:hover{background:#fecdd3}
+.dialog-kicker{color:#c81e6b;font-size:11.5px}
+.dialog-intro{color:#475569;font-size:15px}
+.field-label,legend{color:#312e81;font-size:15px}
+input[type=text],input:not([type]){
+  border:2.5px solid #c7d2fe;
+  background:#fff;
+  font-size:17px;
+  border-radius:14px;
+}
+input[type=text]:focus,input:not([type]):focus{
+  border-color:#5b3df5;
+  outline:none;
+  box-shadow:0 0 0 4px rgba(91,61,245,.16);
+}
+
+/* Grille 6 compagnons & espacement profil confortable */
+.profile-dialog{padding:26px 30px 28px}
+.profile-dialog .dialog-intro{margin-bottom:14px}
+.profile-dialog fieldset{margin:14px 0}
+.avatar-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.avatar-options label>span{
+  border:2.5px solid #e2e8f0;
+  background:#f8fafc;
+  border-radius:16px;
+  font-size:30px;
+  padding:8px 6px;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.avatar-options label>span:hover{
+  transform:translateY(-2px);
+  border-color:#a5b4fc;
+}
+.avatar-options small{
+  font-size:11.5px;
+  font-weight:700;
+  color:#475569;
+  margin-top:4px;
+}
+.avatar-options input:checked+span{
+  border-color:#5b3df5;
+  background:#ede9fe;
+  box-shadow:0 4px 0 #c4b5fd;
+}
+.avatar-options input:checked+span small{color:#4338ca}
+
+.difficulty-options label>span{
+  border:2.5px solid #e2e8f0;
+  background:#f8fafc;
+  border-radius:14px;
+  padding:11px 15px;
+}
+.difficulty-options b{font-size:15px;color:var(--ink)}
+.difficulty-options small{font-size:13px;color:#475569}
+.difficulty-options input:checked+span{
+  border-color:#10b981;
+  background:#ecfdf5;
+  box-shadow:0 4px 0 #a7f3d0;
+}
+
+.local-note{color:#64748b;font-size:12.5px}
+.player-switch{
+  background:#eef2ff;
+  border:2px solid #c7d2fe;
+  color:#3730a3;
+  font-size:14px;
+  font-weight:700;
+  border-radius:12px;
+  padding:8px 12px;
+}
+.player-switch.active{
+  border-color:#5b3df5;
+  background:#ddd6fe;
+}
+
+/* Fenêtre de quiz thématique et colorée */
+.quiz-dialog{
+  background:#fff;
+  border:3px solid color-mix(in srgb,var(--quiz-accent,var(--quiz-color)),white 42%);
+}
+.quiz-top{
+  background:var(--quiz-bg,#f5f3ff);
+  border-bottom:3px solid color-mix(in srgb,var(--quiz-accent,var(--quiz-color)),white 55%);
+  border-radius:24px 24px 0 0;
+  padding:18px 26px 14px;
+}
+.quiz-subject{
+  font-size:16px;
+  font-family:var(--round);
+  color:var(--quiz-color);
+  gap:10px;
+}
+.quiz-subject>span{
+  background:var(--quiz-color);
+  color:#fff;
+  border-radius:10px;
+  padding:3px 9px;
+  font-family:var(--body);
+  font-size:13px;
+}
+.quiz-exit{
+  background:#fff;
+  border:2px solid #e2e8f0;
+  color:#475569;
+  font-size:13.5px;
+  font-weight:700;
+  border-radius:12px;
+  padding:7px 13px;
+}
+.quiz-exit:hover{border-color:#f43f5e;color:#be123c}
+
+/* Barre d'étapes visuelles (10 pastilles) */
+.quiz-progress-row{
+  padding:14px 26px 4px;
+  gap:14px;
+}
+.quiz-bar{
+  background:transparent;
+  height:auto;
+  overflow:visible;
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+}
+.quiz-step{
+  height:11px;
+  border-radius:99px;
+  background:#e2e8f0;
+  transition:transform .25s,background .25s;
+}
+.quiz-step.done-good{background:#10b981}
+.quiz-step.done-try{background:#f59e0b}
+.quiz-step.current{
+  background:var(--quiz-accent,var(--quiz-color));
+  transform:scaleY(1.25);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--quiz-accent,var(--quiz-color)),transparent 75%);
+}
+.quiz-count{
+  font-size:13.5px;
+  font-weight:700;
+  color:#475569;
+  white-space:nowrap;
+}
+
+.quiz-greeting{
+  font-size:14.5px;
+  font-weight:600;
+  color:#475569;
+  margin-bottom:16px;
+}
+.read-button{
+  background:#e0f2fe;
+  border:2px solid #7dd3fc;
+  color:#0369a1;
+  font-size:14px;
+  font-weight:700;
+  border-radius:12px;
+  padding:7px 14px;
+  transition:transform .15s,background .15s;
+}
+.read-button:hover{background:#bae6fd;transform:translateY(-1px)}
+
+.bonus-tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  background:#fef3c7;
+  color:#92400e;
+  border:1.5px solid #fcd34d;
+  padding:5px 12px;
+  border-radius:99px;
+  margin-bottom:14px;
+}
+
+.question-visual{
+  background:var(--quiz-bg,#f5f3ff);
+  border:2px dashed color-mix(in srgb,var(--quiz-accent,var(--quiz-color)),white 48%);
+  border-radius:20px;
+  font-size:56px;
+  padding:18px;
+}
+.question-text{
+  font-size:25px;
+  line-height:1.38;
+  color:var(--ink);
+  margin-bottom:22px;
+}
+
+/* Choix de réponses colorés et tactiles */
+.answers{gap:14px}
+.answer{
+  border:2.5px solid #cbd5e1;
+  box-shadow:0 4px 0 #cbd5e1;
+  border-radius:16px;
+  padding:16px 15px;
+  min-height:68px;
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  background:#fff;
+  transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;
+}
+.answer:hover:not(:disabled){
+  border-color:#5b3df5;
+  box-shadow:0 6px 0 #a5b4fc;
+  transform:translateY(-2px);
+}
+.answer-index{
+  min-width:34px;
+  height:34px;
+  border-radius:11px;
+  font-size:15px;
+  font-weight:800;
+}
+.answer[data-answer="0"] .answer-index{background:#ffe4ec;color:#be123c}
+.answer[data-answer="1"] .answer-index{background:#e0f2fe;color:#0369a1}
+.answer[data-answer="2"] .answer-index{background:#fef3c7;color:#b45309}
+.answer[data-answer="3"] .answer-index{background:#d1fae5;color:#047857}
+
+.answer.selected:not(:disabled){
+  background:#eef2ff;
+  border-color:#5b3df5;
+  box-shadow:0 4px 0 #818cf8;
+  transform:translateY(-2px);
+}
+.answer.selected:not(:disabled) .answer-index{
+  background:#5b3df5;
+  color:#fff;
+}
+
+.answer.correct{
+  border-color:#10b981;
+  background:#d1fae5;
+  color:#065f46;
+  box-shadow:0 4px 0 #34d399;
+  animation:choice-pop .32s ease-out;
+}
+.answer.correct .answer-index{background:#10b981;color:#fff}
+.answer.incorrect{
+  border-color:#f97316;
+  background:#ffedd5;
+  color:#9a3412;
+  box-shadow:0 4px 0 #fdba74;
+}
+.answer.incorrect .answer-index{background:#f97316;color:#fff}
+
+/* Confirmation de réponse verte vibrante */
+.selection-note{
+  font-size:14.5px;
+  font-weight:600;
+  color:#475569;
+  margin-bottom:12px;
+}
+#confirm-answer:not(:disabled){
+  background:linear-gradient(180deg,#16c98c 0%,#0ea56d 100%);
+  box-shadow:0 5px 0 #047857;
+}
+#confirm-answer:hover:not(:disabled){
+  box-shadow:0 7px 0 #047857;
+}
+#confirm-answer:active:not(:disabled){
+  box-shadow:0 2px 0 #047857;
+}
+
+/* Saisie numérique math */
+.numeric-form input{
+  border:2.5px solid #818cf8;
+  border-radius:16px;
+  font-size:26px;
+  font-weight:700;
+  color:#4338ca;
+}
+.numeric-tip{
+  margin:10px 0 0;
+  font-size:13.5px;
+  font-weight:600;
+  color:#64748b;
+}
+
+/* Bouton d'indice accueillant */
+.hint-button{
+  margin-top:18px;
+  background:#fef3c7;
+  border:2px solid #fcd34d;
+  color:#92400e;
+  font-size:14px;
+  font-weight:700;
+  border-radius:12px;
+  padding:9px 15px;
+  transition:transform .15s,background .15s;
+}
+.hint-button:hover{background:#fde68a;transform:translateY(-1px)}
+.hint-box{
+  background:#fffbeb;
+  border:2px solid #fcd34d;
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:15px;
+  color:#78350f;
+}
+
+/* Rétroaction encourageante */
+.feedback{
+  border-radius:18px;
+  padding:20px 22px;
+  background:#ecfdf5;
+  border:2.5px solid #34d399;
+}
+.feedback h3{font-size:23px;color:#047857}
+.feedback p{font-size:15.5px;color:#1e293b;line-height:1.6}
+.feedback.gentle{
+  background:#fff7ed;
+  border-color:#fb923c;
+}
+.feedback.gentle h3{color:#c2410c}
+.feedback .primary-button{font-size:15px;padding:13px 22px}
+
+.compass-visual figcaption{color:#0369a1;font-size:13.5px;font-weight:700}
+
+/* Résultats & Carnet */
+.result p{color:#475569;font-size:16px}
+.result-score{
+  background:linear-gradient(135deg,#ede9fe,#dbeafe);
+  color:#3730a3;
+  font-size:15.5px;
+  font-weight:700;
+  border:2px solid #c7d2fe;
+  padding:10px 18px;
+  border-radius:14px;
+}
+.journal-summary{
+  background:linear-gradient(135deg,#ede9fe 0%,#e0f2fe 100%);
+  border:2px solid #c7d2fe;
+  border-radius:18px;
+}
+.journal-summary strong{color:#4338ca;font-size:30px}
+.journal-summary small{color:#475569;font-size:12.5px;font-weight:600}
+.journal-item h3{font-size:16px}
+.journal-item p{color:#475569;font-size:13px}
+.journal-play{
+  background:var(--purple);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  border-radius:12px;
+  padding:9px 14px;
+  box-shadow:0 3px 0 #3b1fa8;
+}
+.journal-play:hover{transform:translateY(-1px)}
+
+/* Coin des parents */
+.parents-dialog p{color:#475569;font-size:14.5px}
+.parent-highlight{
+  background:#ecfdf5;
+  border:2px solid #6ee7b7;
+  color:#065f46;
+  font-weight:600;
+}
+.parents-dialog a{color:#4338ca;font-weight:600}
+
+/* Compagnon flottant vibrant */
+.companion{
+  z-index:95;
+  right:16px;
+  bottom:max(16px,env(safe-area-inset-bottom));
+  width:66px;
+  height:66px;
+}
+.companion-launcher{
+  width:66px;
+  height:66px;
+  border-radius:23px;
+  border:3.5px solid #fff;
+  box-shadow:0 5px 0 var(--companion-color),0 10px 24px rgba(30,27,58,.24);
+}
+.companion-face{font-size:40px}
+.companion-question-mark{
+  background:linear-gradient(135deg,#ff477e,#f97316);
+  width:25px;height:25px;
+}
+.companion-panel{
+  background:#ffffff;
+  bottom:82px;
+  border:3px solid var(--companion-color);
+  box-shadow:0 20px 60px rgba(15,23,42,.32);
+  isolation:isolate;
+}
+.companion-eyebrow{color:#1e293b;opacity:.75;font-size:11px}
+.companion-tooltip{
+  right:80px;
+  bottom:15px;
+  background:#ffffff;
+  color:#312e81;
+  border:2px solid #c7d2fe;
+  font-size:14px;
+  font-weight:700;
+  opacity:0;
+  transform:translateX(6px);
+  transition:opacity .18s,transform .18s;
+}
+.companion:hover .companion-tooltip,
+.companion:focus-within .companion-tooltip{
+  opacity:1;
+  transform:translateX(0);
+}
+.companion-close{background:#fff;color:#334155;font-weight:700}
+.companion-context{border-color:#e2e8f0}
+.companion-context>span{color:#5b3df5;font-size:12px;font-weight:700}
+.companion-context p{color:#334155;font-size:14px}
+.companion-response{
+  background:#f5f3ff;
+  border:2px solid #ddd6fe;
+}
+.companion-message-title{color:#4338ca;font-size:20px}
+.companion-response>p{color:#1e293b;font-size:15.5px}
+.companion-answer{color:#047857;font-size:15px}
+.companion-action{
+  border:2px solid #cbd5e1;
+  color:#1e293b;
+  border-radius:13px;
+  font-size:13.5px;
+  font-weight:700;
+}
+.companion-action:hover:not(:disabled),.companion-action.selected{
+  background:#ede9fe;
+  border-color:#5b3df5;
+  color:#3730a3;
+}
+.companion-bottom{background:#f8fafc;border-color:#e2e8f0}
+.companion-bottom>span{color:#475569;font-size:12px;font-weight:600}
+.companion-read,.companion-resources a{color:#4338ca;font-weight:700}
+.companion-resources li{border-color:#cbd5e1}
+.companion-resources p{color:#475569;font-size:13px}
+
+@keyframes choice-pop{
+  0%{transform:scale(.97)}
+  55%{transform:scale(1.03)}
+  100%{transform:scale(1)}
+}
+
+/* Mobile : 0 débordement, son visible, cartes empilées propres */
+@media(max-width:600px){
+  .explorer-panel{grid-template-columns:1fr;gap:14px}
+  .adventure-card{grid-row:auto;min-height:auto}
+  .buddy-card{flex-direction:row;text-align:left;gap:12px;padding:14px 16px}
+  .companion-tooltip{display:none}
+}
+@media(max-width:500px){
+  .header{height:68px;padding:0 10px;gap:6px}
+  .brand{font-size:17px;gap:6px}
+  .brand-mark{width:30px;height:32px;font-size:21px;border-radius:10px}
+  .brand small{font-size:7px;letter-spacing:1px;margin-top:3px}
+  .header nav{gap:8px;margin-left:auto}
+  .nav-item{font-size:12px;white-space:nowrap;padding:0;gap:3px}
+  .header-actions{gap:5px;flex:none}
+  .sound-button{display:grid!important}
+  .icon-button{width:32px;height:32px;font-size:16px}
+  .profile-button{padding:2px;border-radius:12px;gap:0}
+  .avatar-small{width:28px;height:28px;font-size:18px;border-radius:9px}
+  .avatar-options{grid-template-columns:repeat(2,1fr)}
+  .sea-compass{display:none}
+  .ocean{min-height:675px}
+  .island{height:27%}
+  .island:nth-child(1){left:2%;top:2%}
+  .island:nth-child(2){left:52%;top:3%}
+  .island:nth-child(3){left:2%;top:32%}
+  .island:nth-child(4){left:52%;top:33%}
+  .island:nth-child(5){left:2%;top:62%}
+  .island:nth-child(6){left:52%;top:63%}
+  .world-heading p{font-size:12.5px;max-width:none}
+  .buddy-name{font-size:10.5px}
+  .buddy-card p{font-size:14.5px}
+  .progress-card p{font-size:12.5px}
+  .no-timer{font-size:12px}
+  .map-caption{font-size:11px;padding:4px 10px;bottom:10px}
+  .island-label{font-size:14px;padding:6px 10px 6px 7px}
+  .island-stars{font-size:13px;padding:2px 8px}
+  .question-text{font-size:21px}
+  .answer{font-size:15.5px;padding:14px 12px}
+  .answer-index{min-width:28px;height:28px;font-size:13px}
+}

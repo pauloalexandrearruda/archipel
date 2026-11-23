@@ -1,7 +1,7 @@
 addQuestions('french','easy',[
  question('Quel mot désigne une personne ?','Enseignante',['École','Écrire','Gentiment'],'Une enseignante est une personne.','Cherche quelqu’un, pas une action.','Quel mot nomme quelqu’un ?','f-noun'),
  question('Quel mot décrit la couleur dans « un ballon rouge » ?','rouge',['un','ballon','aucun'],'« Rouge » décrit la couleur du ballon.','Cherche comment est le ballon.','Quel mot donne une information sur le ballon ?','f-adjective'),
- question('Complète : « Je ___ huit ans. »','ai',['as','a','ont'],'Avec « je », le verbe avoir s’écrit « ai ».','Pense à la phrase que tu dis pour donner ton âge.','Quelle forme d’avoir va avec « je » ?','f-avoir'),
+ question('Complète : « J’___ huit ans. »','ai',['as','a','ont'],'Avec « j’ », le verbe avoir s’écrit « ai » : J’ai huit ans.','Pense à la phrase que tu dis pour donner ton âge.','Quelle forme du verbe avoir va avec « j’ » ?','f-avoir'),
  question('Quel mot s’écrit avec une majuscule dans « marie joue » ?','Marie',['joue','Les deux mots','Aucun mot'],'Marie est un prénom et commence aussi la phrase.','Les prénoms commencent par une majuscule.','Quel mot est le prénom de la personne ?','f-capital'),
  question('Quel est le féminin de « petit » ?','petite',['petits','petites','petitée'],'On ajoute un e : petit devient petite.','Pense à « une … souris ».','Comment écrit-on « petit » pour décrire une souris ?','f-agreement'),
  question('Quel mot rime avec « maison » ?','Ballon',['Table','École','Chien'],'Maison et ballon se terminent par le même son.','Écoute surtout la fin des mots.','Quel mot a la même sonorité finale que maison ?','f-rhyme'),
@@ -60,7 +60,7 @@ addQuestions('english','normal',[
  question('Que signifie « pencil » ?','Crayon',['Table','Gomme à effacer','Fenêtre'],'Pencil désigne un crayon.','C’est un objet pour écrire ou dessiner.','Quel objet de classe nomme pencil ?','e-objects'),
  question('Que signifie « Raise your hand » ?','Lève la main',['Ferme ton livre','Mange ta collation','Tourne à gauche'],'Cette consigne demande de lever la main.','Hand est une partie du corps.','Quelle action dois-tu faire en classe ?','e-classroom'),
  question('Que signifie « I am tired » ?','Je suis fatigué.',['Je suis affamé.','Je suis heureux.','Je suis grand.'],'Tired signifie fatigué.','On peut se sentir ainsi après une longue journée.','Comment se sent la personne ?','e-feelings'),
- question('Quelle couleur est « black » ?','Noir',['Blanc','Orange','Violet'],'Black signifie noir.','C’est l’opposé de white pour ces couleurs.','Quelle couleur nomme black ?','e-colour'),
+ question('Quelle couleur est « black » ?','Noir',['Blanc','Orange','Mauve'],'Black signifie noir.','C’est l’opposé de white pour ces couleurs.','Quelle couleur nomme black ?','e-colour'),
  question('Que veut dire « seven » ?','Sept',['Six','Neuf','Onze'],'Seven correspond au nombre sept.','Il vient juste après six.','Quel nombre français correspond à seven ?','e-number'),
  question('Quel mot anglais désigne les yeux ?','Eyes',['Ears','Feet','Hands'],'Eyes signifie yeux.','Cette partie du corps permet de voir.','Comment nomme-t-on les yeux en anglais ?','e-body'),
  question('Que signifie « Close the door » ?','Ferme la porte',['Ouvre le livre','Écris ton nom','Regarde le ciel'],'Close veut dire fermer et door signifie porte.','Door désigne une porte.','Quel geste te demande cette phrase ?','e-classroom'),

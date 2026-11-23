@@ -1,9 +1,11 @@
 /* Aide pédagogique rédigée pour les questions du jeu. Aucun clavardage externe. */
 const COMPANIONS={
- '🦊':{name:'Milo',animal:'le renard',color:'#dc9848',background:'#ffe3bf'},
- '🐼':{name:'Pico',animal:'le panda',color:'#52966c',background:'#d5eddd'},
- '🐸':{name:'Lili',animal:'la grenouille',color:'#85a741',background:'#e5f0c5'},
- '🐱':{name:'Nino',animal:'le chat',color:'#9670c6',background:'#e8d8fa'}
+ '🦊':{name:'Milo',animal:'le renard',role:'ton coéquipier',color:'#f97316',background:'#ffedd5'},
+ '🐼':{name:'Pico',animal:'le panda',role:'ton coéquipier',color:'#10b981',background:'#d1fae5'},
+ '🐸':{name:'Lili',animal:'la grenouille',role:'ta coéquipière',color:'#65a30d',background:'#ecfccb'},
+ '🐱':{name:'Nino',animal:'le chat',role:'ton coéquipier',color:'#8b5cf6',background:'#ede9fe'},
+ '🦉':{name:'Lou',animal:'le hibou',role:'ton coéquipier',color:'#0284c7',background:'#e0f2fe'},
+ '🦄':{name:'Luna',animal:'la licorne',role:'ta coéquipière',color:'#ec4899',background:'#fce7f3'}
 };
 const REPHRASES={
  french:{

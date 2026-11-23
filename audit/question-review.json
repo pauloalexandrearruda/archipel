@@ -146,13 +146,13 @@
   {
     "subject": "french",
     "difficulty": "easy",
-    "question": "Complète : « Je ___ huit ans. »",
+    "question": "Complète : « J’___ huit ans. »",
     "answer": "ai",
     "concept": "f-avoir",
-    "rephrase": "Quelle forme d’avoir va avec « je » ?",
+    "rephrase": "Quelle forme du verbe avoir va avec « j’ » ?",
     "hint": "Pense à la phrase que tu dis pour donner ton âge.",
     "example": "On dit « elle a un vélo » et « vous avez un vélo ». La forme du verbe avoir dépend du sujet. Relis celui de ta phrase.",
-    "explanation": "Avec « je », le verbe avoir s’écrit « ai ».",
+    "explanation": "Avec « j’ », le verbe avoir s’écrit « ai » : J’ai huit ans.",
     "resources": [
       {
         "title": "Alloprof · Français",
@@ -3206,13 +3206,13 @@
   {
     "subject": "history",
     "difficulty": "easy",
-    "question": "Quel événement vient normalement avant la récolte d’une plante cultivée ?",
-    "answer": "Les semailles",
+    "question": "Quelle étape vient avant la récolte d’une plante cultivée ?",
+    "answer": "Semer les graines",
     "concept": "h-agriculture",
     "rephrase": "Quelle étape permet de commencer la culture ?",
-    "hint": "Il faut d’abord planter les graines.",
+    "hint": "Il faut d’abord mettre les graines en terre.",
     "example": "Pour cultiver, on choisit un terrain, on sème, on entretient puis on récolte. Les plantes cultivées dépendent de la société et du milieu étudiés.",
-    "explanation": "On sème les graines avant que les plantes grandissent et soient récoltées.",
+    "explanation": "On sème d’abord les graines (les semailles) avant que les plantes poussent et soient récoltées.",
     "resources": [
       {
         "title": "RÉCIT · Un mode de vie sédentaire",
@@ -3479,10 +3479,10 @@
     "question": "Quelle année est la plus ancienne ?",
     "answer": "1450",
     "concept": "h-timeline",
-    "rephrase": "Quel événement daté se placerait le plus tôt sur la ligne du temps ?",
-    "hint": "Dans cette liste, la plus petite année est la plus ancienne.",
+    "rephrase": "Quelle année se placerait le plus tôt sur la ligne du temps ?",
+    "hint": "Dans cette liste, le plus petit nombre correspond à l’année la plus ancienne.",
     "example": "Sur une ligne du temps, 1800 se place avant 1900. Une durée se calcule en comparant deux dates, pas en additionnant les années.",
-    "explanation": "1450 est antérieure aux trois autres années proposées.",
+    "explanation": "1450 vient avant les trois autres années : c’est la plus ancienne.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3656,13 +3656,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Pourquoi faut-il comparer plusieurs sources pour étudier un événement ?",
-    "answer": "Pour croiser les renseignements",
+    "question": "Pourquoi est-il utile de regarder plusieurs sources sur le passé ?",
+    "answer": "Pour comparer et avoir plus d’indices",
     "concept": "h-evidence",
-    "rephrase": "Comment plusieurs documents peuvent-ils améliorer notre compréhension ?",
-    "hint": "Une source ne montre pas nécessairement tout.",
+    "rephrase": "Comment plusieurs documents aident-ils à mieux comprendre le passé ?",
+    "hint": "Une seule source ne montre pas toujours toute l’histoire.",
     "example": "Une lettre et une photographie peuvent donner des indices différents sur un événement. Compare leur date, leur auteur et leur contexte avant de conclure.",
-    "explanation": "Plusieurs sources peuvent se compléter ou montrer des différences à examiner.",
+    "explanation": "Plusieurs sources peuvent se compléter et aider à mieux comprendre ce qui s’est passé.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3674,13 +3674,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quelle phrase exprime une opinion plutôt qu’un fait vérifiable ?",
+    "question": "Quelle phrase est une opinion plutôt qu’un fait qu’on peut vérifier ?",
     "answer": "Ce village était le plus beau de tous.",
     "concept": "h-evidence",
-    "rephrase": "Quelle affirmation dépend surtout d’un avis personnel ?",
-    "hint": "Un jugement de beauté peut varier d’une personne à l’autre.",
+    "rephrase": "Quelle phrase dépend surtout d’un goût personnel ?",
+    "hint": "Un avis sur ce qui est beau change d’une personne à l’autre.",
     "example": "Une lettre et une photographie peuvent donner des indices différents sur un événement. Compare leur date, leur auteur et leur contexte avant de conclure.",
-    "explanation": "Le plus beau exprime un jugement personnel.",
+    "explanation": "Dire « le plus beau » est un avis personnel : tout le monde n’a pas les mêmes goûts.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3692,13 +3692,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Pourquoi faut-il situer une information historique à une époque précise ?",
-    "answer": "Les modes de vie changent avec le temps",
+    "question": "Pourquoi est-il important de connaître l’époque d’un objet ancien ?",
+    "answer": "Parce que la façon de vivre change avec le temps",
     "concept": "h-context",
-    "rephrase": "Pourquoi la date fait-elle partie du contexte d’une source ?",
+    "rephrase": "Pourquoi la date aide-t-elle à comprendre un objet du passé ?",
     "hint": "Pense à la différence entre 1500 et aujourd’hui.",
     "example": "Un objet fabriqué en 1500 ne peut pas dépendre d’une invention récente. La date, le lieu et les usages aident à comprendre une situation.",
-    "explanation": "La période aide à comprendre les objets, les techniques et les modes de vie décrits.",
+    "explanation": "Savoir à quelle époque un objet existait aide à comprendre comment les gens vivaient à ce moment-là.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3710,13 +3710,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quel exemple montre une continuité entre le passé et aujourd’hui ?",
+    "question": "Quel exemple montre quelque chose du passé qui existe encore aujourd’hui ?",
     "answer": "On se déplace encore parfois en canot",
     "concept": "h-change",
-    "rephrase": "Quel élément existe encore même si d’autres choses ont changé ?",
-    "hint": "Une continuité est quelque chose qui se maintient.",
+    "rephrase": "Quel élément a traversé le temps jusqu’à aujourd’hui ?",
+    "hint": "Cherche une pratique d’autrefois qu’on voit encore aujourd’hui.",
     "example": "Deux images d’une rue peuvent montrer un nouveau bâtiment et une rivière restée au même endroit. Repère ce qui change et ce qui demeure.",
-    "explanation": "Le canot demeure utilisé malgré l’apparition de nouveaux transports.",
+    "explanation": "Le canot est toujours utilisé aujourd’hui, même s’il existe maintenant d’autres moyens de transport.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3728,13 +3728,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quelle différence distingue un objet ancien d’une reconstitution récente ?",
-    "answer": "La reconstitution est fabriquée plus tard pour représenter le passé",
+    "question": "Quelle est la différence entre un vrai objet ancien et une copie récente ?",
+    "answer": "La copie a été fabriquée récemment pour montrer le passé",
     "concept": "h-evidence",
-    "rephrase": "Pourquoi faut-il distinguer une trace d’époque d’une copie récente ?",
-    "hint": "Regarde la date de fabrication réelle.",
+    "rephrase": "Comment distinguer un vrai objet d’époque d’une copie fabriquée aujourd’hui ?",
+    "hint": "Regarde quand l’objet a vraiment été fabriqué.",
     "example": "Une lettre et une photographie peuvent donner des indices différents sur un événement. Compare leur date, leur auteur et leur contexte avant de conclure.",
-    "explanation": "Une reconstitution aide à imaginer le passé, mais sa fabrication est récente.",
+    "explanation": "Une copie (reconstitution) aide à imaginer le passé, mais elle n’a pas été fabriquée à cette époque.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3746,13 +3746,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quelle question aide le mieux à étudier une ancienne maison longue ?",
-    "answer": "Quels matériaux et quels usages montrent les vestiges ?",
+    "question": "Quelle question aide le mieux à comprendre une maison longue d’autrefois ?",
+    "answer": "Avec quels matériaux était-elle construite et comment y vivait-on ?",
     "concept": "h-longhouse",
-    "rephrase": "Quelle question peut être examinée avec des traces historiques ?",
-    "hint": "Cherche des questions adaptées à l’époque et aux preuves.",
+    "rephrase": "Quelle question peut-on poser sur cette habitation ancienne ?",
+    "hint": "Cherche une question qui correspond vraiment à l’époque vers 1500.",
     "example": "Les dimensions, les matériaux et les espaces d’une habitation donnent des indices sur les personnes qui y vivaient et leurs activités.",
-    "explanation": "Les matériaux et les traces d’usage renseignent sur l’habitation.",
+    "explanation": "Observer les matériaux et les traces laissées par les habitants aide à comprendre leur vie quotidienne.",
     "resources": [
       {
         "title": "RÉCIT · La vie dans une maison longue",
@@ -3767,10 +3767,10 @@
     "question": "Quel lien relie les ressources de la forêt aux objets fabriqués vers 1500 ?",
     "answer": "On utilisait notamment du bois et de l’écorce",
     "concept": "h-resources",
-    "rephrase": "Comment l’environnement influençait-il la fabrication des objets ?",
-    "hint": "Pense aux matériaux présents autour du village.",
+    "rephrase": "Comment la nature autour du village aidait-elle à fabriquer des objets ?",
+    "hint": "Pense aux matériaux présents dans la forêt près du village.",
     "example": "Des arbres peuvent fournir du bois et de l’écorce ; des animaux peuvent fournir des peaux. Les habitants transforment les ressources disponibles.",
-    "explanation": "Les habitants transformaient des ressources du territoire pour répondre à leurs besoins.",
+    "explanation": "Les habitants utilisaient les ressources autour d’eux, comme le bois et l’écorce, pour fabriquer leurs objets.",
     "resources": [
       {
         "title": "RÉCIT · Un mode de vie sédentaire",
@@ -3785,10 +3785,10 @@
     "question": "Pourquoi les Incas ont-ils aménagé des terrasses agricoles ?",
     "answer": "Pour cultiver sur des pentes de montagne",
     "concept": "h-incas",
-    "rephrase": "Comment pouvaient-ils adapter l’agriculture à la montagne ?",
-    "hint": "Pense au relief montagneux des Andes.",
+    "rephrase": "Comment les Incas réussissaient-ils à cultiver sur des montagnes ?",
+    "hint": "Pense aux grandes montagnes des Andes.",
     "example": "Dans un relief montagneux, on doit adapter les routes et les cultures. Des terrasses peuvent créer des surfaces plus planes sur une pente.",
-    "explanation": "Les terrasses aménagent des surfaces de culture sur les pentes.",
+    "explanation": "Les terrasses créent des marches plates sur les pentes pour faire pousser les plantes en montagne.",
     "resources": [
       {
         "title": "RÉCIT · Les Incas vers 1500",
@@ -3800,13 +3800,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quelle démarche respecte le mieux un objet retrouvé lors de fouilles ?",
-    "answer": "Noter son emplacement et son contexte",
+    "question": "Si un archéologue trouve un objet ancien dans la terre, que doit-il faire ?",
+    "answer": "Noter l’endroit exact où il l’a trouvé",
     "concept": "h-artifact",
-    "rephrase": "Quelles informations faut-il conserver pour l’étudier ?",
-    "hint": "L’endroit où se trouve un objet est aussi une information.",
+    "rephrase": "Quelle habitude aide l’archéologue à bien étudier un objet trouvé ?",
+    "hint": "Le lieu où l’on trouve un objet est aussi un indice précieux.",
     "example": "Un ancien bol peut renseigner sur la nourriture ou les techniques de fabrication. Son lieu de découverte et les objets voisins aident aussi à l’interpréter.",
-    "explanation": "Le contexte de découverte aide à interpréter les vestiges.",
+    "explanation": "Noter l’endroit exact et les objets autour aide beaucoup à comprendre l’histoire de l’objet.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3818,13 +3818,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Pourquoi ne faut-il pas décrire toutes les nations autochtones comme identiques ?",
-    "answer": "Leurs langues, territoires et pratiques peuvent différer",
+    "question": "Pourquoi ne faut-il pas dire que toutes les nations autochtones vivaient pareil ?",
+    "answer": "Leurs langues, leurs territoires et leurs façons de vivre pouvaient être différents",
     "concept": "h-diversity",
-    "rephrase": "Pourquoi faut-il préciser de quelle société et de quelle époque on parle ?",
-    "hint": "Comparer permet de voir des ressemblances et des différences.",
+    "rephrase": "Pourquoi faut-il préciser de quelle nation et de quelle époque on parle ?",
+    "hint": "Comparer permet de voir des ressemblances, mais aussi des différences.",
     "example": "Deux sociétés peuvent partager certaines techniques et avoir des langues ou des modes de vie différents. Précise toujours de qui et de quelle époque tu parles.",
-    "explanation": "Les sociétés et les nations possèdent des histoires et des cultures diverses.",
+    "explanation": "Chaque nation autochtone avait sa propre histoire, sa langue et sa façon de vivre sur son territoire.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3836,13 +3836,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Quelle preuve appuie le mieux l’idée qu’un lieu était habité ?",
-    "answer": "Des traces de maisons et d’activités humaines",
+    "question": "Quel indice montre le mieux que des humains ont déjà habité un endroit ?",
+    "answer": "Des traces de maisons et d’objets utilisés par des gens",
     "concept": "h-artifact",
-    "rephrase": "Quels indices matériels soutiennent cette explication ?",
-    "hint": "Cherche une trace liée à la vie humaine.",
+    "rephrase": "Quels indices prouvent qu’un lieu a déjà été habité ?",
+    "hint": "Cherche une trace laissée par la vie humaine.",
     "example": "Un ancien bol peut renseigner sur la nourriture ou les techniques de fabrication. Son lieu de découverte et les objets voisins aident aussi à l’interpréter.",
-    "explanation": "Des vestiges d’habitations et d’activités peuvent témoigner d’une occupation.",
+    "explanation": "Les restes d’habitations et d’objets montrent que des humains y ont vécu.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -3857,10 +3857,10 @@
     "question": "Pourquoi le troc pouvait-il relier des groupes vivant sur des territoires différents ?",
     "answer": "Ils pouvaient échanger des ressources et des objets différents",
     "concept": "h-trade",
-    "rephrase": "Comment des ressources différentes pouvaient-elles encourager les échanges ?",
-    "hint": "Compare ce que chaque territoire pouvait fournir.",
+    "rephrase": "Pourquoi des groupes différents avaient-ils intérêt à faire du troc ?",
+    "hint": "Compare ce que chaque territoire pouvait offrir.",
     "example": "Échanger un panier contre un autre objet est un exemple de troc. Chacun peut obtenir un bien qu’il ne fabrique pas ou qui vient d’ailleurs.",
-    "explanation": "Les échanges permettaient d’obtenir des biens moins disponibles sur son propre territoire.",
+    "explanation": "Les échanges permettaient d’obtenir des objets ou des aliments qu’on ne trouvait pas sur son propre territoire.",
     "resources": [
       {
         "title": "RÉCIT · Le troc",
@@ -3872,13 +3872,13 @@
   {
     "subject": "history",
     "difficulty": "hard",
-    "question": "Un témoignage et une photographie donnent des renseignements différents. Que faire ?",
-    "answer": "Examiner le contexte et chercher d’autres sources",
+    "question": "Un récit et une vieille photo ne disent pas tout à fait la même chose. Que faire ?",
+    "answer": "Vérifier leur date et chercher d’autres indices",
     "concept": "h-evidence",
-    "rephrase": "Comment poursuivre la recherche lorsque deux sources ne concordent pas ?",
-    "hint": "L’enquête historique compare les preuves.",
+    "rephrase": "Comment faire quand deux sources historiques ne sont pas tout à fait d’accord ?",
+    "hint": "Comme un détective du passé, on compare plusieurs preuves.",
     "example": "Une lettre et une photographie peuvent donner des indices différents sur un événement. Compare leur date, leur auteur et leur contexte avant de conclure.",
-    "explanation": "Une différence entre sources invite à vérifier leur contexte et à poursuivre l’enquête.",
+    "explanation": "Quand deux sources ne disent pas la même chose, on vérifie leur date et on cherche d’autres indices.",
     "resources": [
       {
         "title": "RÉCIT · Sociétés et territoires",
@@ -4649,10 +4649,10 @@
     "question": "Pourquoi le jour et la nuit alternent-ils ?",
     "answer": "La Terre tourne sur elle-même",
     "concept": "s-day",
-    "rephrase": "Quel mouvement de la Terre explique cette alternance ?",
+    "rephrase": "Quel mouvement de la Terre explique le jour et la nuit ?",
     "hint": "Imagine une balle éclairée d’un seul côté.",
     "example": "Éclaire un globe d’un seul côté et fais-le tourner : une région passe de la zone éclairée à la zone sombre. Le Soleil n’a pas besoin de s’éteindre.",
-    "explanation": "La rotation terrestre expose successivement les régions au Soleil puis à l’obscurité.",
+    "explanation": "La Terre tourne sur elle-même : quand notre côté fait face au Soleil, c’est le jour ; quand il est dans l’ombre, c’est la nuit.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -4754,13 +4754,13 @@
   {
     "subject": "science",
     "difficulty": "hard",
-    "question": "Pourquoi un manteau aide-t-il à conserver la chaleur du corps ?",
-    "answer": "Il ralentit les pertes de chaleur",
+    "question": "Pourquoi un manteau d’hiver nous aide-t-il à rester au chaud ?",
+    "answer": "Il garde la chaleur près de notre corps",
     "concept": "s-insulation",
-    "rephrase": "Quel est le rôle isolant du manteau ?",
+    "rephrase": "Quel est le rôle du manteau contre le froid ?",
     "hint": "Il ne crée pas la chaleur : il aide à la garder.",
     "example": "Une couverture aide à garder la chaleur ; elle ne crée pas de chaleur comme une source de chauffage. Elle ralentit les échanges.",
-    "explanation": "Un manteau agit comme isolant et limite les pertes de chaleur.",
+    "explanation": "Un manteau agit comme un isolant : il empêche la chaleur de ton corps de s’échapper trop vite.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -4772,13 +4772,13 @@
   {
     "subject": "science",
     "difficulty": "hard",
-    "question": "Que montre une expérience répétée plusieurs fois ?",
+    "question": "Que montre une expérience refaite plusieurs fois ?",
     "answer": "Si l’on obtient des résultats semblables",
     "concept": "s-experiment",
     "rephrase": "Pourquoi refaire une expérience dans les mêmes conditions ?",
     "hint": "Une seule observation peut parfois nous tromper.",
     "example": "Pour comparer deux matériaux, utilise des morceaux semblables et la même quantité d’eau. Change seulement ce que tu veux étudier et note les résultats.",
-    "explanation": "Répéter permet de comparer les résultats et de repérer des variations.",
+    "explanation": "Refaire une expérience permet de vérifier si les résultats se répètent ou s’ils changent.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -4791,12 +4791,12 @@
     "subject": "science",
     "difficulty": "hard",
     "question": "Quel objet utilise une roue et un axe ?",
-    "answer": "Une roue de vélo sur son moyeu",
+    "answer": "Une roue de vélo qui tourne sur son axe",
     "concept": "s-machine",
-    "rephrase": "Quel dispositif contient une roue tournant autour d’un centre ?",
+    "rephrase": "Quel objet contient une roue qui tourne autour d’un centre ?",
     "hint": "Cherche une pièce ronde qui peut tourner.",
     "example": "La roue d’un chariot tourne autour d’un axe. Cherche une pièce ronde et le centre autour duquel elle tourne.",
-    "explanation": "La roue tourne autour d’un axe.",
+    "explanation": "La roue du vélo tourne autour d’un axe central.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -4826,13 +4826,13 @@
   {
     "subject": "science",
     "difficulty": "hard",
-    "question": "Pourquoi une fleur peut-elle être visitée par une abeille ?",
-    "answer": "L’abeille peut y chercher du nectar et du pollen",
+    "question": "Pourquoi une abeille visite-t-elle souvent les fleurs ?",
+    "answer": "Pour y chercher du nectar et du pollen",
     "concept": "s-pollination",
-    "rephrase": "Quelles ressources la fleur peut-elle offrir à l’abeille ?",
-    "hint": "Pense à ce dont l’insecte se nourrit.",
+    "rephrase": "Qu’est-ce que l’abeille va chercher dans la fleur ?",
+    "hint": "Pense à ce dont l’abeille se nourrit.",
     "example": "En visitant des fleurs, un insecte peut récolter du nectar et transporter du pollen. Cela crée un lien entre sa nourriture et la reproduction des plantes.",
-    "explanation": "Les abeilles trouvent notamment du nectar et du pollen dans des fleurs.",
+    "explanation": "Les abeilles trouvent du nectar et du pollen dans les fleurs pour se nourrir.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -4844,13 +4844,13 @@
   {
     "subject": "science",
     "difficulty": "hard",
-    "question": "Que faut-il faire d’abord quand une observation contredit notre idée ?",
-    "answer": "Vérifier l’observation et revoir notre idée",
+    "question": "Quand une expérience ne donne pas le résultat prévu, que faut-il faire ?",
+    "answer": "Vérifier ce qu’on a observé et revoir notre idée",
     "concept": "s-experiment",
-    "rephrase": "Comment réagir quand les résultats ne correspondent pas à notre hypothèse ?",
+    "rephrase": "Comment réagir quand les résultats ne correspondent pas à notre idée de départ ?",
     "hint": "Les observations servent à vérifier les idées.",
     "example": "Pour comparer deux matériaux, utilise des morceaux semblables et la même quantité d’eau. Change seulement ce que tu veux étudier et note les résultats.",
-    "explanation": "En science, on examine les observations pour faire évoluer ses explications.",
+    "explanation": "En science, les observations nous aident à corriger et améliorer nos explications.",
     "resources": [
       {
         "title": "Alloprof · Sciences et technologies",
@@ -5366,13 +5366,13 @@
   {
     "subject": "geography",
     "difficulty": "normal",
-    "question": "Quel continent contient la France métropolitaine ?",
+    "question": "Sur quel continent se trouve l’Italie ?",
     "answer": "L’Europe",
     "concept": "g-continent",
-    "rephrase": "Sur quel continent la France métropolitaine se trouve-t-elle ?",
-    "hint": "Pense au continent de plusieurs pays comme l’Espagne et l’Italie.",
+    "rephrase": "À quel continent appartient l’Italie ?",
+    "hint": "C’est le continent où l’on trouve aussi la France et l’Espagne.",
     "example": "Un continent est une très grande étendue de terre qui peut comprendre plusieurs pays. Il n’a pas la même taille qu’une ville ou une province.",
-    "explanation": "La France métropolitaine se situe en Europe.",
+    "explanation": "L’Italie est un pays d’Europe, comme la France et l’Espagne.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
@@ -5384,13 +5384,13 @@
   {
     "subject": "geography",
     "difficulty": "normal",
-    "question": "Sur quel continent se trouve la majeure partie du territoire de l’Égypte ?",
+    "question": "Sur quel continent se trouve le Maroc ?",
     "answer": "L’Afrique",
     "concept": "g-continent",
-    "rephrase": "À quel continent appartient l’Égypte ?",
-    "hint": "Pense au continent traversé par le Nil.",
+    "rephrase": "À quel continent appartient le Maroc ?",
+    "hint": "C’est le grand continent situé au sud de l’Europe.",
     "example": "Un continent est une très grande étendue de terre qui peut comprendre plusieurs pays. Il n’a pas la même taille qu’une ville ou une province.",
-    "explanation": "La majeure partie de l’Égypte se trouve dans le nord-est de l’Afrique.",
+    "explanation": "Le Maroc est un pays situé au nord de l’Afrique.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
@@ -5672,13 +5672,13 @@
   {
     "subject": "geography",
     "difficulty": "hard",
-    "question": "Que permet l’échelle d’une carte ?",
-    "answer": "De relier une distance sur la carte à une distance réelle",
+    "question": "À quoi sert l’échelle d’une carte ?",
+    "answer": "À savoir la vraie distance dans la réalité",
     "concept": "g-scale",
-    "rephrase": "Comment peut-on estimer une distance réelle à partir d’une carte ?",
-    "hint": "Une petite longueur peut représenter plusieurs kilomètres.",
+    "rephrase": "Comment peut-on connaître une vraie distance à partir d’une carte ?",
+    "hint": "Un petit trait sur la carte peut représenter plusieurs kilomètres.",
     "example": "Si un centimètre représente deux kilomètres, trois centimètres représentent six kilomètres. La légende de l’échelle donne la correspondance.",
-    "explanation": "L’échelle indique le rapport entre les distances dessinées et réelles.",
+    "explanation": "L’échelle montre à quelle vraie distance correspond une petite longueur sur la carte.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
@@ -5696,7 +5696,7 @@
     "rephrase": "Où se place une province par rapport à un pays ?",
     "hint": "Le Québec est un exemple de province.",
     "example": "Une province fait partie d’un pays. Une ville peut se trouver dans cette province. Lis bien à quelle échelle la question se place.",
-    "explanation": "Une province est une division territoriale à l’intérieur d’un pays.",
+    "explanation": "Une province est une grande région à l’intérieur d’un pays, comme le Québec au Canada.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
@@ -5708,13 +5708,13 @@
   {
     "subject": "geography",
     "difficulty": "hard",
-    "question": "Pourquoi faut-il lire la légende avant d’interpréter les couleurs d’une carte ?",
-    "answer": "Le sens des couleurs peut varier selon la carte",
+    "question": "Pourquoi faut-il lire la légende avant de comprendre les couleurs d’une carte ?",
+    "answer": "Le sens des couleurs peut changer d’une carte à l’autre",
     "concept": "g-symbols",
-    "rephrase": "Comment vérifier ce que chaque couleur veut dire ?",
+    "rephrase": "Comment vérifier ce que chaque couleur veut dire sur une carte ?",
     "hint": "Ne devine pas la signification d’une couleur.",
     "example": "Un arbre dessiné sur un plan peut indiquer une forêt. La légende sert à confirmer la signification du symbole pour cette carte.",
-    "explanation": "Une carte peut utiliser une couleur pour des thèmes différents. La légende précise le sens.",
+    "explanation": "Chaque carte peut utiliser ses propres couleurs. La légende explique ce qu’elles veulent dire.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
@@ -5726,13 +5726,13 @@
   {
     "subject": "geography",
     "difficulty": "hard",
-    "question": "Quel continent est surtout couvert d’une immense calotte de glace ?",
+    "question": "Quel continent est presque entièrement couvert de glace ?",
     "answer": "L’Antarctique",
     "concept": "g-continent",
     "rephrase": "Quel continent très froid se situe autour du pôle Sud ?",
     "hint": "Il entoure le pôle Sud.",
     "example": "Un continent est une très grande étendue de terre qui peut comprendre plusieurs pays. Il n’a pas la même taille qu’une ville ou une province.",
-    "explanation": "L’Antarctique est en grande partie recouvert de glace.",
+    "explanation": "L’Antarctique est un continent glacé situé tout autour du pôle Sud.",
     "resources": [
       {
         "title": "Alloprof · Géographie",
