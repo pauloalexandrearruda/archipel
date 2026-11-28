@@ -3,6 +3,70 @@ const BACKUP_APP_ID='archipel-petits-genies';
 const ALLOWED_AVATARS=['🦊','🐼','🐸','🐱','🦉','🦄'];
 // Si un identifiant de matière change un jour, ajouter 'ancienId':'nouvelId' ici pour migrer les scores sans perte.
 const SUBJECT_ALIASES={};
+const REWARD_GAMES=[
+ {id:'memory',name:'Mémo des animaux',icon:'🃏',starsRequired:0,color:'#ec4899',accent:'#f472b6',bg:'#fdf2f8',category:'Mémoire',bestMode:'min',bestUnit:'essais',description:'Retourne les cartes et trouve toutes les paires d’animaux.'},
+ {id:'tictactoe',name:'Morpion du lagon',icon:'⭕',starsRequired:1,color:'#0ea5e9',accent:'#38bdf8',bg:'#f0f9ff',category:'Stratégie',bestMode:'max',bestUnit:'victoires',description:'Aligne trois compagnons avant ton ami du lagon !'},
+ {id:'simon',name:'Simon des étoiles',icon:'🎵',starsRequired:2,color:'#8b5cf6',accent:'#a78bfa',bg:'#f5f3ff',category:'Mémoire',bestMode:'max',bestUnit:'notes',description:'Observe et répète la suite lumineuse et musicale.'},
+ {id:'star-catcher',name:'Attrape-étoiles',icon:'⭐',starsRequired:4,color:'#f59e0b',accent:'#fbbf24',bg:'#fffbeb',category:'Réflexes',bestMode:'max',bestUnit:'étoiles',description:'Touche les étoiles filantes pour remplir ton bocal magique.'},
+ {id:'sliding-puzzle',name:'Taquin des îles',icon:'🧩',starsRequired:6,color:'#10b981',accent:'#34d399',bg:'#ecfdf5',category:'Logique',bestMode:'min',bestUnit:'coups',description:'Fais glisser les tuiles pour remettre l’archipel dans l’ordre.'},
+ {id:'odd-one-out',name:'Chasse à l’intrus',icon:'🔍',starsRequired:8,color:'#f97316',accent:'#fb923c',bg:'#fff7ed',category:'Observation',bestMode:'max',bestUnit:'du 1er coup',description:'Repère le seul dessin différent caché dans la grille !'},
+ {id:'pattern-match',name:'Suites magiques',icon:'🌈',starsRequired:10,color:'#6366f1',accent:'#818cf8',bg:'#eef2ff',category:'Logique',bestMode:'max',bestUnit:'du 1er coup',description:'Devine quel symbole complète le collier magique.'},
+ {id:'word-flower',name:'Fleur mystère',icon:'🌸',starsRequired:13,color:'#e11d74',accent:'#fb7185',bg:'#fff1f2',category:'Mots',bestMode:'max',bestUnit:'pétales',description:'Découvre les lettres du mot secret grâce aux indices.'},
+ {id:'maze',name:'Labyrinthe du trésor',icon:'🗺️',starsRequired:16,color:'#0d9488',accent:'#2dd4bf',bg:'#f0fdfa',category:'Aventure',bestMode:'min',bestUnit:'pas',description:'Guide ton compagnon à travers l’île jusqu’au coffre doré !'},
+ {id:'bubble-pop',name:'Pop ! Les bulles',icon:'🫧',starsRequired:20,color:'#0284c7',accent:'#38bdf8',bg:'#e0f2fe',category:'Adresse',bestMode:'max',bestUnit:'bulles',description:'Éclate les bonnes bulles colorées au fil de quatre défis !'}
+];
+const REWARD_GAME_MAP=Object.fromEntries(REWARD_GAMES.map(g=>[g.id,g]));
+
+function playerStarCount(player){return Object.values(player?.progress||{}).reduce((sum,r)=>sum+(Number.isFinite(r?.stars)?Math.max(0,Math.min(3,r.stars)):0),0)}
+function isRewardGameUnlocked(game,stars,unlockAll=false){return Boolean(game&&(unlockAll||stars>=game.starsRequired))}
+function getUnlockedRewardGames(player,unlockAll=false){const stars=playerStarCount(player);return REWARD_GAMES.filter(g=>isRewardGameUnlocked(g,stars,unlockAll))}
+function getNextLockedRewardGame(player,unlockAll=false){if(unlockAll)return null;const stars=playerStarCount(player);return REWARD_GAMES.find(g=>stars<g.starsRequired)||null}
+function getNewlyUnlockedRewardGames(beforeStars,afterStars){return REWARD_GAMES.filter(g=>g.starsRequired>beforeStars&&g.starsRequired<=afterStars)}
+function sanitizeRewards(raw){
+ const clean={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return clean;
+ for(const game of REWARD_GAMES){
+  const rec=raw[game.id];if(!rec||typeof rec!=='object'||Array.isArray(rec))continue;
+  const plays=boundedInt(rec.plays,1000000);
+  if(!plays)continue;
+  const wins=boundedInt(rec.wins,plays);
+  const entry={plays,wins};
+  if(Number.isFinite(rec.best)&&rec.best>=0)entry.best=boundedInt(rec.best,1000000);
+  clean[game.id]=entry;
+ }
+ return clean;
+}
+function mergeRewardRecord(game,first,second){
+ if(!first)return second;if(!second)return first;
+ const merged={plays:Math.max(first.plays,second.plays),wins:Math.max(first.wins,second.wins)};
+ if(first.best!==undefined&&second.best!==undefined){
+  merged.best=game.bestMode==='min'?Math.min(first.best,second.best):Math.max(first.best,second.best);
+ }else if(first.best!==undefined)merged.best=first.best;
+ else if(second.best!==undefined)merged.best=second.best;
+ return merged;
+}
+function mergeRewards(first,second){
+ const a=sanitizeRewards(first),b=sanitizeRewards(second),merged={};
+ for(const game of REWARD_GAMES){
+  const rec=mergeRewardRecord(game,a[game.id],b[game.id]);
+  if(rec)merged[game.id]=rec;
+ }
+ return merged;
+}
+function recordRewardPlay(player,gameId,won,score=null){
+ const game=REWARD_GAME_MAP[gameId];if(!player||!game)return null;
+ player.rewards=sanitizeRewards(player.rewards);
+ const old=player.rewards[gameId]||{plays:0,wins:0};
+ const next={plays:old.plays+1,wins:old.wins+(won?1:0)};
+ if(old.best!==undefined)next.best=old.best;
+ if(Number.isFinite(score)&&score>=0&&(won||game.bestMode==='max')){
+  const cleanScore=boundedInt(score,1000000);
+  if(next.best===undefined)next.best=cleanScore;
+  else next.best=game.bestMode==='min'?Math.min(next.best,cleanScore):Math.max(next.best,cleanScore);
+ }
+ player.rewards[gameId]=next;
+ player.updatedAt=new Date().toISOString();
+ return next;
+}
 
 function starsForScore(score,total=ROUND_SIZE){return score>=total?3:score/total>=.6?2:score>0?1:0}
 function boundedInt(value,max,min=0){return Number.isFinite(value)?Math.max(min,Math.min(max,Math.trunc(value))):min}
@@ -131,6 +195,7 @@ function sanitizePlayer(raw){
   avatar:ALLOWED_AVATARS.includes(raw.avatar)?raw.avatar:'🦊',
   difficulty:DIFFICULTIES[raw.difficulty]?raw.difficulty:'normal',
   progress,
+  rewards:sanitizeRewards(raw.rewards),
   runs,
   recentQuestions:sanitizeRecentQuestions(raw.recentQuestions),
   createdAt:typeof raw.createdAt==='string'?raw.createdAt:now,
@@ -144,7 +209,7 @@ function sanitizePlayer(raw){
 function migrateState(raw){
  const source=raw&&typeof raw==='object'&&raw.state&&typeof raw.state==='object'?raw.state:raw;
  const now=new Date().toISOString();
- const clean={schemaVersion:STATE_SCHEMA_VERSION,updatedAt:typeof source?.updatedAt==='string'?source.updatedAt:now,players:[],currentId:null,sound:source?.sound===true};
+ const clean={schemaVersion:STATE_SCHEMA_VERSION,updatedAt:typeof source?.updatedAt==='string'?source.updatedAt:now,players:[],currentId:null,sound:source?.sound===true,rewardsUnlockedAll:source?.rewardsUnlockedAll===true};
  if(source&&Array.isArray(source.players)){
   const seenIds=new Set();
   for(const item of source.players){
@@ -186,6 +251,7 @@ function mergeStates(currentState,importedRaw){
    combined[key]=mergeProgressRecord(combined[key],rec);
   }
   existing.progress=normalizeProgress(combined);
+  existing.rewards=mergeRewards(existing.rewards,inc.rewards);
   const archived=extractArchivedProgress(combined);
   if(Object.keys(archived).length)existing.archivedProgress=archived;else delete existing.archivedProgress;
   existing.runs=Object.values(existing.progress).reduce((n,r)=>n+r.plays,0)+Object.values(archived).reduce((n,r)=>n+r.plays,0);
@@ -206,9 +272,28 @@ function mergeStates(currentState,importedRaw){
   updatedAt:new Date().toISOString(),
   players:mergedPlayers,
   currentId:base.currentId||incoming.currentId||mergedPlayers[0]?.id||null,
-  sound:base.sound
+  sound:base.sound,
+  rewardsUnlockedAll:base.rewardsUnlockedAll||incoming.rewardsUnlockedAll
  });
  return{state:nextState,added,updated,totalImported:incoming.players.length};
+}
+function deletePlayerProfile(currentState,playerId){
+ const base=migrateState(currentState);
+ if(typeof playerId!=='string'||!playerId.trim())return{state:base,removed:null};
+ const index=base.players.findIndex(p=>p.id===playerId);
+ if(index===-1)return{state:base,removed:null};
+ const removed=base.players[index];
+ const remaining=base.players.filter(p=>p.id!==playerId);
+ const nextCurrentId=base.currentId===playerId?(remaining[0]?.id||null):(remaining.some(p=>p.id===base.currentId)?base.currentId:(remaining[0]?.id||null));
+ const nextState=migrateState({
+  schemaVersion:STATE_SCHEMA_VERSION,
+  updatedAt:new Date().toISOString(),
+  players:remaining,
+  currentId:nextCurrentId,
+  sound:base.sound,
+  rewardsUnlockedAll:base.rewardsUnlockedAll
+ });
+ return{state:nextState,removed};
 }
 function recordGame(player,subject,difficulty,score,total=ROUND_SIZE){
  const key=`${subject}:${difficulty}`,old=player.progress[key]||{best:0,total,stars:0,plays:0};

@@ -27,7 +27,7 @@ const STORAGE_KEY='archipel-explorateurs-v1';
 const DIFFICULTY_ICONS={easy:'🌱',normal:'⛵',hard:'🚀'};
 let state=migrateState(null);
 try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);state=migrateState(parsed);if(parsed?.schemaVersion!==STATE_SCHEMA_VERSION)localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}}catch{}
-let editingId=null,pendingSubject=null,quiz=null,audioContext=null,toastTimeout;
+let editingId=null,pendingSubject=null,pendingRewards=false,quiz=null,audioContext=null,toastTimeout,confirmingParentDeleteId=null;
 const currentPlayer=()=>state.players.find(p=>p.id===state.currentId);
 const getRecord=(p,subject,difficulty=p?.difficulty)=>p?.progress?.[`${subject}:${difficulty}`]||{stars:0,best:0,plays:0};
 const starCount=p=>Object.values(p?.progress||{}).reduce((sum,r)=>sum+(Number.isFinite(r?.stars)?Math.max(0,Math.min(3,r.stars)):0),0);
@@ -78,13 +78,51 @@ function renderResumeBanner(){
  $('resume-saved-quiz').onclick=resumeSavedAdventure;
  $('discard-saved-quiz').onclick=()=>{delete p.activeQuiz;persist();renderPlayer();notify('La partie en pause a été retirée.')};
 }
-function renderPlayer(){const p=currentPlayer(),stars=starCount(p),maxStars=SUBJECTS.length*Object.keys(DIFFICULTIES).length*3,diff=p?.difficulty||'normal';$('header-name').textContent=p?p.name:'Mon profil';$('header-avatar').textContent=p?p.avatar:'🦊';$('welcome-title').textContent=p?`En route pour l’aventure, ${p.name} !`:'En route pour l’aventure !';$('difficulty-name').textContent=DIFFICULTIES[diff];if($('difficulty-icon'))$('difficulty-icon').textContent=DIFFICULTY_ICONS[diff]||'⛵';$('total-stars').textContent=`${stars} ✦`;$('treasure-fill').style.width=`${Math.min(100,stars/maxStars*100)}%`;$('treasure-text').textContent=stars?`${stars} étoile${stars>1?'s':''} de curiosité bien méritée${stars>1?'s':''} !`:'Ta première étoile t’attend !';$('sound').setAttribute('aria-pressed',String(state.sound));$('sound').setAttribute('aria-label',state.sound?'Désactiver les sons':'Activer les sons');$('sound').querySelector('.sound-off').hidden=state.sound;renderResumeBanner();renderMap()}
+function renderPlayer(){const p=currentPlayer(),stars=starCount(p),maxStars=SUBJECTS.length*Object.keys(DIFFICULTIES).length*3,diff=p?.difficulty||'normal';$('header-name').textContent=p?p.name:'Mon profil';$('header-avatar').textContent=p?p.avatar:'🦊';$('welcome-title').textContent=p?`En route pour l’aventure, ${p.name} !`:'En route pour l’aventure !';$('difficulty-name').textContent=DIFFICULTIES[diff];if($('difficulty-icon'))$('difficulty-icon').textContent=DIFFICULTY_ICONS[diff]||'⛵';$('total-stars').textContent=`${stars} ✦`;$('treasure-fill').style.width=`${Math.min(100,stars/maxStars*100)}%`;const unlockedCount=typeof getUnlockedRewardGames==='function'?getUnlockedRewardGames(p,state.rewardsUnlockedAll).length:1;if($('rewards-count-badge'))$('rewards-count-badge').textContent=`${unlockedCount}/${REWARD_GAMES.length}`;const nextReward=typeof getNextLockedRewardGame==='function'?getNextLockedRewardGame(p,state.rewardsUnlockedAll):null;$('treasure-text').textContent=stars?(nextReward?`${stars} étoile${stars>1?'s':''} ! Encore ${nextReward.starsRequired-stars} ✦ pour « ${nextReward.name} ».`:`${stars} étoile${stars>1?'s':''} · Tous les mini-jeux sont débloqués !`):'Ta première étoile t’attend ! 1 mini-jeu cadeau t’attend déjà.';$('sound').setAttribute('aria-pressed',String(state.sound));$('sound').setAttribute('aria-label',state.sound?'Désactiver les sons':'Activer les sons');$('sound').querySelector('.sound-off').hidden=state.sound;renderResumeBanner();renderMap();if(typeof syncCompanion==='function')syncCompanion()}
+function removePlayerProfile(playerId){
+ const result=deletePlayerProfile(state,playerId);
+ if(!result.removed)return null;
+ state=result.state;
+ if(quiz&&quiz.playerId===playerId){
+  stopVoice();
+  if($('quit-dialog').open)$('quit-dialog').close();
+  if($('quiz-dialog').open)$('quiz-dialog').close();
+  quiz=null;
+ }
+ persist();
+ renderPlayer();
+ return result.removed;
+}
+function renderDeleteProfileArea(){
+ const area=$('delete-profile-area'),btn=$('delete-profile-button'),box=$('delete-profile-confirm'),msg=$('delete-profile-message');
+ if(!area||!btn||!box||!msg)return;
+ const p=state.players.find(pl=>pl.id===editingId);
+ box.hidden=true;
+ if(!p){area.hidden=true;return}
+ area.hidden=false;
+ btn.hidden=false;
+ btn.textContent=`Supprimer le profil de ${p.name}`;
+ const stars=starCount(p),runs=p.runs||0;
+ msg.textContent=stars||runs?`Supprimer le profil de ${p.name} et toute sa progression (${stars} étoile${stars>1?'s':''}, ${runs} partie${runs>1?'s':''}) ? Cette action est définitive.`:`Supprimer le profil de ${p.name} de cet appareil ? Cette action est définitive.`;
+}
 function openProfile(){editingId=currentPlayer()?.id||null;fillProfile(currentPlayer());renderSavedPlayers();$('profile-dialog').showModal()}
 function fillProfile(p){$('player-name').value=p?.name||'';const avatarInput=document.querySelector(`#profile-form input[name="avatar"][value="${p?.avatar||'🦊'}"]`);if(avatarInput)avatarInput.checked=true;const diffInput=document.querySelector(`#profile-form input[name="difficulty"][value="${p?.difficulty||'normal'}"]`);if(diffInput)diffInput.checked=true}
-function renderSavedPlayers(){const container=$('saved-players');container.innerHTML=state.players.length?`<div class="saved-players">${state.players.map(p=>`<button type="button" class="player-switch ${editingId===p.id?'active':''}" data-player="${escapeHTML(p.id)}">${p.avatar} ${escapeHTML(p.name)}</button>`).join('')}<button type="button" class="player-switch" id="new-player">＋ Nouveau</button></div>`:'';container.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>{editingId=b.dataset.player;fillProfile(state.players.find(p=>p.id===editingId));renderSavedPlayers()});if($('new-player'))$('new-player').onclick=()=>{editingId=null;fillProfile(null);renderSavedPlayers();$('player-name').focus()}}
-$('profile-form').addEventListener('submit',e=>{e.preventDefault();const name=$('player-name').value.trim().replace(/\s+/g,' ').slice(0,24);if(!name){$('player-name').setCustomValidity('Écris ton prénom pour commencer.');$('player-name').reportValidity();return}const data=new FormData(e.currentTarget),now=new Date().toISOString();let p=state.players.find(p=>p.id===editingId);if(!p){p={id:globalThis.crypto?.randomUUID?.()||`p${Date.now()}${Math.random().toString(36).slice(2)}`,name,progress:{},runs:0,recentQuestions:{},createdAt:now,updatedAt:now};state.players.push(p)}p.name=name;p.avatar=data.get('avatar');p.difficulty=data.get('difficulty');p.updatedAt=now;state.currentId=p.id;persist();renderPlayer();$('profile-dialog').close();notify(`Bienvenue dans ton aventure, ${name} !`);if(pendingSubject){const subject=pendingSubject;pendingSubject=null;startAdventure(subject)}});
+function renderSavedPlayers(){const container=$('saved-players');container.innerHTML=state.players.length?`<div class="saved-players">${state.players.map(p=>`<button type="button" class="player-switch ${editingId===p.id?'active':''}" data-player="${escapeHTML(p.id)}">${p.avatar} ${escapeHTML(p.name)}</button>`).join('')}<button type="button" class="player-switch" id="new-player">＋ Nouveau</button></div>`:'';container.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>{editingId=b.dataset.player;fillProfile(state.players.find(p=>p.id===editingId));renderSavedPlayers()});if($('new-player'))$('new-player').onclick=()=>{editingId=null;fillProfile(null);renderSavedPlayers();$('player-name').focus()};renderDeleteProfileArea()}
+$('profile-form').addEventListener('submit',e=>{e.preventDefault();const name=$('player-name').value.trim().replace(/\s+/g,' ').slice(0,24);if(!name){$('player-name').setCustomValidity('Écris ton prénom pour commencer.');$('player-name').reportValidity();return}const data=new FormData(e.currentTarget),now=new Date().toISOString();let p=state.players.find(p=>p.id===editingId);if(!p){p={id:globalThis.crypto?.randomUUID?.()||`p${Date.now()}${Math.random().toString(36).slice(2)}`,name,progress:{},rewards:{},runs:0,recentQuestions:{},createdAt:now,updatedAt:now};state.players.push(p)}p.name=name;p.avatar=data.get('avatar');p.difficulty=data.get('difficulty');p.updatedAt=now;state.currentId=p.id;persist();renderPlayer();const goRewards=pendingRewards;pendingRewards=false;$('profile-dialog').close();notify(`Bienvenue dans ton aventure, ${name} !`);if(pendingSubject){const subject=pendingSubject;pendingSubject=null;startAdventure(subject)}else if(goRewards&&typeof openRewards==='function'){openRewards()}});
+$('delete-profile-button')?.addEventListener('click',()=>{$('delete-profile-button').hidden=true;$('delete-profile-confirm').hidden=false;$('delete-profile-no').focus()});
+$('delete-profile-no')?.addEventListener('click',()=>{$('delete-profile-confirm').hidden=true;$('delete-profile-button').hidden=false;$('delete-profile-button').focus()});
+$('delete-profile-yes')?.addEventListener('click',()=>{
+ const removed=removePlayerProfile(editingId);
+ if(!removed)return;
+ editingId=currentPlayer()?.id||null;
+ fillProfile(currentPlayer());
+ renderSavedPlayers();
+ notify(`Le profil de ${removed.name} a été supprimé.`);
+ if(!editingId)$('player-name').focus();
+ else document.querySelector('#saved-players .player-switch.active')?.focus();
+});
 $('player-name').addEventListener('input',()=> $('player-name').setCustomValidity(''));
-$('profile-dialog').addEventListener('close',()=>{pendingSubject=null});
+$('profile-dialog').addEventListener('close',()=>{pendingSubject=null;pendingRewards=false;if($('delete-profile-confirm'))$('delete-profile-confirm').hidden=true});
 function openQuizDialog(subject){
  const dlg=$('quiz-dialog');
  dlg.style.setProperty('--quiz-color',subject.color);
@@ -170,7 +208,7 @@ function submitAnswer(value){
  $('next-question').onclick=()=>{if(quiz.index<total-1){quiz.index++;quiz.answered=false;quiz.selectedAnswer=null;saveActiveQuiz();renderQuestion()}else finishQuiz()};
  $('next-question').focus({preventScroll:true});$('feedback-area').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
 }
-function finishQuiz(){if(quiz.finished)return;stopVoice();quiz.finished=true;const p=state.players.find(p=>p.id===quiz.playerId),stars=starsForScore(quiz.correct);if(p){delete p.activeQuiz;recordGame(p,quiz.subject.id,quiz.difficulty,quiz.correct);persist()}renderPlayer();$('quiz-content').innerHTML=`<div class="result"><div class="result-mascot"><span class="result-avatar" aria-hidden="true">${quiz.avatar}</span></div><span class="dialog-kicker">UNE NOUVELLE ÎLE EXPLORÉE</span><h2 id="quiz-title" tabindex="-1">${quiz.correct/quiz.questions.length>=.6?'Super travail':'Merci pour ta curiosité'}, ${escapeHTML(quiz.playerName)} !</h2><div class="result-stars" aria-label="${stars} étoiles sur 3">${[1,2,3].map(i=>`<span style="color:${i<=stars?'#ffbe0b':'#cbd5e1'}">★</span>`).join('')}</div><p>${quiz.correct/quiz.questions.length>=.6?escapeHTML(quiz.subject.cheer):'Chaque essai te fait progresser. Ton compagnon est prêt à réessayer avec toi !'}<br>Ta meilleure récolte reste dans ton carnet.</p><div class="result-score">${quiz.correct} / ${quiz.questions.length} bonnes réponses · ${DIFFICULTIES[quiz.difficulty]}</div><div class="result-actions"><button id="back-map" class="primary-button">Retrouver ma carte</button><button id="play-again" class="secondary-button">Rejouer cette île</button></div></div>`;$('back-map').onclick=closeQuiz;$('play-again').onclick=()=>startAdventure(quiz.subject.id);$('quiz-title').focus({preventScroll:true});if(stars>0)confetti();playTone(true)}
+function finishQuiz(){if(quiz.finished)return;stopVoice();quiz.finished=true;const p=state.players.find(p=>p.id===quiz.playerId),beforeStars=starCount(p),stars=starsForScore(quiz.correct);if(p){delete p.activeQuiz;recordGame(p,quiz.subject.id,quiz.difficulty,quiz.correct);persist()}const afterStars=starCount(p),newlyUnlocked=!state.rewardsUnlockedAll&&typeof getNewlyUnlockedRewardGames==='function'?getNewlyUnlockedRewardGames(beforeStars,afterStars):[];renderPlayer();const unlockHtml=newlyUnlocked.length?`<div class="result-reward-unlock"><strong>🎁 Nouveau${newlyUnlocked.length>1?'x':''} mini-jeu${newlyUnlocked.length>1?'x':''} débloqué${newlyUnlocked.length>1?'s':''} !</strong><span>${newlyUnlocked.map(g=>`${g.icon} ${escapeHTML(g.name)}`).join(' · ')}</span></div>`:'';$('quiz-content').innerHTML=`<div class="result"><div class="result-mascot"><span class="result-avatar" aria-hidden="true">${quiz.avatar}</span></div><span class="dialog-kicker">UNE NOUVELLE ÎLE EXPLORÉE</span><h2 id="quiz-title" tabindex="-1">${quiz.correct/quiz.questions.length>=.6?'Super travail':'Merci pour ta curiosité'}, ${escapeHTML(quiz.playerName)} !</h2><div class="result-stars" aria-label="${stars} étoiles sur 3">${[1,2,3].map(i=>`<span style="color:${i<=stars?'#ffbe0b':'#cbd5e1'}">★</span>`).join('')}</div><p>${quiz.correct/quiz.questions.length>=.6?escapeHTML(quiz.subject.cheer):'Chaque essai te fait progresser. Ton compagnon est prêt à réessayer avec toi !'}<br>Ta meilleure récolte reste dans ton carnet.</p><div class="result-score">${quiz.correct} / ${quiz.questions.length} bonnes réponses · ${DIFFICULTIES[quiz.difficulty]}</div>${unlockHtml}<div class="result-actions"><button id="back-map" class="primary-button">Retrouver ma carte</button><button id="open-rewards-after-quiz" class="rewards-action-button">🎁 ${newlyUnlocked.length?`Essayer ${escapeHTML(newlyUnlocked[0].name)}`:'Zone récompenses'}</button><button id="play-again" class="secondary-button">Rejouer cette île</button></div></div>`;$('back-map').onclick=closeQuiz;$('play-again').onclick=()=>startAdventure(quiz.subject.id);$('open-rewards-after-quiz').onclick=()=>{const targetGame=newlyUnlocked[0]?.id||null;closeQuiz();if(typeof openRewards==='function')openRewards(targetGame)};$('quiz-title').focus({preventScroll:true});if(stars>0)confetti();playTone(true)}
 function closeQuiz(){stopVoice();const paused=quiz&&!quiz.finished;if(paused)saveActiveQuiz();if($('quit-dialog').open)$('quit-dialog').close();$('quiz-dialog').close();quiz=null;if(paused)renderPlayer()}
 function resumeQuiz(){if(!quiz)return;quiz.quitting=false;$('quit-dialog').close()}
 function confirmQuit(){stopVoice();if(quiz.finished){closeQuiz();return}if(quiz.quitting)return;quiz.quitting=true;$('resume-quiz').onclick=resumeQuiz;$('confirm-quit').onclick=closeQuiz;$('quit-dialog').showModal()}
@@ -199,18 +237,58 @@ function readQuestion(){
   else speakSegment(`Réponse ${i+1}. ${cleanSpeechText(x)}`,'fr-CA',voices);
  });
 }
+function playNote(freq,duration=.22,type='triangle',volume=.055){if(!state.sound)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();audioContext.resume();const t=audioContext.currentTime,osc=audioContext.createOscillator(),g=audioContext.createGain();osc.type=type;osc.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+duration);osc.connect(g);g.connect(audioContext.destination);osc.start(t);osc.stop(t+duration+.02)}catch{}}
 function playTone(success){if(!state.sound)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();audioContext.resume();const t=audioContext.currentTime;const notes=success?[523.25,659.25,783.99,1046.5]:[392,329.63];notes.forEach((freq,i)=>{const d=i*(success?.09:.14),osc=audioContext.createOscillator(),g=audioContext.createGain();osc.type=success?'triangle':'sine';osc.frequency.value=freq;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(success?.055:.04,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.26);osc.connect(g);g.connect(audioContext.destination);osc.start(t+d);osc.stop(t+d+.28)})}catch{}}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#ff477e','#ffbe0b','#0ea5e9','#10b981','#8b5cf6','#ff6b35'];$('confetti').innerHTML=Array.from({length:70},(_,i)=>`<i class="confetti-piece" style="left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()}s;rotate:${Math.random()*180}deg"></i>`).join('');setTimeout(()=>$('confetti').replaceChildren(),3800)}
 $('surprise').onclick=()=>startAdventure(shuffle(SUBJECTS)[0].id);
 $('profile-button').onclick=openProfile;$('difficulty-button').onclick=openProfile;
 $('journal-nav').onclick=openJournal;$('treasure-open').onclick=openJournal;
+$('rewards-nav')?.addEventListener('click',()=>{if(typeof openRewards==='function')openRewards()});
+$('rewards-open')?.addEventListener('click',()=>{if(typeof openRewards==='function')openRewards()});
+$('parents-unlock-rewards')?.addEventListener('change',e=>{state.rewardsUnlockedAll=Boolean(e.target.checked);persist();renderPlayer();notify(state.rewardsUnlockedAll?'Mode découverte activé : les 10 mini-jeux sont débloqués !':'Les mini-jeux se débloquent maintenant au fil des étoiles.')});
 $('buddy-card').onclick=()=>{if(!currentPlayer())openProfile();else if(typeof openCompanion==='function')openCompanion()};
 $('map-nav').onclick=()=>{document.querySelector('main').scrollIntoView({behavior:'smooth'});$('map-title').setAttribute('tabindex','-1');$('map-title').focus({preventScroll:true})};
 function setBackupStatus(message,isError=false){
  const el=$('backup-status');if(!el)return;
  el.textContent=message;el.classList.toggle('error',isError);el.hidden=!message;
 }
-$('parents-button').onclick=()=>{$('erase-confirm').hidden=true;$('erase-progress').hidden=false;setBackupStatus('');const ver=document.querySelector('meta[name="app-version"]')?.content;if($('app-version')&&ver)$('app-version').textContent=ver;$('parents-dialog').showModal()};
+function renderParentsProfiles(){
+ const panel=$('parents-profiles-panel'),list=$('parents-profiles-list');
+ if(!panel||!list)return;
+ if(!state.players.length){
+  confirmingParentDeleteId=null;
+  panel.hidden=true;
+  list.innerHTML='';
+  $('erase-progress').hidden=true;
+  $('erase-confirm').hidden=true;
+  return;
+ }
+ panel.hidden=false;
+ if($('erase-confirm').hidden)$('erase-progress').hidden=false;
+ list.innerHTML=state.players.map(p=>{
+  const stars=starCount(p),runs=p.runs||0,isCurrent=p.id===state.currentId,confirming=confirmingParentDeleteId===p.id;
+  return `<div class="parent-profile-row ${confirming?'confirming':''}"><div class="parent-profile-info"><span class="parent-profile-avatar" aria-hidden="true">${p.avatar}</span><div><strong>${escapeHTML(p.name)}${isCurrent?' <span class="parent-profile-badge">actif</span>':''}</strong><small>${stars} ✦ · ${runs} partie${runs>1?'s':''}</small></div></div><div class="parent-profile-actions">${confirming?`<button type="button" class="danger-button parent-confirm-yes" data-parent-confirm="${escapeHTML(p.id)}">Confirmer</button><button type="button" class="secondary-button parent-confirm-no" data-parent-cancel="${escapeHTML(p.id)}">Annuler</button>`:`<button type="button" class="text-button danger" data-parent-delete="${escapeHTML(p.id)}" aria-label="Supprimer le profil de ${escapeHTML(p.name)}">Supprimer</button>`}</div></div>`;
+ }).join('');
+ list.querySelectorAll('[data-parent-delete]').forEach(btn=>btn.onclick=()=>{
+  confirmingParentDeleteId=btn.dataset.parentDelete;
+  $('erase-confirm').hidden=true;
+  renderParentsProfiles();
+  list.querySelector('[data-parent-cancel]')?.focus();
+ });
+ list.querySelectorAll('[data-parent-cancel]').forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.parentCancel;
+  confirmingParentDeleteId=null;
+  renderParentsProfiles();
+  Array.from(list.querySelectorAll('[data-parent-delete]')).find(el=>el.dataset.parentDelete===id)?.focus();
+ });
+ list.querySelectorAll('[data-parent-confirm]').forEach(btn=>btn.onclick=()=>{
+  const removed=removePlayerProfile(btn.dataset.parentConfirm);
+  confirmingParentDeleteId=null;
+  renderParentsProfiles();
+  if(removed)notify(`Le profil de ${removed.name} a été supprimé.`);
+ });
+}
+$('parents-button').onclick=()=>{confirmingParentDeleteId=null;$('erase-confirm').hidden=true;$('erase-progress').hidden=!state.players.length;if($('parents-unlock-rewards'))$('parents-unlock-rewards').checked=Boolean(state.rewardsUnlockedAll);setBackupStatus('');renderParentsProfiles();const ver=document.querySelector('meta[name="app-version"]')?.content;if($('app-version')&&ver)$('app-version').textContent=ver;$('parents-dialog').showModal()};
 $('export-progress')?.addEventListener('click',()=>{
  if(!state.players.length){setBackupStatus('Aucun profil à exporter pour le moment.',true);return}
  try{
@@ -234,7 +312,7 @@ $('import-file')?.addEventListener('change',async event=>{
   const parsed=JSON.parse(text);
   const result=mergeStates(state,parsed);
   if(!result.totalImported){setBackupStatus('Ce fichier ne contient aucun profil à importer.',true);return}
-  state=result.state;persist();renderPlayer();
+  state=result.state;persist();renderPlayer();renderParentsProfiles();
   const parts=[];
   if(result.added)parts.push(`${result.added} profil${result.added>1?'s':''} ajouté${result.added>1?'s':''}`);
   if(result.updated)parts.push(`${result.updated} profil${result.updated>1?'s':''} fusionné${result.updated>1?'s':''}`);
@@ -244,7 +322,7 @@ $('import-file')?.addEventListener('change',async event=>{
 });
 $('sound').onclick=()=>{state.sound=!state.sound;persist();renderPlayer();playTone(true);if(!state.sound)stopVoice()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('erase-progress').onclick=()=>{$('erase-confirm').hidden=false;$('erase-progress').hidden=true};$('erase-no').onclick=()=>{$('erase-confirm').hidden=true;$('erase-progress').hidden=false};$('erase-yes').onclick=()=>{state.players=[];state.currentId=null;persist();renderPlayer();$('parents-dialog').close();notify('Les profils et les résultats de cet appareil ont été effacés.')};
+$('erase-progress').onclick=()=>{confirmingParentDeleteId=null;$('erase-confirm').hidden=false;$('erase-progress').hidden=true;renderParentsProfiles();$('erase-no').focus()};$('erase-no').onclick=()=>{$('erase-confirm').hidden=true;$('erase-progress').hidden=!state.players.length;$('erase-progress').focus()};$('erase-yes').onclick=()=>{state.players=[];state.currentId=null;confirmingParentDeleteId=null;persist();renderPlayer();renderParentsProfiles();$('parents-dialog').close();notify('Les profils et les résultats de cet appareil ont été effacés.')};
 document.addEventListener('keydown',e=>{
  if(!$('quiz-dialog').open||!quiz||quiz.finished||quiz.quitting||/input|textarea/i.test(document.activeElement?.tagName))return;
  if(!quiz.answered&&quiz.questions[quiz.index].type==='choice'){

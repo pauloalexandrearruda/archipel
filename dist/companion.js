@@ -54,6 +54,7 @@ function syncCompanion(){
  if(identity!==companionIdentity){companionAction=null;companionIdentity=identity}
  if(phase!==companionPhase){companionPhase=phase;renderCompanionPanel()}
  if(context.player){const info=COMPANIONS[context.avatar]||COMPANIONS['🦊'];$('buddy').innerHTML=`<span class="sidebar-companion" aria-hidden="true">${context.avatar}</span>`;document.querySelector('.buddy-name').textContent=`${info.name.toLocaleUpperCase('fr-CA')}, ${(info.role||'ton coéquipier').toLocaleUpperCase('fr-CA')}`;$('buddy-message').textContent='« Besoin d’aide ? Clique sur moi ! »'}
+ else{companionOpen=false;$('buddy').innerHTML=foxSVG();document.querySelector('.buddy-name').textContent='MILO, TON COÉQUIPIER';$('buddy-message').textContent='« Les erreurs aussi nous font grandir ! »'}
 }
 function openCompanion(action=null){syncCompanion();if(companion.hidden)return;companionOpen=true;companionAction=action;renderCompanionPanel();$('companion-title').focus({preventScroll:true})}
 function closeCompanion(){companionOpen=false;stopVoice();renderCompanionPanel();$('companion-launcher').focus({preventScroll:true})}

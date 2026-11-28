@@ -6,7 +6,10 @@ const root=path.resolve(__dirname,'../dist');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const sources=[...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map(m=>m[1].split('?')[0]);
 for(const asset of [...html.matchAll(/(?:src|href)="([^":?#]+\.(?:js|css))(?:\?[^"]*)?"/g)].map(m=>m[1]))assert(fs.existsSync(path.join(root,asset)),`Missing asset ${asset}`);
-const dataFiles=sources.filter(f=>!['theme.js','app.js','companion.js'].includes(f));
+const dataFiles=sources.filter(f=>!['theme.js','app.js','rewards.js','companion.js'].includes(f));
+for(const uiFile of ['theme.js','app.js','rewards.js','companion.js']){
+ new vm.Script(fs.readFileSync(path.join(root,uiFile),'utf8'),{filename:uiFile});
+}
 let seed=81723;const seededMath=Object.create(Math);seededMath.random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 const context=vm.createContext({console,Math:seededMath,assert});
 for(const file of dataFiles)vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
@@ -70,6 +73,34 @@ const report=vm.runInContext(`(()=>{
  const resumed=sanitizeActiveQuiz({subjectId:'french',difficulty:'normal',questions:pausedSample,index:2,results:['good','try','good'],answered:true,selectedAnswer:pausedSample[2].options[0]});
  assert.equal(resumed.index,3);assert.equal(resumed.answered,false);assert.equal(resumed.correct,2);assert.equal(resumed.results.length,3);
  const invalidResume=sanitizeActiveQuiz({subjectId:'unknown',difficulty:'normal',questions:pausedSample,index:0});assert.equal(invalidResume,null);
+ // Suppression individuelle d’un profil joueur.
+ const delNonActive=deletePlayerProfile(mergedOnce.state,'leo-2');assert.equal(delNonActive.removed.name,'Léo');assert.equal(delNonActive.state.players.length,1);assert.equal(delNonActive.state.currentId,liviaMerged.id);
+ const delActive=deletePlayerProfile(mergedOnce.state,liviaMerged.id);assert.equal(delActive.removed.name,'Livia');assert.equal(delActive.state.players.length,1);assert.equal(delActive.state.currentId,'leo-2');assert.equal(delActive.state.sound,true);
+ const delLast=deletePlayerProfile(delActive.state,'leo-2');assert.equal(delLast.removed.name,'Léo');assert.equal(delLast.state.players.length,0);assert.equal(delLast.state.currentId,null);assert.equal(delLast.state.sound,true);
+ const delMissing=deletePlayerProfile(mergedOnce.state,'inexistant');assert.equal(delMissing.removed,null);assert.equal(delMissing.state.players.length,2);
+ // Zone récompenses : 10 mini-jeux, déblocage progressif et fusion des records.
+ assert.equal(REWARD_GAMES.length,10,'Must define exactly 10 reward mini-games');
+ assert.equal(new Set(REWARD_GAMES.map(g=>g.id)).size,10,'Duplicate reward game id');
+ assert.equal(REWARD_GAMES[0].starsRequired,0,'First mini-game should be unlocked at 0 stars');
+ for(let i=1;i<REWARD_GAMES.length;i++)assert(REWARD_GAMES[i].starsRequired>=REWARD_GAMES[i-1].starsRequired,'Reward unlock thresholds must be non-decreasing');
+ const rewardPlayer={id:'r1',name:'Livia',avatar:'🦊',difficulty:'normal',progress:{},rewards:{}};
+ assert.equal(getUnlockedRewardGames(rewardPlayer,false).length,1);
+ assert.equal(getUnlockedRewardGames(rewardPlayer,true).length,10);
+ assert.equal(getNextLockedRewardGame(rewardPlayer,false).id,'tictactoe');
+ assert.deepEqual(getNewlyUnlockedRewardGames(0,2).map(g=>g.id),['tictactoe','simon']);
+ recordRewardPlay(rewardPlayer,'memory',true,14);recordRewardPlay(rewardPlayer,'memory',true,10);recordRewardPlay(rewardPlayer,'memory',true,16);
+ assert.equal(rewardPlayer.rewards.memory.plays,3);assert.equal(rewardPlayer.rewards.memory.wins,3);assert.equal(rewardPlayer.rewards.memory.best,10);
+ recordRewardPlay(rewardPlayer,'simon',false,3);recordRewardPlay(rewardPlayer,'simon',true,6);recordRewardPlay(rewardPlayer,'simon',true,5);
+ assert.equal(rewardPlayer.rewards.simon.plays,3);assert.equal(rewardPlayer.rewards.simon.wins,2);assert.equal(rewardPlayer.rewards.simon.best,6);
+ const cleanRew=sanitizeRewards({memory:{plays:2,wins:5,best:9},unknown:{plays:1,wins:1},simon:{plays:0,wins:0}});
+ assert.equal(Object.keys(cleanRew).length,1);assert.equal(cleanRew.memory.wins,2);assert.equal(cleanRew.memory.best,9);
+ const rewStateA=migrateState({players:[rewardPlayer],currentId:'r1',rewardsUnlockedAll:false});
+ const rewStateB=migrateState({players:[{id:'r1',name:'Livia',progress:{},rewards:{memory:{plays:1,wins:1,best:8},simon:{plays:4,wins:3,best:9}}}],currentId:'r1',rewardsUnlockedAll:true});
+ const rewMerged=mergeStates(rewStateA,rewStateB);
+ assert.equal(rewMerged.state.rewardsUnlockedAll,true);
+ assert.equal(rewMerged.state.players[0].rewards.memory.best,8);
+ assert.equal(rewMerged.state.players[0].rewards.simon.best,9);
+ assert.equal(rewMerged.state.players[0].rewards.simon.wins,3);
  report.concepts=report.concepts.size;return report;
 })()`,context);
 const auditDir=path.resolve(__dirname,'../audit');fs.mkdirSync(auditDir,{recursive:true});

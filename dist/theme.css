@@ -271,6 +271,20 @@
 }
 [data-theme=dark] .parents-dialog p{color:#cbd5e1}
 [data-theme=dark] .parents-dialog a,[data-theme=dark] .parents-dialog .text-button{color:#93c5fd}
+[data-theme=dark] .danger,[data-theme=dark] .parents-dialog .text-button.danger{color:#fda4af}
+[data-theme=dark] .danger-button{background:linear-gradient(180deg,#e11d48 0%,#be123c 100%);color:#fff;box-shadow:0 4px 0 #7f1d1d}
+[data-theme=dark] .danger-button:hover{box-shadow:0 6px 0 #7f1d1d}
+[data-theme=dark] .delete-profile-area{border-top-color:#334775}
+[data-theme=dark] .delete-confirm-box{background:#4c1d34;border-color:#fb7185}
+[data-theme=dark] .delete-confirm-box p{color:#ffe4e6}
+[data-theme=dark] .parents-profiles-panel{background:#0f172a;border-color:#3b558c}
+[data-theme=dark] .parents-profiles-panel h3{color:#fde68a}
+[data-theme=dark] .parent-profile-row{background:#16203a;border-color:#334775}
+[data-theme=dark] .parent-profile-row.confirming{background:#4c1d34;border-color:#fb7185}
+[data-theme=dark] .parent-profile-avatar{background:#312e81}
+[data-theme=dark] .parent-profile-info strong{color:#f8fafc}
+[data-theme=dark] .parent-profile-info small{color:#cbd5e1}
+[data-theme=dark] .parent-profile-badge{background:#312e81;color:#e0e7ff}
 [data-theme=dark] .parent-highlight{background:#064e3b;border-color:#34d399;color:#d1fae5}
 [data-theme=dark] .backup-panel{background:#0f172a;border-color:#3b558c}
 [data-theme=dark] .backup-panel h3{color:#fde68a}
