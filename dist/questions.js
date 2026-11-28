@@ -6,7 +6,8 @@ const SUBJECTS = [
  {id:'english',name:'Anglais',symbol:'Hi!',color:'#0b7a4b',accent:'#18b877',bg:'#dcfce7',title:'Hello Island',cheer:'Well done! Une belle aventure en anglais !'},
  {id:'history',name:'Histoire',symbol:'⌛',color:'#c44110',accent:'#ff6b35',bg:'#ffe8d9',title:'La vallée du temps',cheer:'Tu as fait un beau voyage dans le temps !'},
  {id:'science',name:'Sciences',symbol:'✿',color:'#6d28d9',accent:'#8b5cf6',bg:'#ede5ff',title:'Le jardin des pourquoi',cheer:'Ta curiosité te mène très loin !'},
- {id:'geography',name:'Géographie',symbol:'◎',color:'#0369a1',accent:'#0ea5e9',bg:'#dff3ff',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'}
+ {id:'geography',name:'Géographie',symbol:'◎',color:'#0369a1',accent:'#0ea5e9',bg:'#dff3ff',title:'Le cap des explorateurs',cheer:'Le monde est plein de découvertes !'},
+ {id:'problems',name:'Résolution de problèmes',symbol:'?!',color:'#0f766e',accent:'#14b8a6',bg:'#ccfbf1',title:'L’île des énigmes',cheer:'Quel sens de la logique ! Tu as brillamment résolu les problèmes !'}
 ];
 const DIFFICULTIES={easy:'Tout doux',normal:'Aventure',hard:'Super défi'};
 // [question, choix, index de la bonne réponse, explication, indice, illustration]
@@ -135,6 +136,7 @@ const BANK={
  ]}
 };
 BANK.math={easy:baseMathQuestions('easy'),normal:baseMathQuestions('normal'),hard:baseMathQuestions('hard')};
+BANK.problems={easy:[],normal:[],hard:[]};
 BANK.english.normal[0][9]='Illustration : une pomme';
 const WORLD_BONUS={
  easy:[['Dans quel pays trouve-t-on les célèbres pyramides de Gizeh ?',['En Égypte','Au Canada','En France','Au Japon'],0,'Les pyramides de Gizeh se trouvent en Égypte, un pays d’Afrique.','Ce pays est traversé par le Nil.','🏜️'],['Un château fort servait notamment à…',['Se protéger','Aller dans l’espace','Mesurer la température','Faire rouler les trains'],0,'Les murs et les tours des châteaux forts aidaient à protéger leurs occupants.','Pense à de grands murs solides.','🏰']],

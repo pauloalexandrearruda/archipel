@@ -1297,6 +1297,114 @@
   },
   {
     "subject": "math",
+    "difficulty": "easy",
+    "question": "Comment appelle-t-on une figure plane qui a 4 côtés droits ?",
+    "answer": "Un quadrilatère",
+    "concept": "m-polygons",
+    "rephrase": "Quel nom donne-t-on à un polygone qui possède exactement quatre côtés ?",
+    "hint": "Le début « quadri » fait penser au nombre 4.",
+    "example": "Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.",
+    "explanation": "Le mot « quadrilatère » veut dire 4 côtés. Le carré et le rectangle sont des quadrilatères.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "easy",
+    "question": "Quel objet de la classe a des coins qui forment un angle droit ?",
+    "answer": "Une feuille de papier rectangulaire",
+    "concept": "m-angles",
+    "rephrase": "Lequel de ces objets possède des coins carrés appelés angles droits ?",
+    "hint": "Cherche un objet qui a des coins bien carrés.",
+    "example": "Un angle droit ressemble au coin carré d’une feuille. Un angle aigu est plus petit (plus pointu) qu’un angle droit, et un angle obtus est plus grand (plus ouvert).",
+    "explanation": "Un angle droit ressemble exactement au coin carré d’une feuille de papier ou d’une équerre.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "easy",
+    "question": "Quelle est la forme de chaque face d’un cube, comme un dé à jouer ?",
+    "answer": "Un carré",
+    "concept": "m-solids",
+    "rephrase": "Quelle figure plane vois-tu sur chaque côté d’un cube ?",
+    "hint": "Regarde un côté d’un dé à jouer.",
+    "example": "Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).",
+    "explanation": "Un cube possède 6 faces identiques, et chacune de ses faces est un carré.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "easy",
+    "question": "Quel solide peut rouler dans toutes les directions parce qu’il n’a aucune face plane ?",
+    "answer": "La sphère",
+    "concept": "m-solids",
+    "rephrase": "Comment appelle-t-on le solide en forme de boule qui roule facilement ?",
+    "hint": "Pense à la forme d’un ballon.",
+    "example": "Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).",
+    "explanation": "La sphère, comme une balle ou un ballon, est entièrement courbe et peut rouler partout.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "easy",
+    "question": "Quand on plie une figure sur son axe de symétrie, que remarque-t-on ?",
+    "answer": "Les deux moitiés se superposent parfaitement",
+    "concept": "m-symmetry",
+    "rephrase": "Que se passe-t-il si tu plies un dessin exactement le long de sa ligne de symétrie ?",
+    "hint": "Imagine les deux ailes d’un papillon qu’on plie l’une sur l’autre.",
+    "example": "Un axe de symétrie est une ligne droite qui partage une figure en deux moitiés identiques. Si on plie sur cet axe, les deux côtés se recouvrent parfaitement.",
+    "explanation": "L’axe de symétrie partage une figure en deux moitiés pareilles en miroir qui se recouvrent exactement.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "easy",
+    "question": "Combien de côtés possède un pentagone ?",
+    "answer": "5",
+    "concept": "m-polygons",
+    "rephrase": "Quel est le nombre de côtés d’un pentagone ?",
+    "hint": "Compte les côtés de la figure dessinée : un de plus qu’un carré.",
+    "example": "Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.",
+    "explanation": "Un pentagone est un polygone fermé qui possède exactement 5 côtés droits et 5 sommets.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
     "difficulty": "normal",
     "question": "L’activité commence à 10 h et dure 30 minutes. Quand finit-elle ?",
     "answer": "10 h 30",
@@ -1621,6 +1729,114 @@
   },
   {
     "subject": "math",
+    "difficulty": "normal",
+    "question": "Comment appelle-t-on deux droites qui gardent toujours le même écart et ne se croisent jamais ?",
+    "answer": "Des droites parallèles",
+    "concept": "m-lines",
+    "rephrase": "Quel nom donne-t-on à deux lignes droites qui restent toujours à égale distance l’une de l’autre ?",
+    "hint": "Pense aux deux rails d’une voie ferrée.",
+    "example": "Deux droites parallèles ne se croisent jamais, comme des rails de train. Deux droites perpendiculaires se croisent en formant un angle droit (coin carré).",
+    "explanation": "Deux droites parallèles ne se touchent jamais, même si on les prolonge, comme les deux rails droits d’un train.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "normal",
+    "question": "Comment appelle-t-on deux droites qui se croisent en formant un angle droit ?",
+    "answer": "Des droites perpendiculaires",
+    "concept": "m-lines",
+    "rephrase": "Quel mot décrit deux droites qui se rencontrent à angle droit ?",
+    "hint": "Observe le petit carré au croisement des deux droites.",
+    "example": "Deux droites parallèles ne se croisent jamais, comme des rails de train. Deux droites perpendiculaires se croisent en formant un angle droit (coin carré).",
+    "explanation": "Deux droites perpendiculaires se coupent en formant un coin carré, c’est-à-dire un angle droit.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "normal",
+    "question": "Comment appelle-t-on un angle plus petit qu’un angle droit ?",
+    "answer": "Un angle aigu",
+    "concept": "m-angles",
+    "rephrase": "Quel nom donne-t-on à un angle moins ouvert qu’un angle droit ?",
+    "hint": "Il est plus petit et plus pointu qu’un coin carré.",
+    "example": "Un angle droit ressemble au coin carré d’une feuille. Un angle aigu est plus petit (plus pointu) qu’un angle droit, et un angle obtus est plus grand (plus ouvert).",
+    "explanation": "Un angle aigu est plus fermé (plus pointu) qu’un angle droit.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "normal",
+    "question": "Quelle figure plane possède 6 côtés droits et 6 sommets ?",
+    "answer": "Un hexagone",
+    "concept": "m-polygons",
+    "rephrase": "Comment nomme-t-on un polygone qui a six côtés ?",
+    "hint": "« Hexa » signifie six.",
+    "example": "Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.",
+    "explanation": "Un hexagone est un polygone à 6 côtés, comme les alvéoles d’une ruche d’abeilles.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "normal",
+    "question": "Combien de faces carrées possède un cube ?",
+    "answer": "6",
+    "concept": "m-solids",
+    "rephrase": "Si tu comptes toutes les faces d’un cube, combien y en a-t-il en tout ?",
+    "hint": "Pense aux chiffres écrits sur un dé à jouer.",
+    "example": "Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).",
+    "explanation": "Un cube compte 6 faces carrées (en haut, en bas et 4 sur les côtés), comme les numéros 1 à 6 d’un dé.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "normal",
+    "question": "Quel quadrilatère a 4 côtés de même longueur, mais pas forcément d’angles droits ?",
+    "answer": "Le losange",
+    "concept": "m-polygons",
+    "rephrase": "Comment appelle-t-on ce quadrilatère dont les quatre côtés sont égaux ?",
+    "hint": "C’est la forme qu’on voit souvent sur un carreau de carte à jouer.",
+    "example": "Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.",
+    "explanation": "Le losange a toujours 4 côtés égaux (isométriques), comme un cerf-volant bien symétrique.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
     "difficulty": "hard",
     "question": "Un rectangle mesure 6 cm de long et 3 cm de large. Quel est son périmètre ?",
     "answer": "18 cm",
@@ -1935,6 +2151,114 @@
     "hint": "Calcule d’abord les pages déjà lues.",
     "example": "Une boîte contient 20 cartes. Tu en donnes d’abord 3 puis 4 : commence par réunir les cartes données, puis enlève ce total de 20.",
     "explanation": "Il a lu 12 + 18 = 30 pages ; 40 − 30 = 10.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Comment appelle-t-on un angle plus grand qu’un angle droit, mais moins grand qu’une ligne droite ?",
+    "answer": "Un angle obtus",
+    "concept": "m-angles",
+    "rephrase": "Quel nom donne-t-on à un angle plus ouvert qu’un angle droit ?",
+    "hint": "Il est plus grand et plus ouvert qu’un coin carré.",
+    "example": "Un angle droit ressemble au coin carré d’une feuille. Un angle aigu est plus petit (plus pointu) qu’un angle droit, et un angle obtus est plus grand (plus ouvert).",
+    "explanation": "Un angle obtus est plus ouvert qu’un angle droit.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Quel quadrilatère possède au moins une paire de côtés parallèles ?",
+    "answer": "Le trapèze",
+    "concept": "m-polygons",
+    "rephrase": "Parmi ces choix, quel quadrilatère se reconnaît par ses côtés parallèles ?",
+    "hint": "Observe les deux côtés horizontaux parallèles du dessin.",
+    "example": "Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.",
+    "explanation": "Un trapèze est un quadrilatère qui a au moins deux côtés opposés parallèles.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Combien de sommets (coins pointus) possède un cube ?",
+    "answer": "8",
+    "concept": "m-solids",
+    "rephrase": "Quel est le nombre total de sommets sur un cube ?",
+    "hint": "Compte les 4 coins du dessus, puis les 4 coins du dessous.",
+    "example": "Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).",
+    "explanation": "Un cube a 4 sommets en haut et 4 sommets en bas, pour un total de 8 sommets.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Quelles faces forment une pyramide à base carrée ?",
+    "answer": "1 carré et 4 triangles",
+    "concept": "m-solids",
+    "rephrase": "De quelles figures planes les faces d’une pyramide à base carrée sont-elles composées ?",
+    "hint": "Regarde la forme du dessous et celle des côtés qui rejoignent la pointe.",
+    "example": "Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).",
+    "explanation": "La base est 1 carré, et les 4 faces qui montent vers la pointe sont des triangles.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Combien d’axes de symétrie possède un carré ?",
+    "answer": "4",
+    "concept": "m-symmetry",
+    "rephrase": "De combien de façons différentes peux-tu tracer un axe de symétrie sur un carré ?",
+    "hint": "Pense aux plis vertical, horizontal et en diagonale.",
+    "example": "Un axe de symétrie est une ligne droite qui partage une figure en deux moitiés identiques. Si on plie sur cet axe, les deux côtés se recouvrent parfaitement.",
+    "explanation": "On peut plier un carré exactement en deux de 4 façons : à la verticale, à l’horizontale et selon ses 2 diagonales.",
+    "resources": [
+      {
+        "title": "Alloprof · Mathématiques",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des explications et des exercices de calcul, de mesure et de géométrie."
+      }
+    ]
+  },
+  {
+    "subject": "math",
+    "difficulty": "hard",
+    "question": "Dans le plan cartésien, pour placer le point (3, 2), par quel déplacement commence-t-on à partir de (0, 0) ?",
+    "answer": "3 pas vers la droite, puis 2 pas vers le haut",
+    "concept": "m-cartesian",
+    "rephrase": "Dans quel ordre lis-tu les deux nombres de la coordonnée (3, 2) sur un plan cartésien ?",
+    "hint": "On marche d’abord sur le plancher (à droite), puis on monte l’échelle (en haut) !",
+    "example": "Pour trouver le point (4, 1), on avance d’abord de 4 unités vers la droite sur l’axe horizontal, puis on monte de 1 unité vers le haut sur l’axe vertical.",
+    "explanation": "Le premier nombre indique toujours la position horizontale (vers la droite) et le second la position verticale (vers le haut).",
     "resources": [
       {
         "title": "Alloprof · Mathématiques",
@@ -5828,6 +6152,978 @@
         "title": "Alloprof · Géographie",
         "url": "https://www.alloprof.qc.ca/fr/eleves/bv/geographie",
         "description": "Des notions pour mieux comprendre les cartes et les territoires."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Livia cueille 8 pommes rouges et 6 pommes vertes au verger. Combien de pommes a-t-elle en tout ?",
+    "answer": "14",
+    "concept": "p-add",
+    "rephrase": "Quel est le nombre total de pommes cueillies par Livia ?",
+    "hint": "Additionne les deux quantités de pommes.",
+    "example": "Si tu as 7 billes et qu’on t’en offre 5, tu réunis les deux quantités : 7 + 5 = 12. Cherche les mots qui indiquent qu’on ajoute ou qu’on réunit.",
+    "explanation": "On réunit les pommes rouges et les pommes vertes : 8 + 6 = 14 pommes.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Un panier contient 17 fraises. Noah en mange 5 à la collation. Combien de fraises reste-t-il dans le panier ?",
+    "answer": "12",
+    "concept": "p-subtract",
+    "rephrase": "Combien y a-t-il encore de fraises après que Noah en a mangé 5 ?",
+    "hint": "Quand on mange des fraises, il en reste moins.",
+    "example": "S’il y a 15 pommes dans un panier et qu’on en mange 6, on retire 6 de 15 : il en reste 9. Repère ce qui diminue ou ce qui est enlevé.",
+    "explanation": "On enlève les 5 fraises mangées : 17 − 5 = 12 fraises.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Mia a 15 autocollants d’étoiles et Léo en a 9. Combien d’autocollants Mia a-t-elle de plus que Léo ?",
+    "answer": "6",
+    "concept": "p-compare",
+    "rephrase": "Quelle est la différence entre les autocollants de Mia et ceux de Léo ?",
+    "hint": "Calcule la différence entre le nombre de Mia et celui de Léo.",
+    "example": "Pour savoir combien 14 dépasse 9, calcule l’écart entre les deux nombres : 14 − 9 = 5. « De plus » ou « de moins » invite à comparer.",
+    "explanation": "Pour trouver l’écart entre 15 et 9, on soustrait : 15 − 9 = 6 autocollants de plus.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Émile veut collectionner 20 billes. Il en a déjà 14. Combien de billes lui manque-t-il ?",
+    "answer": "6",
+    "concept": "p-missing",
+    "rephrase": "Combien de billes Émile doit-il encore trouver pour en avoir 20 ?",
+    "hint": "Compte combien il faut ajouter à 14 pour atteindre 20.",
+    "example": "Tu veux 20 autocollants et tu en as déjà 13 : cherche combien il faut ajouter à 13 pour arriver à 20, soit 20 − 13 = 7.",
+    "explanation": "De 14 à 20, il manque 6 billes, car 14 + 6 = 20.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Dans une classe, il y a 4 tables avec 5 crayons sur chaque table. Combien y a-t-il de crayons en tout ?",
+    "answer": "20",
+    "concept": "p-groups",
+    "rephrase": "Quel est le total des crayons placés sur les 4 tables ?",
+    "hint": "Compte par bonds de 5 quatre fois.",
+    "example": "Quatre sachets de 5 billes représentent 4 groupes identiques : 4 × 5 = 20. Quand chaque groupe contient la même quantité, la multiplication aide.",
+    "explanation": "Quatre groupes de 5 crayons font 5 + 5 + 5 + 5 = 20, soit 4 × 5 = 20 crayons.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Zoé partage également 12 biscuits entre 3 amis. Combien de biscuits chaque ami reçoit-il ?",
+    "answer": "4",
+    "concept": "p-share",
+    "rephrase": "Combien de biscuits aura chacun des 3 amis si le partage est égal ?",
+    "hint": "Distribue les 12 biscuits un à un aux 3 amis.",
+    "example": "Partager 18 bonbons également entre 3 amis donne 6 bonbons chacun, car 3 × 6 = 18. Vérifie que chaque part est bien identique.",
+    "explanation": "En partageant 12 biscuits en 3 parts égales, on obtient 12 ÷ 3 = 4 biscuits par ami.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Un cahier coûte 4 $ et une gomme à effacer coûte 2 $. Combien coûtent ces deux objets ensemble ?",
+    "answer": "6 $",
+    "concept": "p-money",
+    "rephrase": "Quel montant faut-il payer pour acheter le cahier et la gomme ?",
+    "hint": "Réunis les deux prix pour trouver le total à payer.",
+    "example": "Pour acheter un livre à 6 $ et un crayon à 2 $, additionne d’abord le total (8 $), puis soustrais ce total du billet donné pour trouver la monnaie.",
+    "explanation": "On additionne le prix des deux objets : 4 $ + 2 $ = 6 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Tu paies un livre de 7 $ avec un billet de 10 $. Combien d’argent te rend-on ?",
+    "answer": "3 $",
+    "concept": "p-money",
+    "rephrase": "Quelle somme de monnaie reçois-tu après avoir payé 7 $ avec 10 $ ?",
+    "hint": "Cherche ce qui manque à 7 $ pour arriver à 10 $.",
+    "example": "Pour acheter un livre à 6 $ et un crayon à 2 $, additionne d’abord le total (8 $), puis soustrais ce total du billet donné pour trouver la monnaie.",
+    "explanation": "On soustrait le prix du billet donné : 10 $ − 7 $ = 3 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "La récréation commence à 10 h 15 et dure 15 minutes. À quelle heure se termine-t-elle ?",
+    "answer": "10 h 30",
+    "concept": "p-time",
+    "rephrase": "Quelle heure sera-t-il 15 minutes après 10 h 15 ?",
+    "hint": "Additionne les minutes : 15 + 15.",
+    "example": "Un jeu commence à 14 h et dure 25 minutes : il finit à 14 h 25. N’oublie pas qu’une heure compte 60 minutes quand tu passes à l’heure suivante.",
+    "explanation": "On ajoute 15 minutes à 10 h 15 : 15 + 15 = 30, donc il est 10 h 30.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Un ruban mesure 18 cm. Chloé coupe un morceau de 5 cm. Quelle longueur de ruban reste-t-il ?",
+    "answer": "13 cm",
+    "concept": "p-measure",
+    "rephrase": "Combien mesure le ruban après avoir retiré 5 cm ?",
+    "hint": "Couper un morceau rend le ruban plus court : fais une soustraction.",
+    "example": "Si un ruban mesure 15 cm et qu’on en coupe 6 cm, il reste 9 cm. Vérifie que toutes les mesures utilisent la même unité avant de calculer.",
+    "explanation": "On retire la longueur coupée : 18 − 5 = 13 cm.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Lukas a 8 ans. Il a 6 voitures bleues et 5 voitures rouges. Combien de voitures a-t-il en tout ?",
+    "answer": "11",
+    "concept": "p-extra",
+    "rephrase": "Sans tenir compte de son âge, combien Lukas possède-t-il de voitures ?",
+    "hint": "Repère les deux nombres qui parlent de voitures.",
+    "example": "Certains problèmes contiennent un nombre qui ne sert pas à répondre. Relis bien la question finale pour ne garder que les données nécessaires.",
+    "explanation": "Son âge ne sert pas ici ! On additionne seulement les voitures : 6 + 5 = 11 voitures.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Clara a 16 billes et elle en donne 7 à son frère. Quelle opération permet de savoir combien il lui en reste ?",
+    "answer": "16 − 7",
+    "concept": "p-operation",
+    "rephrase": "Quel calcul représente le nombre de billes qui restent à Clara ?",
+    "hint": "Demande-toi si Clara a plus ou moins de billes après en avoir donné.",
+    "example": "Avant de calculer, demande-toi si on réunit, si on enlève, si on répète des groupes égaux ou si on partage équitablement.",
+    "explanation": "Donner des billes diminue sa quantité : on soustrait 7 de 16, donc 16 − 7.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Trois amis font la file : Sam est devant Léa, et Léa est devant Alex. Qui est tout au début de la file ?",
+    "answer": "Sam",
+    "concept": "p-logic",
+    "rephrase": "Parmi Sam, Léa et Alex, qui se trouve à la première place ?",
+    "hint": "Imagine les trois amis placés les uns derrière les autres.",
+    "example": "Lis chaque indice un par un et élimine ce qui ne fonctionne pas. Tu peux faire un petit schéma ou placer les éléments dans l’ordre.",
+    "explanation": "L’ordre de la file est Sam, puis Léa, puis Alex. Sam est donc en premier.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Chaque jour, Maya lit 2 pages de plus que la veille : 2 pages lundi, 4 mardi et 6 mercredi. Combien de pages lira-t-elle jeudi ?",
+    "answer": "8",
+    "concept": "p-pattern",
+    "rephrase": "En suivant la même règle, combien de pages Maya lit-elle jeudi ?",
+    "hint": "Ajoute 2 au nombre de pages lues mercredi.",
+    "example": "Si tu lis 3 pages le jour 1, 6 le jour 2 et 9 le jour 3, tu ajoutes 3 chaque jour. Trouve la règle qui se répète pour prévoir la suite.",
+    "explanation": "La suite augmente de 2 chaque jour : 6 + 2 = 8 pages jeudi.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Lors d’un sondage en classe, 9 élèves préfèrent le hockey, 6 préfèrent le soccer et 4 préfèrent la natation. Combien d’élèves ont choisi le hockey ou le soccer ?",
+    "answer": "15",
+    "concept": "p-table",
+    "rephrase": "Combien y a-t-il d’élèves au total pour le hockey et le soccer réunis ?",
+    "hint": "Regarde bien quels deux sports sont demandés dans la question.",
+    "example": "Repère la bonne ligne et la bonne colonne dans les données décrites, puis fais seulement le calcul demandé par la question.",
+    "explanation": "On additionne seulement le hockey et le soccer : 9 + 6 = 15 élèves.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Un sac contient 10 pommes. Félix en donne la moitié à sa grand-mère. Combien de pommes lui donne-t-il ?",
+    "answer": "5",
+    "concept": "p-fraction",
+    "rephrase": "Combien de pommes représentent la moitié d’un sac de 10 pommes ?",
+    "hint": "Partage 10 pommes en deux groupes identiques.",
+    "example": "La moitié de 12 pommes, c’est 12 partagé en 2 parts égales, soit 6 pommes. Le quart, c’est partagé en 4 parts égales.",
+    "explanation": "La moitié de 10, c’est 10 partagé en 2 parts égales : 10 ÷ 2 = 5 pommes.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Dans un autobus scolaire, il y a 10 élèves. À l’arrêt, 4 élèves montent et 2 descendent. Combien d’élèves y a-t-il maintenant ?",
+    "answer": "12",
+    "concept": "p-twostep",
+    "rephrase": "Quel est le nombre d’élèves dans l’autobus après cet arrêt ?",
+    "hint": "Fais le calcul en deux temps : les élèves qui montent, puis ceux qui descendent.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "D’abord 10 + 4 = 14 élèves, puis 14 − 2 = 12 élèves.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "easy",
+    "question": "Une boîte contient 3 paires de mitaines. Combien y a-t-il de mitaines en tout ?",
+    "answer": "6",
+    "concept": "p-groups",
+    "rephrase": "Si tu comptes chaque mitaine séparément dans 3 paires, combien y en a-t-il ?",
+    "hint": "N’oublie pas qu’il y a 2 mitaines dans chaque paire !",
+    "example": "Quatre sachets de 5 billes représentent 4 groupes identiques : 4 × 5 = 20. Quand chaque groupe contient la même quantité, la multiplication aide.",
+    "explanation": "Une paire compte 2 mitaines. Trois paires font donc 3 × 2 = 6 mitaines.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "À la cabane à sucre, Emma achète 2 bâtons de tire d’érable à 3 $ chacun et un jus à 2 $. Combien paie-t-elle en tout ?",
+    "answer": "8 $",
+    "concept": "p-twostep",
+    "rephrase": "Quel est le coût total des achats d’Emma à la cabane à sucre ?",
+    "hint": "Calcule d’abord le prix des deux bâtons de tire, puis ajoute le jus.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Les 2 bâtons coûtent 2 × 3 $ = 6 $. Avec le jus à 2 $, cela fait 6 $ + 2 $ = 8 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Une bibliothèque a 45 livres d’aventure. Lundi, 12 livres sont empruntés et mardi, 8 livres sont empruntés. Combien de livres d’aventure reste-t-il ?",
+    "answer": "25",
+    "concept": "p-twostep",
+    "rephrase": "Combien de livres d’aventure demeurent sur les rayons mardi soir ?",
+    "hint": "Additionne d’abord tous les livres empruntés, puis soustrais-les de 45.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Au total, 12 + 8 = 20 livres sont empruntés. Il en reste 45 − 20 = 25.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Au patinage, Olivier fait 28 tours et Jade fait 19 tours. Combien de tours Jade doit-elle encore faire pour en avoir autant qu’Olivier ?",
+    "answer": "9",
+    "concept": "p-compare",
+    "rephrase": "Quelle différence y a-t-il entre les 28 tours d’Olivier et les 19 tours de Jade ?",
+    "hint": "Compte combien il manque à 19 pour atteindre 28.",
+    "example": "Pour savoir combien 14 dépasse 9, calcule l’écart entre les deux nombres : 14 − 9 = 5. « De plus » ou « de moins » invite à comparer.",
+    "explanation": "On cherche l’écart entre 28 et 19 : 28 − 19 = 9 tours.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Pour une sortie scolaire, il y a 36 places dans l’autobus. Il y a déjà 24 élèves assis. Combien de places libres reste-t-il ?",
+    "answer": "12",
+    "concept": "p-missing",
+    "rephrase": "Combien d’élèves supplémentaires peuvent encore s’asseoir dans l’autobus ?",
+    "hint": "Soustrais 24 de 36 en séparant les dizaines et les unités.",
+    "example": "Tu veux 20 autocollants et tu en as déjà 13 : cherche combien il faut ajouter à 13 pour arriver à 20, soit 20 − 13 = 7.",
+    "explanation": "On enlève les places occupées du total : 36 − 24 = 12 places libres.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Un jardinier plante 6 rangées de 7 plants de tomates. Combien de plants de tomates a-t-il plantés ?",
+    "answer": "42",
+    "concept": "p-groups",
+    "rephrase": "Quel est le nombre total de plants de tomates dans ce potager ?",
+    "hint": "Utilise la multiplication pour réunir 6 rangées de 7 plants.",
+    "example": "Quatre sachets de 5 billes représentent 4 groupes identiques : 4 × 5 = 20. Quand chaque groupe contient la même quantité, la multiplication aide.",
+    "explanation": "Il y a 6 groupes égaux de 7 plants : 6 × 7 = 42 plants.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "L’enseignante répartit 24 élèves en équipes de 4 pour un jeu. Combien d’équipes obtient-elle ?",
+    "answer": "6",
+    "concept": "p-share",
+    "rephrase": "Combien d’équipes complètes de 4 élèves peut-on former avec 24 élèves ?",
+    "hint": "Demande-toi combien de fois 4 entre dans 24.",
+    "example": "Partager 18 bonbons également entre 3 amis donne 6 bonbons chacun, car 3 × 6 = 18. Vérifie que chaque part est bien identique.",
+    "explanation": "On cherche combien de groupes de 4 font 24 : 24 ÷ 4 = 6 équipes (car 6 × 4 = 24).",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Noémie achète un ballon à 12 $ et une corde à sauter à 5 $. Elle paie avec un billet de 20 $. Combien lui rend-on ?",
+    "answer": "3 $",
+    "concept": "p-money",
+    "rephrase": "Quelle monnaie Noémie reçoit-elle après avoir payé ses deux articles avec 20 $ ?",
+    "hint": "Trouve d’abord le total des deux jouets, puis calcule la monnaie sur 20 $.",
+    "example": "Pour acheter un livre à 6 $ et un crayon à 2 $, additionne d’abord le total (8 $), puis soustrais ce total du billet donné pour trouver la monnaie.",
+    "explanation": "Ses achats coûtent 12 $ + 5 $ = 17 $. Sur 20 $, on lui rend 20 $ − 17 $ = 3 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Un film commence à 13 h 30 et dure 45 minutes. À quelle heure se termine-t-il ?",
+    "answer": "14 h 15",
+    "concept": "p-time",
+    "rephrase": "Quelle heure affiche l’horloge 45 minutes après 13 h 30 ?",
+    "hint": "Avance d’abord de 30 minutes jusqu’à 14 h, puis ajoute les 15 minutes qui restent.",
+    "example": "Un jeu commence à 14 h et dure 25 minutes : il finit à 14 h 25. N’oublie pas qu’une heure compte 60 minutes quand tu passes à l’heure suivante.",
+    "explanation": "Trente minutes après 13 h 30, il est 14 h. Les 15 minutes restantes amènent à 14 h 15.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Un potager rectangulaire mesure 5 m de long et 3 m de large. Quelle longueur de clôture faut-il pour en faire tout le tour ?",
+    "answer": "16 m",
+    "concept": "p-measure",
+    "rephrase": "Quel est le périmètre complet de ce potager rectangulaire ?",
+    "hint": "Pense à additionner les quatre côtés du rectangle, pas seulement deux !",
+    "example": "Si un ruban mesure 15 cm et qu’on en coupe 6 cm, il reste 9 cm. Vérifie que toutes les mesures utilisent la même unité avant de calculer.",
+    "explanation": "Un rectangle a 4 côtés : 5 m + 3 m + 5 m + 3 m = 16 m de clôture.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Au parc, il y a 5 bancs. Sur le terrain, 14 enfants jouent au ballon et 9 enfants font de la balançoire. Combien d’enfants jouent au parc en tout ?",
+    "answer": "23",
+    "concept": "p-extra",
+    "rephrase": "En réunissant ceux du ballon et ceux de la balançoire, combien y a-t-il d’enfants ?",
+    "hint": "Garde seulement les nombres qui comptent des enfants.",
+    "example": "Certains problèmes contiennent un nombre qui ne sert pas à répondre. Relis bien la question finale pour ne garder que les données nécessaires.",
+    "explanation": "Le nombre de bancs est une donnée inutile ici. On additionne les enfants : 14 + 9 = 23 enfants.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Cinq amis ont chacun 6 cartes de hockey. Quelle opération permet de trouver le nombre total de cartes ?",
+    "answer": "5 × 6",
+    "concept": "p-operation",
+    "rephrase": "Quelle opération convient pour compter 5 groupes de 6 cartes ?",
+    "hint": "Chaque ami a exactement la même quantité de cartes.",
+    "example": "Avant de calculer, demande-toi si on réunit, si on enlève, si on répète des groupes égaux ou si on partage équitablement.",
+    "explanation": "Cinq amis avec chacun 6 cartes forment 5 groupes égaux de 6 : on utilise 5 × 6.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Quatre crayons sont posés en ligne : le rouge est plus long que le bleu, le vert est plus court que le bleu, et le jaune est le plus long de tous. Quel crayon est le plus court ?",
+    "answer": "Le vert",
+    "concept": "p-logic",
+    "rephrase": "Parmi ces quatre crayons, lequel a la plus petite longueur ?",
+    "hint": "Classe les couleurs du plus grand au plus petit à l’aide des indices.",
+    "example": "Lis chaque indice un par un et élimine ce qui ne fonctionne pas. Tu peux faire un petit schéma ou placer les éléments dans l’ordre.",
+    "explanation": "Du plus long au plus court : jaune, rouge, bleu, puis vert. Le vert est le plus court.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Sami épargne 5 $ chaque semaine. Il a déjà 15 $ dans sa tirelire. Combien aura-t-il après 3 semaines de plus ?",
+    "answer": "30 $",
+    "concept": "p-pattern",
+    "rephrase": "Quel montant total se trouvera dans la tirelire de Sami dans 3 semaines ?",
+    "hint": "Compte par bonds de 5 trois fois à partir de 15 $.",
+    "example": "Si tu lis 3 pages le jour 1, 6 le jour 2 et 9 le jour 3, tu ajoutes 3 chaque jour. Trouve la règle qui se répète pour prévoir la suite.",
+    "explanation": "En 3 semaines, il ajoute 3 × 5 $ = 15 $. Avec ses 15 $ de départ : 15 $ + 15 $ = 30 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Dans un verger, on récolte 18 paniers lundi, 22 paniers mardi et 15 paniers mercredi. Combien de paniers récolte-t-on de plus mardi que mercredi ?",
+    "answer": "7",
+    "concept": "p-table",
+    "rephrase": "Quel est l’écart entre la récolte de mardi et celle de mercredi ?",
+    "hint": "Choisis seulement les deux journées nommées dans la question.",
+    "example": "Repère la bonne ligne et la bonne colonne dans les données décrites, puis fais seulement le calcul demandé par la question.",
+    "explanation": "On compare mardi (22) et mercredi (15) : 22 − 15 = 7 paniers de plus.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Une boîte contient 16 chocolats. Thomas en mange le quart. Combien de chocolats a-t-il mangés ?",
+    "answer": "4",
+    "concept": "p-fraction",
+    "rephrase": "Combien de chocolats correspondent à un quart de 16 ?",
+    "hint": "Partage les 16 chocolats en 4 groupes égaux.",
+    "example": "La moitié de 12 pommes, c’est 12 partagé en 2 parts égales, soit 6 pommes. Le quart, c’est partagé en 4 parts égales.",
+    "explanation": "Le quart signifie 1 part sur 4 parts égales : 16 ÷ 4 = 4 chocolats.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Camille a 3 paquets de 8 autocollants. Elle en donne 5 à son amie. Combien d’autocollants lui reste-t-il ?",
+    "answer": "19",
+    "concept": "p-twostep",
+    "rephrase": "Combien reste-t-il d’autocollants à Camille après son cadeau ?",
+    "hint": "Trouve d’abord combien d’autocollants Camille avait au départ, puis enlève 5.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Camille a d’abord 3 × 8 = 24 autocollants. Après en avoir donné 5, il lui en reste 24 − 5 = 19.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Un boulanger range 30 muffins dans des boîtes de 6. Combien de boîtes complètes remplit-il ?",
+    "answer": "5",
+    "concept": "p-share",
+    "rephrase": "Combien de boîtes de 6 muffins peut-on remplir avec 30 muffins ?",
+    "hint": "Cherche quel nombre multiplié par 6 donne 30.",
+    "example": "Partager 18 bonbons également entre 3 amis donne 6 bonbons chacun, car 3 × 6 = 18. Vérifie que chaque part est bien identique.",
+    "explanation": "On partage 30 muffins en groupes de 6 : 30 ÷ 6 = 5 boîtes, car 5 × 6 = 30.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "normal",
+    "question": "Un album peut contenir 100 photos. Alice a déjà collé 48 photos d’été et 35 photos d’hiver. Combien de photos a-t-elle collées en tout ?",
+    "answer": "83",
+    "concept": "p-add",
+    "rephrase": "Quel est le nombre total de photos qu’Alice a placées dans son album ?",
+    "hint": "Additionne 48 et 35 en pensant à la retenue des unités.",
+    "example": "Si tu as 7 billes et qu’on t’en offre 5, tu réunis les deux quantités : 7 + 5 = 12. Cherche les mots qui indiquent qu’on ajoute ou qu’on réunit.",
+    "explanation": "On additionne les photos déjà collées : 48 + 35 = 83 photos. La capacité de 100 ne sert pas ici.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Une classe de 26 élèves prépare une sortie. Deux élèves sont absents et les autres forment des équipes de 4. Combien d’équipes y a-t-il ?",
+    "answer": "6",
+    "concept": "p-twostep",
+    "rephrase": "Combien d’équipes de 4 peut-on former avec les élèves présents ?",
+    "hint": "Retire d’abord les élèves absents, puis divise par 4.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Il y a 26 − 2 = 24 élèves présents. En équipes de 4, cela fait 24 ÷ 4 = 6 équipes.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Pour une fête, Léo achète 4 sacs de ballons à 6 $ chacun et un gâteau à 18 $. Il paie avec un billet de 50 $. Combien lui rend-on ?",
+    "answer": "8 $",
+    "concept": "p-money",
+    "rephrase": "Quelle monnaie reste-t-il à Léo sur son billet de 50 $ après ses achats ?",
+    "hint": "Calcule les ballons, ajoute le gâteau, puis soustrais ce total de 50 $.",
+    "example": "Pour acheter un livre à 6 $ et un crayon à 2 $, additionne d’abord le total (8 $), puis soustrais ce total du billet donné pour trouver la monnaie.",
+    "explanation": "Les ballons coûtent 4 × 6 $ = 24 $. Le total est 24 $ + 18 $ = 42 $. On lui rend 50 $ − 42 $ = 8 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un entraînement de soccer dure 1 h 15. Il commence à 16 h 20. À quelle heure se termine-t-il ?",
+    "answer": "17 h 35",
+    "concept": "p-time",
+    "rephrase": "À quelle heure finit cet entraînement qui débute à 16 h 20 ?",
+    "hint": "Ajoute d’abord 1 heure, puis ajoute 15 minutes.",
+    "example": "Un jeu commence à 14 h et dure 25 minutes : il finit à 14 h 25. N’oublie pas qu’une heure compte 60 minutes quand tu passes à l’heure suivante.",
+    "explanation": "Une heure après 16 h 20, il est 17 h 20. On ajoute ensuite 15 minutes : 17 h 35.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Lina a 34 billes. Elle a 9 billes de plus que Nathan. Combien de billes Nathan a-t-il ?",
+    "answer": "25",
+    "concept": "p-compare",
+    "rephrase": "Quel est le nombre de billes de Nathan sachant que Lina en a 9 de plus que lui ?",
+    "hint": "Attention : c’est Lina qui a le plus de billes, donc Nathan en a moins que 34 !",
+    "example": "Pour savoir combien 14 dépasse 9, calcule l’écart entre les deux nombres : 14 − 9 = 5. « De plus » ou « de moins » invite à comparer.",
+    "explanation": "Si Lina a 9 billes de plus que Nathan, alors Nathan en a 9 de moins : 34 − 9 = 25 billes.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Dans un magasin, 3 livres identiques coûtent 27 $ en tout. Combien coûtent 5 de ces mêmes livres ?",
+    "answer": "45 $",
+    "concept": "p-twostep",
+    "rephrase": "Quel prix paies-tu pour 5 livres si 3 livres coûtent 27 $ ?",
+    "hint": "Trouve d’abord le prix d’un seul livre avant de calculer pour 5 livres.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Un livre coûte 27 $ ÷ 3 = 9 $. Donc 5 livres coûtent 5 × 9 $ = 45 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Une corde mesure 2 m. On en coupe d’abord 65 cm, puis 45 cm. Quelle longueur de corde reste-t-il en centimètres ?",
+    "answer": "90 cm",
+    "concept": "p-measure",
+    "rephrase": "Combien de centimètres reste-t-il d’une corde de 2 m après ces deux coupes ?",
+    "hint": "Convertis d’abord 2 m en centimètres (1 m = 100 cm).",
+    "example": "Si un ruban mesure 15 cm et qu’on en coupe 6 cm, il reste 9 cm. Vérifie que toutes les mesures utilisent la même unité avant de calculer.",
+    "explanation": "Deux mètres valent 200 cm. On coupe 65 + 45 = 110 cm. Il reste 200 − 110 = 90 cm.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un jardin compte 24 fleurs : la moitié sont des tulipes, un quart sont des marguerites et le reste sont des tournesols. Combien y a-t-il de tournesols ?",
+    "answer": "6",
+    "concept": "p-fraction",
+    "rephrase": "Combien de fleurs sont des tournesols parmi les 24 fleurs du jardin ?",
+    "hint": "Trouve d’abord le nombre de tulipes, puis le nombre de marguerites.",
+    "example": "La moitié de 12 pommes, c’est 12 partagé en 2 parts égales, soit 6 pommes. Le quart, c’est partagé en 4 parts égales.",
+    "explanation": "La moitié de 24 fait 12 tulipes, et le quart fait 6 marguerites. Il reste 24 − 12 − 6 = 6 tournesols.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un autobus parcourt 48 km le matin et 37 km l’après-midi avec 19 passagers à bord. Quelle distance totale parcourt-il dans la journée ?",
+    "answer": "85 km",
+    "concept": "p-extra",
+    "rephrase": "Combien de kilomètres l’autobus roule-t-il en tout aujourd’hui ?",
+    "hint": "Repère les nombres exprimés en kilomètres.",
+    "example": "Certains problèmes contiennent un nombre qui ne sert pas à répondre. Relis bien la question finale pour ne garder que les données nécessaires.",
+    "explanation": "Le nombre de passagers ne change pas la distance ! On additionne 48 + 37 = 85 km.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Trois amis (Inès, Hugo et Nora) ont chacun un animal différent : un chat, un chien ou un poisson. Inès n’a pas de poisson. Hugo a le chien. Quel animal a Nora ?",
+    "answer": "Le poisson",
+    "concept": "p-logic",
+    "rephrase": "En suivant ces deux indices, quel animal appartient à Nora ?",
+    "hint": "Élimine le chien (à Hugo), puis trouve l’animal d’Inès.",
+    "example": "Lis chaque indice un par un et élimine ce qui ne fonctionne pas. Tu peux faire un petit schéma ou placer les éléments dans l’ordre.",
+    "explanation": "Hugo a le chien. Comme Inès n’a pas le poisson, Inès a le chat. Il reste donc le poisson pour Nora !",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Je suis un nombre pair compris entre 30 et 40. La somme de mes deux chiffres est 9. Quel nombre suis-je ?",
+    "answer": "36",
+    "concept": "p-logic",
+    "rephrase": "Quel nombre pair de la trentaine a des chiffres qui s’additionnent pour faire 9 ?",
+    "hint": "Le premier chiffre est 3 : cherche quel chiffre pair ajouté à 3 donne 9.",
+    "example": "Lis chaque indice un par un et élimine ce qui ne fonctionne pas. Tu peux faire un petit schéma ou placer les éléments dans l’ordre.",
+    "explanation": "Entre 30 et 40, le chiffre des dizaines est 3. Comme 3 + 6 = 9 et que 36 est pair, la réponse est 36.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un refuge accueille 120 animaux. Il y a 47 chiens, 52 chats et le reste sont des lapins. Combien y a-t-il de lapins ?",
+    "answer": "21",
+    "concept": "p-missing",
+    "rephrase": "Quel est le nombre de lapins parmi les 120 animaux du refuge ?",
+    "hint": "Additionne d’abord les chiens et les chats, puis soustrais ce total de 120.",
+    "example": "Tu veux 20 autocollants et tu en as déjà 13 : cherche combien il faut ajouter à 13 pour arriver à 20, soit 20 − 13 = 7.",
+    "explanation": "Les chiens et les chats font 47 + 52 = 99 animaux. Il reste 120 − 99 = 21 lapins.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Une plante mesure 12 cm lundi. Elle pousse de 4 cm chaque semaine. Quelle hauteur mesurera-t-elle après 6 semaines ?",
+    "answer": "36 cm",
+    "concept": "p-pattern",
+    "rephrase": "Quelle sera la taille totale de la plante au bout de 6 semaines ?",
+    "hint": "Calcule d’abord la croissance en 6 semaines, puis ajoute la hauteur de départ.",
+    "example": "Si tu lis 3 pages le jour 1, 6 le jour 2 et 9 le jour 3, tu ajoutes 3 chaque jour. Trouve la règle qui se répète pour prévoir la suite.",
+    "explanation": "En 6 semaines, elle grandit de 6 × 4 = 24 cm. Avec ses 12 cm de départ : 12 + 24 = 36 cm.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "À la vente de limonade, on vend 16 verres vendredi, le double samedi, et 10 verres dimanche. Combien de verres ont été vendus en tout ?",
+    "answer": "58",
+    "concept": "p-table",
+    "rephrase": "Quel est le nombre total de verres vendus pendant ces trois jours ?",
+    "hint": "Calcule d’abord le double de 16 pour connaître les ventes de samedi.",
+    "example": "Repère la bonne ligne et la bonne colonne dans les données décrites, puis fais seulement le calcul demandé par la question.",
+    "explanation": "Samedi, le double de 16 fait 32 verres. Au total : 16 + 32 + 10 = 58 verres.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "On doit transporter 29 élèves dans des minibus de 8 places. Combien de minibus faut-il au minimum pour que tout le monde ait une place ?",
+    "answer": "4",
+    "concept": "p-share",
+    "rephrase": "Quel est le plus petit nombre de minibus de 8 places nécessaires pour 29 élèves ?",
+    "hint": "Vérifie si 3 minibus suffisent pour 29 élèves, sinon ajoute-en un.",
+    "example": "Partager 18 bonbons également entre 3 amis donne 6 bonbons chacun, car 3 × 6 = 18. Vérifie que chaque part est bien identique.",
+    "explanation": "Trois minibus transportent 3 × 8 = 24 élèves. Il reste 5 élèves qui ont besoin d’un 4e minibus.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un terrain carré a un périmètre de 32 m. Quelle est la longueur d’un seul côté ?",
+    "answer": "8 m",
+    "concept": "p-measure",
+    "rephrase": "Combien mesure chacun des quatre côtés égaux de ce carré ?",
+    "hint": "Un carré a 4 côtés égaux : partage 32 m en 4 parts égales.",
+    "example": "Si un ruban mesure 15 cm et qu’on en coupe 6 cm, il reste 9 cm. Vérifie que toutes les mesures utilisent la même unité avant de calculer.",
+    "explanation": "Les 4 côtés d’un carré ont la même longueur : 32 m ÷ 4 = 8 m par côté.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un panier contient 42 pommes. On en met 6 dans chaque sac, puis on vend 3 sacs. Quelle suite d’opérations donne le nombre de sacs restants ?",
+    "answer": "(42 ÷ 6) − 3",
+    "concept": "p-operation",
+    "rephrase": "Quelle expression mathématique permet de calculer combien de sacs il reste ?",
+    "hint": "Trouve l’opération qui forme les sacs de 6 pommes, puis retire les sacs vendus.",
+    "example": "Avant de calculer, demande-toi si on réunit, si on enlève, si on répète des groupes égaux ou si on partage équitablement.",
+    "explanation": "On trouve d’abord le nombre de sacs avec 42 ÷ 6, puis on enlève les 3 sacs vendus : (42 ÷ 6) − 3.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Maya a 18 $ et son frère a le double. Ils mettent leur argent ensemble pour acheter un jeu à 45 $. Combien d’argent leur reste-t-il ?",
+    "answer": "9 $",
+    "concept": "p-twostep",
+    "rephrase": "Quelle somme reste-t-il aux deux enfants après avoir payé le jeu de 45 $ ?",
+    "hint": "Trouve l’argent du frère, réunis les deux montants, puis soustrais le prix du jeu.",
+    "example": "Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.",
+    "explanation": "Son frère a 2 × 18 $ = 36 $. Ensemble, ils ont 18 $ + 36 $ = 54 $. Après l’achat : 54 $ − 45 $ = 9 $.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
+      }
+    ]
+  },
+  {
+    "subject": "problems",
+    "difficulty": "hard",
+    "question": "Un spectacle commence à 19 h 10. Il faut 25 minutes pour s’y rendre et on veut arriver 10 minutes à l’avance. À quelle heure faut-il partir ?",
+    "answer": "18 h 35",
+    "concept": "p-time",
+    "rephrase": "À quelle heure doit-on quitter la maison pour arriver 10 minutes avant le début ?",
+    "hint": "Recule d’abord de 10 minutes jusqu’à 19 h, puis recule encore de 25 minutes.",
+    "example": "Un jeu commence à 14 h et dure 25 minutes : il finit à 14 h 25. N’oublie pas qu’une heure compte 60 minutes quand tu passes à l’heure suivante.",
+    "explanation": "Pour arriver 10 minutes avant 19 h 10, on arrive à 19 h. En reculant de 25 minutes, on part à 18 h 35.",
+    "resources": [
+      {
+        "title": "Alloprof · Résolution de problèmes",
+        "url": "https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques",
+        "description": "Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année."
       }
     ]
   },

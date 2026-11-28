@@ -209,6 +209,7 @@
   border-color:color-mix(in srgb,var(--quiz-accent,var(--quiz-color)),#1e293b 35%);
   color:#f8fafc;
 }
+[data-theme=dark] .geo-visual svg{background:#fffdf8;border-radius:14px;padding:6px}
 [data-theme=dark] .question-text{color:#f8fafc}
 [data-theme=dark] .compass-visual figcaption{color:#7dd3fc}
 
@@ -271,6 +272,15 @@
 [data-theme=dark] .parents-dialog p{color:#cbd5e1}
 [data-theme=dark] .parents-dialog a,[data-theme=dark] .parents-dialog .text-button{color:#93c5fd}
 [data-theme=dark] .parent-highlight{background:#064e3b;border-color:#34d399;color:#d1fae5}
+[data-theme=dark] .backup-panel{background:#0f172a;border-color:#3b558c}
+[data-theme=dark] .backup-panel h3{color:#fde68a}
+[data-theme=dark] .backup-status{background:#064e3b;border-color:#34d399;color:#d1fae5!important}
+[data-theme=dark] .backup-status.error{background:#4c1d34;border-color:#fb7185;color:#ffe4e6!important}
+[data-theme=dark] .app-version-note{color:#94a3b8!important}
+[data-theme=dark] .resume-banner{background:linear-gradient(90deg,#3b2d16 0%,#163a5f 100%);border-bottom-color:#38bdf8}
+[data-theme=dark] .resume-icon{background:#16203a;border-color:#fbbf24}
+[data-theme=dark] .resume-copy strong{color:#f8fafc}
+[data-theme=dark] .resume-copy span{color:#cbd5e1}
 
 /* Compagnon flottant sombre */
 [data-theme=dark] .companion-launcher{

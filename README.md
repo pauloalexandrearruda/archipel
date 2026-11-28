@@ -15,12 +15,13 @@ Le bouton lune/soleil change le thème depuis la carte ou pendant le quiz. Le ch
 | Matière | Tout doux | Aventure | Super défi | Total rédigé |
 | --- | ---: | ---: | ---: | ---: |
 | Français | 18 | 18 | 18 | 54 |
-| Mathématiques | 18 | 18 | 18 | 54 |
+| Mathématiques | 24 | 24 | 24 | 72 |
 | Anglais | 18 | 18 | 18 | 54 |
 | Histoire | 20 | 20 | 20 | 60 |
 | Sciences | 18 | 18 | 18 | 54 |
 | Géographie | 18 | 18 | 18 | 54 |
-| **Total** | **110** | **110** | **110** | **330** |
+| Résolution de problèmes | 18 | 18 | 18 | 54 |
+| **Total** | **134** | **134** | **134** | **402** |
 
 Les 60 questions d’histoire comprennent six découvertes du monde en enrichissement. Chaque partie d’histoire tire neuf questions principales et une découverte, placée à une position aléatoire. Les mathématiques ajoutent aussi des calculs générés.
 

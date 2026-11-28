@@ -157,7 +157,8 @@ const LEARNING_RESOURCES={
  english:[{title:'Alloprof · Anglais',url:'https://www.alloprof.qc.ca/fr/eleves/bv/anglais',description:'Du vocabulaire et des notions pour pratiquer ton anglais.'}],
  science:[{title:'Alloprof · Sciences et technologies',url:'https://www.alloprof.qc.ca/fr/eleves/bv/sciences',description:'Une bibliothèque de notions scientifiques à explorer avec un adulte.'}],
  geography:[{title:'Alloprof · Géographie',url:'https://www.alloprof.qc.ca/fr/eleves/bv/geographie',description:'Des notions pour mieux comprendre les cartes et les territoires.'}],
- history:[{title:'RÉCIT · Sociétés et territoires',url:'https://primaire.recitus.qc.ca/',description:'Des textes et des images sur les sociétés étudiées au primaire.'}]
+ history:[{title:'RÉCIT · Sociétés et territoires',url:'https://primaire.recitus.qc.ca/',description:'Des textes et des images sur les sociétés étudiées au primaire.'}],
+ problems:[{title:'Alloprof · Résolution de problèmes',url:'https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques',description:'Des stratégies et des fiches pour lire, comprendre et résoudre des problèmes de 3e année.'}]
 };
 function getLearningResources(q,subject){
  const concept=LEARNING_CONCEPTS[resolveConcept(q)],resource=CONCEPT_RESOURCES[concept?.resource];

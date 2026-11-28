@@ -13,12 +13,12 @@
     {
       "id": "math",
       "levels": {
-        "easy": 18,
-        "normal": 18,
-        "hard": 18
+        "easy": 24,
+        "normal": 24,
+        "hard": 24
       },
-      "uniqueCore": 54,
-      "total": 54
+      "uniqueCore": 72,
+      "total": 72
     },
     {
       "id": "english",
@@ -59,10 +59,20 @@
       },
       "uniqueCore": 54,
       "total": 54
+    },
+    {
+      "id": "problems",
+      "levels": {
+        "easy": 18,
+        "normal": 18,
+        "hard": 18
+      },
+      "uniqueCore": 54,
+      "total": 54
     }
   ],
-  "authored": 330,
-  "sampled": 18000,
-  "shuffleChecks": 18,
-  "concepts": 156
+  "authored": 402,
+  "sampled": 21000,
+  "shuffleChecks": 21,
+  "concepts": 178
 }

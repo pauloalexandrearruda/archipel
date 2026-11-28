@@ -4,8 +4,8 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'../dist');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const sources=[...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map(m=>m[1]);
-for(const asset of [...html.matchAll(/(?:src|href)="([^":?#]+\.(?:js|css))"/g)].map(m=>m[1]))assert(fs.existsSync(path.join(root,asset)),`Missing asset ${asset}`);
+const sources=[...html.matchAll(/<script src="([^"]+)"(?: defer)?><\/script>/g)].map(m=>m[1].split('?')[0]);
+for(const asset of [...html.matchAll(/(?:src|href)="([^":?#]+\.(?:js|css))(?:\?[^"]*)?"/g)].map(m=>m[1]))assert(fs.existsSync(path.join(root,asset)),`Missing asset ${asset}`);
 const dataFiles=sources.filter(f=>!['theme.js','app.js','companion.js'].includes(f));
 let seed=81723;const seededMath=Object.create(Math);seededMath.random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 const context=vm.createContext({console,Math:seededMath,assert});
@@ -16,7 +16,7 @@ const report=vm.runInContext(`(()=>{
  for(const subject of SUBJECTS){
   const unique=new Set(),levels={};
   for(const difficulty of Object.keys(DIFFICULTIES)){
-   const tuples=BANK[subject.id][difficulty];assert.equal(tuples.length,18,subject.id+' '+difficulty);
+   const tuples=BANK[subject.id][difficulty];assert.equal(tuples.length,subject.id==='math'?24:18,subject.id+' '+difficulty);
    const local=new Set();levels[difficulty]=tuples.length;
    for(const tuple of tuples){
     const q=fromTuple(tuple),key=normalize(q.prompt);assert(!local.has(key),'Duplicate question '+key);local.add(key);unique.add(key);
@@ -34,7 +34,7 @@ const report=vm.runInContext(`(()=>{
    for(let i=0;i<100;i++){
     const questions=getQuestions(subject.id,difficulty);assert.equal(questions.length,10);assert.equal(new Set(questions.map(q=>q.prompt)).size,10);
     orders.add(questions.map(q=>q.prompt).join('|'));
-    const replay=getQuestions(subject.id,difficulty,questions.map(q=>q.prompt));const repeats=replay.filter(q=>questions.some(previous=>previous.prompt===q.prompt)).length;assert.equal(repeats,['math','history'].includes(subject.id)?0:2,'Repeat count exceeds the minimum allowed by the pool');
+    const replay=getQuestions(subject.id,difficulty,questions.map(q=>q.prompt));const repeats=replay.filter(q=>questions.some(previous=>previous.prompt===q.prompt)).length;const poolSize=subject.id==='math'?tuples.length+3:subject.id==='history'?tuples.length+WORLD_BONUS[difficulty].length:tuples.length;const expectedRepeats=subject.id==='history'?Math.max(0,(ROUND_SIZE-1)*2-tuples.length)+Math.max(0,2-WORLD_BONUS[difficulty].length):Math.max(0,ROUND_SIZE*2-poolSize);assert.equal(repeats,expectedRepeats,'Repeat count exceeds the minimum allowed by the pool');
     if(subject.id==='history'){assert.equal(questions.filter(q=>q.bonus).length,1);bonusPositions.add(questions.findIndex(q=>q.bonus))}
     for(const q of questions){assert(q.type==='number'||q.options.includes(q.answer));const help=getQuestionSupport(q,subject.id);assert(help.rephrase&&help.example&&help.resources.length,'Incomplete sampled help');report.sampled++;
      if(q.type==='number'){const numbers=q.prompt==='Combien cela fait-il ?'?q.visual.match(/\\d+/g).map(Number):q.prompt.match(/\\d+/g).map(Number);const expected=q.concept==='m-add'?numbers[0]+numbers[1]:q.concept==='m-subtract'?numbers[0]-numbers[1]:numbers[0]*numbers[1];assert.equal(q.answer,expected);assert(Number.isInteger(q.answer)&&q.answer>=0);if(q.concept==='m-add')assert(q.visualAlt.includes(String(numbers[0]))&&q.visualAlt.includes(String(numbers[1])),'Missing accessible calculation')}
@@ -57,6 +57,19 @@ const report=vm.runInContext(`(()=>{
  assert.deepEqual(normalizeProgress(JSON.parse(JSON.stringify(a.progress))),a.progress);
  const legacy={progress:normalizeProgress({'english:normal':{best:4,stars:2,plays:2}})};assert.equal(legacy.progress['english:normal'].total,5);recordGame(legacy,'english','normal',7);assert.equal(legacy.progress['english:normal'].best,4);assert.equal(legacy.progress['english:normal'].total,5);recordGame(legacy,'english','normal',9);assert.equal(legacy.progress['english:normal'].best,9);assert.equal(legacy.progress['english:normal'].total,10);assert.equal(legacy.progress['english:normal'].plays,4);assert.equal(legacy.progress['english:normal'].stars,2);assert.deepEqual(normalizeProgress(JSON.parse(JSON.stringify(legacy.progress))),legacy.progress);
  const repaired=normalizeProgress({'french:easy':{plays:1,best:99,stars:-9},'math:normal':{plays:'bad',best:4},invalid:{plays:1,best:5}});assert.equal(repaired['french:easy'].stars,3);assert.equal(Object.keys(repaired).length,1);
+ // Migration v1 -> v2, préservation des matières archivées, fusion sans perte et reprise de partie.
+ const v1={players:[{id:'livia-1',name:'  Livia  ',avatar:'🦊',difficulty:'normal',progress:{'french:normal':{best:4,stars:2,plays:2},'music:normal':{best:8,total:10,stars:2,plays:1}}}],currentId:'livia-1',sound:true};
+ const migrated=migrateState(v1);assert.equal(migrated.schemaVersion,STATE_SCHEMA_VERSION);assert.equal(migrated.players.length,1);assert.equal(migrated.players[0].name,'Livia');assert.equal(migrated.players[0].progress['french:normal'].total,5);assert.equal(migrated.players[0].archivedProgress['music:normal'].best,8);assert.equal(migrated.players[0].runs,3);
+ const backup=createBackupPayload(migrated);assert.equal(backup.app,BACKUP_APP_ID);assert.equal(backup.schemaVersion,STATE_SCHEMA_VERSION);
+ const deviceB=migrateState({players:[{id:'other-id',name:'livia',avatar:'🐼',difficulty:'hard',progress:{'french:normal':{best:9,total:10,stars:2,plays:4},'math:normal':{best:10,total:10,stars:3,plays:1}}},{id:'leo-2',name:'Léo',avatar:'🦉',difficulty:'easy',progress:{'science:easy':{best:6,total:10,stars:2,plays:1}}}],currentId:'leo-2',sound:false});
+ const mergedOnce=mergeStates(migrated,deviceB);assert.equal(mergedOnce.added,1);assert.equal(mergedOnce.updated,1);assert.equal(mergedOnce.state.players.length,2);
+ const liviaMerged=mergedOnce.state.players.find(p=>p.name==='Livia');assert.equal(liviaMerged.progress['french:normal'].best,9);assert.equal(liviaMerged.progress['french:normal'].plays,4);assert.equal(liviaMerged.progress['math:normal'].stars,3);assert.equal(liviaMerged.archivedProgress['music:normal'].best,8);
+ const mergedTwice=mergeStates(mergedOnce.state,createBackupPayload(mergedOnce.state));assert.equal(mergedTwice.state.players.length,2);assert.equal(mergedTwice.state.players.find(p=>p.name==='Livia').progress['french:normal'].plays,4);
+ assert.throws(()=>mergeStates(migrated,{notAValidBackup:true}));
+ const pausedSample=getQuestions('french','normal');
+ const resumed=sanitizeActiveQuiz({subjectId:'french',difficulty:'normal',questions:pausedSample,index:2,results:['good','try','good'],answered:true,selectedAnswer:pausedSample[2].options[0]});
+ assert.equal(resumed.index,3);assert.equal(resumed.answered,false);assert.equal(resumed.correct,2);assert.equal(resumed.results.length,3);
+ const invalidResume=sanitizeActiveQuiz({subjectId:'unknown',difficulty:'normal',questions:pausedSample,index:0});assert.equal(invalidResume,null);
  report.concepts=report.concepts.size;return report;
 })()`,context);
 const auditDir=path.resolve(__dirname,'../audit');fs.mkdirSync(auditDir,{recursive:true});

@@ -80,7 +80,13 @@ defineConcepts('math',[
  ['m-data','Lire un pictogramme','Si un soleil représente trois journées, deux soleils représentent six journées. La valeur d’un symbole vient de la légende.'],
  ['m-round','Arrondir un nombre','Le nombre 42 est plus près de 40 que de 50. Pour arrondir, compare la distance avec les deux dizaines voisines.'],
  ['m-area','Compter une surface','Deux rangées de cinq carreaux couvrent dix carreaux. On compte les cases à l’intérieur, plutôt que la longueur du contour.'],
- ['m-steps','Un problème en plusieurs étapes','Une boîte contient 20 cartes. Tu en donnes d’abord 3 puis 4 : commence par réunir les cartes données, puis enlève ce total de 20.']
+ ['m-steps','Un problème en plusieurs étapes','Une boîte contient 20 cartes. Tu en donnes d’abord 3 puis 4 : commence par réunir les cartes données, puis enlève ce total de 20.'],
+ ['m-polygons','Les polygones et quadrilatères','Un polygone est une figure fermée formée de côtés droits. Un quadrilatère a 4 côtés (carré, rectangle, losange, trapèze), un pentagone en a 5 et un hexagone en a 6.'],
+ ['m-lines','Droites parallèles et perpendiculaires','Deux droites parallèles ne se croisent jamais, comme des rails de train. Deux droites perpendiculaires se croisent en formant un angle droit (coin carré).'],
+ ['m-angles','Les angles (droit, aigu, obtus)','Un angle droit ressemble au coin carré d’une feuille. Un angle aigu est plus petit (plus pointu) qu’un angle droit, et un angle obtus est plus grand (plus ouvert).'],
+ ['m-solids','Les solides (faces et sommets)','Un solide est un objet en trois dimensions. On peut l’observer en comptant ses faces (les surfaces plates ou courbes), ses arêtes et ses sommets (les coins pointus).'],
+ ['m-symmetry','La symétrie','Un axe de symétrie est une ligne droite qui partage une figure en deux moitiés identiques. Si on plie sur cet axe, les deux côtés se recouvrent parfaitement.'],
+ ['m-cartesian','Le plan cartésien','Pour trouver le point (4, 1), on avance d’abord de 4 unités vers la droite sur l’axe horizontal, puis on monte de 1 unité vers le haut sur l’axe vertical.']
 ]);
 defineConcepts('geography',[
  ['g-continent','Les continents','Un continent est une très grande étendue de terre qui peut comprendre plusieurs pays. Il n’a pas la même taille qu’une ville ou une province.'],
@@ -164,6 +170,24 @@ defineConcepts('history',[
  ['h-egypt','L’Égypte ancienne','Les monuments, les objets et les textes permettent d’étudier des sociétés anciennes. Situe un monument sur une carte et dans son époque.','egypt'],
  ['h-castle','Les châteaux forts','Un bâtiment avec de hauts murs et des tours peut être conçu pour protéger ses occupants. Relie sa forme à son usage.'],
  ['h-printing','L’histoire du livre','Copier un texte à la main et reproduire plusieurs exemplaires avec une technique d’impression ne demandent pas le même travail. Observe ce que l’invention rend possible.']
+]);
+defineConcepts('problems',[
+ ['p-add','Problème d’addition','Si tu as 7 billes et qu’on t’en offre 5, tu réunis les deux quantités : 7 + 5 = 12. Cherche les mots qui indiquent qu’on ajoute ou qu’on réunit.'],
+ ['p-subtract','Problème de soustraction','S’il y a 15 pommes dans un panier et qu’on en mange 6, on retire 6 de 15 : il en reste 9. Repère ce qui diminue ou ce qui est enlevé.'],
+ ['p-compare','Comparer deux quantités','Pour savoir combien 14 dépasse 9, calcule l’écart entre les deux nombres : 14 − 9 = 5. « De plus » ou « de moins » invite à comparer.'],
+ ['p-missing','Trouver le terme manquant','Tu veux 20 autocollants et tu en as déjà 13 : cherche combien il faut ajouter à 13 pour arriver à 20, soit 20 − 13 = 7.'],
+ ['p-groups','Groupes égaux (multiplication)','Quatre sachets de 5 billes représentent 4 groupes identiques : 4 × 5 = 20. Quand chaque groupe contient la même quantité, la multiplication aide.'],
+ ['p-share','Partage égal (division)','Partager 18 bonbons également entre 3 amis donne 6 bonbons chacun, car 3 × 6 = 18. Vérifie que chaque part est bien identique.'],
+ ['p-money','Problème d’argent','Pour acheter un livre à 6 $ et un crayon à 2 $, additionne d’abord le total (8 $), puis soustrais ce total du billet donné pour trouver la monnaie.'],
+ ['p-time','Problème de temps et d’horaire','Un jeu commence à 14 h et dure 25 minutes : il finit à 14 h 25. N’oublie pas qu’une heure compte 60 minutes quand tu passes à l’heure suivante.'],
+ ['p-measure','Problème de mesure','Si un ruban mesure 15 cm et qu’on en coupe 6 cm, il reste 9 cm. Vérifie que toutes les mesures utilisent la même unité avant de calculer.'],
+ ['p-twostep','Problème en deux étapes','Découpe l’histoire en deux petits calculs : trouve d’abord un premier résultat intermédiaire, puis utilise-le pour répondre à la question finale.'],
+ ['p-extra','Repérer l’information utile','Certains problèmes contiennent un nombre qui ne sert pas à répondre. Relis bien la question finale pour ne garder que les données nécessaires.'],
+ ['p-operation','Choisir la bonne opération','Avant de calculer, demande-toi si on réunit, si on enlève, si on répète des groupes égaux ou si on partage équitablement.'],
+ ['p-logic','Logique et déduction','Lis chaque indice un par un et élimine ce qui ne fonctionne pas. Tu peux faire un petit schéma ou placer les éléments dans l’ordre.'],
+ ['p-pattern','Problème de suite et régularité','Si tu lis 3 pages le jour 1, 6 le jour 2 et 9 le jour 3, tu ajoutes 3 chaque jour. Trouve la règle qui se répète pour prévoir la suite.'],
+ ['p-table','Lire un tableau ou des données','Repère la bonne ligne et la bonne colonne dans les données décrites, puis fais seulement le calcul demandé par la question.'],
+ ['p-fraction','Problème de fractions','La moitié de 12 pommes, c’est 12 partagé en 2 parts égales, soit 6 pommes. Le quart, c’est partagé en 4 parts égales.']
 ]);
 // Association explicite pour les questions de la première version.
 const ORIGINAL_CONCEPTS={
